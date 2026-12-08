@@ -41,7 +41,7 @@ p{margin:0}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{color:#fff}
 a.copy{display:inline-flex;align-items:center;text-decoration:none}
-.gh{margin-top:10px}
+.gh{margin-top:10px}.crow a{overflow-wrap:anywhere}
 
 header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
@@ -864,6 +864,165 @@ document.querySelectorAll("[data-gh]").forEach(p=>{if(LINKS.github){const a=p.qu
 /* ---------------- copier l'e-mail ---------------- */
 const cb=document.getElementById("copyMail");
 cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("belhoutapplications@gmail.com");cb.textContent="Adresse copiée"}catch(err){cb.textContent="Copie impossible, sélectionnez l'adresse"}setTimeout(()=>{cb.textContent="Copier l'adresse"},2000)});
+}
+</script>
+<!-- Guide du portfolio : même bloc dans paris/ et frankfurt/ (source : tools/guide_block.html). Pas d'IA : les réponses sont lues dans la page. -->
+<style>
+.gd-btn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border:0;border-radius:26px;background:var(--ink);color:#fff;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 34px -14px rgba(0,0,0,.55)}
+.gd-btn svg{width:22px;height:22px;flex:none}
+.gd-btn:hover{background:var(--acc)}
+.gd-btn:focus-visible,.gd button:focus-visible,.gd input:focus-visible,.gd a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.gd-btn[aria-expanded=true]{display:none}
+.gd{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:41;width:min(392px,calc(100vw - 32px));height:min(600px,calc(100vh - 110px));display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;background:#fff;border:1px solid var(--ink);box-shadow:0 30px 70px -30px rgba(0,0,0,.5)}
+.gd[hidden]{display:none!important}
+.gd-h{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 16px;border-bottom:1px solid var(--line)}
+.gd-h img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+.gd-h div{flex:1;display:grid;line-height:1.25}
+.gd-h b{font:600 16px "Inter Tight",Inter,sans-serif}
+.gd-h span{font-size:12.5px;color:var(--mute)}
+.gd-x{width:44px;height:44px;border:0;background:none;font-size:22px;line-height:1;color:var(--ink);cursor:pointer;flex:none}
+.gd-log{overflow-y:auto;padding:16px;display:grid;gap:10px;align-content:start;overscroll-behavior:contain}
+.gd-m{max-width:88%;padding:10px 13px;font-size:15px;line-height:1.5;border:1px solid var(--line);background:var(--bg);justify-self:start;overflow-wrap:anywhere}
+.gd-m.me{justify-self:end;background:var(--ink);color:#fff;border-color:var(--ink)}
+.gd-m p{margin:0}.gd-m p+p,.gd-m p+ul,.gd-m ul+p{margin-top:8px}
+.gd-m ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.gd-m li b{font-weight:600}
+.gd-m .lbl{display:block;font-size:12px;color:var(--mute)}
+.gd-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gd-acts button,.gd-acts a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:600 13.5px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:left}
+.gd-acts button:hover,.gd-acts a:hover{background:var(--ink);color:#fff}
+.gd-acts .pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.gd-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-top:1px solid var(--line);scrollbar-width:thin}
+.gd-chips button{flex:none;min-height:36px;padding:0 12px;border:1px solid var(--line);background:var(--bg);font:500 13.5px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+.gd-chips button:hover{border-color:var(--ink)}
+.gd-f{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.gd-f input{flex:1;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);font:16px Inter,system-ui,sans-serif;color:var(--ink)}
+.gd-f button{min-height:44px;padding:0 16px;border:0;background:var(--ink);color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.gd-hl{outline:3px solid var(--acc);outline-offset:8px;transition:outline-color .6s}
+@media(max-width:600px){.gd-btn{padding:0 16px}.gd-btn span{display:none}.gd{left:8px;right:8px;bottom:8px;width:auto;height:min(520px,58vh)}.gd-m{max-width:94%}}
+@media(prefers-reduced-motion:reduce){.gd-hl{transition:none}}
+@media print{.gd-btn,.gd{display:none!important}}
+</style>
+<button class="gd-btn" type="button" id="gdBtn" aria-expanded="false" aria-controls="gd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg><span id="gdBtnT"></span></button>
+<section class="gd" id="gd" role="dialog" aria-labelledby="gdT" hidden>
+<div class="gd-h"><img src="photo.jpg" alt="" width="36" height="36"><div><b id="gdT"></b><span id="gdS"></span></div><button class="gd-x" type="button" id="gdX">×</button></div>
+<div class="gd-log" id="gdLog" role="log" aria-live="polite"></div>
+<div class="gd-chips" id="gdChips"></div>
+<form class="gd-f" id="gdF" autocomplete="off"><input id="gdIn" type="text" maxlength="200"><button type="submit" id="gdGo"></button></form>
+</section>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const txt=el=>el?el.textContent.replace(/\s+/g," ").trim():"";
+const L={
+fr:{btn:"Visite guidée",t:"Guide du portfolio",s:"Réponses tirées de la page · sans IA",x:"Fermer le guide",ph:"Posez une question…",go:"Envoyer",
+hello:"Bonjour ! Je vous fais visiter le portfolio de Mohamed. Choisissez un sujet ou posez une question.",
+chips:[["tour","Visite en 1 minute"],["about","Qui est Mohamed ?"],["projects","Projets data"],["ai","IA & agents"],["path","Parcours"],["skills","Compétences"],["avail","Disponibilité"],["contact","Contact & CV"]],
+see:"Voir",seeAI:"Voir la section IA",llm:"La section IA rejoue un vrai appel LLM du pipeline Tribe Silver, puis présente deux projets d'agents, chacun avec sa page :",
+proj:n=>`${n} projets data. Choisissez-en un pour l'ouvrir :`,path:"Le parcours :",skills:"Les compétences :",avail:"En bref :",contact:"Pour contacter Mohamed :",cv:"Ouvrir le CV",mail:"Écrire un e-mail",
+about:"En bref :",aboutMore:"Pour aller plus loin :",
+tour:[["intro","Voici l'essentiel : le poste visé, la disponibilité et la stack principale."],["projects",n=>`${n} projets data. Chaque ligne s'ouvre sur le détail du projet.`],["ai","L'IA en pratique : un appel LLM rejoué et deux agents, chacun avec sa page projet."],["path","Le parcours : études et expériences."],["skills","Les compétences, les langues et les certifications."],["contact","Pour prendre contact : e-mail, LinkedIn et téléphone."]],
+next:"Suivant",stop:"Arrêter",step:(i,n)=>`Étape ${i} sur ${n}`,end:"Fin de la visite. Une question ?",
+nope:"Je ne trouve pas ça dans le portfolio. Je peux vous parler de ces sujets :",thanks:"Avec plaisir ! Autre chose ?",hi:"Bonjour ! Que voulez-vous voir ?"},
+en:{btn:"Guided tour",t:"Portfolio guide",s:"Answers taken from the page · no AI",x:"Close the guide",ph:"Ask a question…",go:"Send",
+hello:"Hi! I'll show you around Mohamed's portfolio. Pick a topic or ask a question.",
+chips:[["tour","1-minute tour"],["about","Who is Mohamed?"],["projects","Data projects"],["ai","AI & agents"],["path","Experience"],["skills","Skills"],["avail","Availability"],["contact","Contact & CV"]],
+see:"Show me",seeAI:"Go to the AI section",llm:"The AI section replays a real LLM call from the Tribe Silver pipeline, then shows two agent projects, each with its own page:",
+proj:n=>`${n} data projects. Pick one to open it:`,path:"Experience and education:",skills:"Skills:",avail:"In short:",contact:"To reach Mohamed:",cv:"Open the CV",mail:"Send an email",
+about:"In short:",aboutMore:"To go further:",
+tour:[["intro","The essentials: target role, location and main stack."],["projects",n=>`${n} data projects. Each row opens the full project.`],["ai","AI in practice: a replayed LLM call and two agents, each with its own project page."],["path","Experience and education."],["skills","Skills, languages and certifications."],["contact","Get in touch: email, LinkedIn and phone."]],
+next:"Next",stop:"Stop",step:(i,n)=>`Step ${i} of ${n}`,end:"That's the tour. Any question?",
+nope:"I can't find that in the portfolio. I can tell you about:",thanks:"You're welcome! Anything else?",hi:"Hi! What would you like to see?"},
+de:{btn:"Rundgang",t:"Portfolio-Guide",s:"Antworten aus der Seite · ohne KI",x:"Guide schließen",ph:"Frage stellen…",go:"Senden",
+hello:"Hallo! Ich führe Sie durch Mohameds Portfolio. Wählen Sie ein Thema oder stellen Sie eine Frage.",
+chips:[["tour","Rundgang in 1 Minute"],["about","Wer ist Mohamed?"],["projects","Datenprojekte"],["ai","KI & Agenten"],["path","Werdegang"],["skills","Kenntnisse"],["avail","Verfügbarkeit"],["contact","Kontakt & CV"]],
+see:"Ansehen",seeAI:"Zum KI-Bereich",llm:"Der KI-Bereich spielt einen echten LLM-Aufruf aus der Tribe-Silver-Pipeline ab und zeigt dann zwei Agenten-Projekte, jedes mit eigener Seite:",
+proj:n=>`${n} Datenprojekte. Wählen Sie eines aus:`,path:"Werdegang:",skills:"Kenntnisse:",avail:"Kurz gesagt:",contact:"So erreichen Sie Mohamed:",cv:"Lebenslauf öffnen",mail:"E-Mail schreiben",
+about:"Kurz gesagt:",aboutMore:"Mehr dazu:",
+tour:[["intro","Das Wichtigste: Zielposition, Standort und Haupt-Stack."],["projects",n=>`${n} Datenprojekte. Jede Zeile öffnet das ganze Projekt.`],["ai","KI in der Praxis: ein abgespielter LLM-Aufruf und zwei Agenten, jeweils mit eigener Projektseite."],["path","Werdegang: Studium und Berufserfahrung."],["skills","Kenntnisse, Sprachen und Zertifikate."],["contact","Kontakt: E-Mail, LinkedIn und Telefon."]],
+next:"Weiter",stop:"Beenden",step:(i,n)=>`Schritt ${i} von ${n}`,end:"Das war der Rundgang. Noch Fragen?",
+nope:"Das finde ich im Portfolio nicht. Ich kann Ihnen etwas erzählen über:",thanks:"Gern! Noch etwas?",hi:"Hallo! Was möchten Sie sehen?"}};
+/* Mots-clés (sans accents, en minuscules), toutes langues confondues : un mot de la question qui commence par l'un d'eux suffit. */
+const K={
+hi:["bonjour","salut","hello","hallo","hey","coucou","guten","servus","moin"],
+thanks:["merci","thank","thx","danke","cool","super","parfait","perfect"],
+tour:["visite","tour","rundgang","fuhr","guide","montre","decouvr","explor","overview","apercu","uberblick"],
+about:["qui","presente","profil","propos","about","who","yourself","summary","resume","wer","uber","vorstell","kurz"],
+projects:["projet","project","projekt","pipeline","databricks","lakehouse","spark","pyspark","delta","bronze","silver","etl","data","daten","realisation","portfolio"],
+ai:["ia","ai","ki","agent","agenten","llm","claude","gpt","prompt","genai","intelligence","kunstlich","chatbot","automat"],
+path:["parcours","experience","erfahrung","werdegang","etude","education","ecole","school","studium","universit","master","diplome","degree","efrei","marburg","esprit","efficy","valeo","joydash","job","emploi","travail","work","beruf","stage","freelance","alternant"],
+skills:["competence","skill","kenntnis","stack","outil","tool","techno","python","sql","power","looker","aws","azure","langue","language","sprache","deutsch","allemand","german","anglais","english","francais","french","certif","zertifi"],
+avail:["dispo","available","availab","verfugbar","wann","when","quand","debut","start","rythme","rhythm","contrat","contract","vertrag","alternance","apprentice","werkstudent","cdi","fulltime","vollzeit","relocat","umzug","lieu","where","wo","location","ort","frankfurt","paris","salaire","salary","gehalt"],
+contact:["contact","kontakt","mail","email","courriel","telephone","phone","tel","anruf","linkedin","github","cv","resume","lebenslauf","joindre","reach","erreich","appel","call","recrut","hire","einstell"]};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+let lang="fr",step=-1,lastFocus=null;
+const btn=$("#gdBtn"),box=$("#gd"),log=$("#gdLog"),chips=$("#gdChips"),form=$("#gdF"),input=$("#gdIn");
+const T=()=>L[lang]||L.fr;
+const sep=()=>lang==="fr"?" : ":": ";
+const sec=k=>({intro:$("main .open"),projects:$("#projets,#projects"),ai:$("#ai"),path:$("#parcours,#path"),skills:$("#competences,#skills"),contact:$("#contact")})[k];
+const main=$("main");
+if(sec("intro")&&!sec("intro").id)sec("intro").id="intro";
+function syncLang(){const l=(document.documentElement.lang||"fr").slice(0,2);lang=L[l]?l:"fr";const t=T();
+$("#gdBtnT").textContent=t.btn;btn.setAttribute("aria-label",t.btn);$("#gdT").textContent=t.t;$("#gdS").textContent=t.s;$("#gdX").setAttribute("aria-label",t.x);input.placeholder=t.ph;input.setAttribute("aria-label",t.ph);$("#gdGo").textContent=t.go;
+chips.innerHTML=t.chips.map(([k,v])=>`<button type="button" data-gq="${k}">${esc(v)}</button>`).join("")}
+new MutationObserver(syncLang).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+function say(html,me){const d=document.createElement("div");d.className="gd-m"+(me?" me":"");d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+const act=(label,attrs,pri)=>`<button type="button" ${attrs}${pri?' class="pri"':""}>${esc(label)}</button>`;
+const acts=a=>a.length?`<div class="gd-acts">${a.join("")}</div>`:"";
+function flash(el){if(!el)return;el.classList.add("gd-hl");setTimeout(()=>el.classList.remove("gd-hl"),1800)}
+function goTo(k){const el=sec(k);if(!el)return;const id=el.id;
+if(location.hash==="#"+id&&!main.hidden)el.scrollIntoView({behavior:still?"auto":"smooth",block:"start"});else location.hash=id;flash(el);narrow()}
+function openProj(id){const a=document.getElementById(id);if(!a)return;
+if(location.hash==="#"+id&&!main.hidden){const r=a.querySelector(".row");if(r&&r.getAttribute("aria-expanded")!=="true")r.click();a.scrollIntoView({behavior:still?"auto":"smooth",block:"start"})}else location.hash=id;narrow()}
+function page(h){location.hash=h;narrow()}
+function narrow(){if(innerWidth<=600&&step<0)close(false)}
+const projs=()=>$$(".proj").map(a=>({id:a.id,t:txt(a.querySelector(".t")),c:txt(a.querySelector(".c")),y:txt(a.querySelector(".y"))}));
+const agents=()=>[["#agentCard","job-agent"],["#carCard","car-agent"]].map(([s,h])=>({t:txt($(s+" h3")),p:txt($(s+" .bd p")),h})).filter(a=>a.t);
+const pairs=sel=>$$(sel).map(d=>[txt(d.querySelector(".lbl")),txt(d).replace(txt(d.querySelector(".lbl")),"").trim()]).filter(([a,b])=>a&&b);
+const cvLink=()=>{const a=$("a[data-cv]:not([hidden])");return a&&a.href?a.href:""};
+const R={
+about(){const t=T(),a=agents();return `<p>${esc(t.about)} ${esc(txt($(".pitch")))}</p><ul>${pairs(".avail>div:not(.cta)").map(([l,v])=>`<li><span class="lbl">${esc(l)}</span>${esc(v)}</li>`).join("")}</ul><p>${esc(t.aboutMore)}</p>`+acts([act(t.chips[2][1],'data-gq="projects"'),act(t.chips[3][1],'data-gq="ai"'),act(t.chips[7][1],'data-gq="contact"')])},
+projects(){const t=T(),p=projs();return `<p>${esc(t.proj(p.length))}</p>`+acts(p.map((x,i)=>act(`${String(i+1).padStart(2,"0")} · ${x.t} (${x.c}, ${x.y})`,`data-gp="${esc(x.id)}"`)))},
+ai(){const t=T(),a=agents();return `<p>${esc(t.llm)}</p><ul>${a.map(x=>`<li><b>${esc(x.t)}</b>${sep()}${esc(x.p)}</li>`).join("")}</ul>`+acts([...a.map(x=>act(x.t,`data-gh="${x.h}"`,1)),act(t.seeAI,'data-gs="ai"')])},
+path(){const t=T();return `<p>${esc(t.path)}</p><ul>${$$((sec("path")?"#"+sec("path").id:"")+" .path li").map(li=>`<li><span class="lbl">${esc(txt(li.querySelector(".d")))}</span><b>${esc(txt(li.querySelector("b")))}</b> · ${esc(txt(li.querySelector("em")))}</li>`).join("")}</ul>`+acts([act(t.see,'data-gs="path"')])},
+skills(){const t=T(),s=sec("skills");if(!s)return "";return `<p>${esc(t.skills)}</p><ul>${[...s.querySelectorAll(".cols>div")].map(d=>`<li><b>${esc(txt(d.querySelector("h3")))}</b>${sep()}${esc(txt(d.querySelector("p")))}</li>`).join("")}${[...s.querySelectorAll(".lines>div")].map(d=>`<li><span class="lbl">${esc(txt(d.querySelector(".lbl")))}</span>${esc(txt(d.lastElementChild))}</li>`).join("")}</ul>`+acts([act(t.see,'data-gs="skills"')])},
+avail(){const t=T();return `<p>${esc(t.avail)}</p><ul>${pairs(".avail>div:not(.cta)").map(([l,v])=>`<li><span class="lbl">${esc(l)}</span>${esc(v)}</li>`).join("")}</ul>`+acts([act(t.chips[7][1],'data-gq="contact"')])},
+contact(){const t=T(),c=sec("contact"),mail=txt(c&&c.querySelector("a.addr")),li=c&&c.querySelector('a[href*="linkedin"]'),tel=txt(c&&c.querySelector(".crow b")),cv=cvLink();
+return `<p>${esc(t.contact)}</p><ul><li><span class="lbl">E-mail</span>${esc(mail)}</li>${li?`<li><span class="lbl">LinkedIn</span>${esc(txt(li))}</li>`:""}${tel?`<li><span class="lbl">${esc(txt(c.querySelector(".crow b").parentElement.querySelector(".lbl"))||"Tel.")}</span>${esc(tel)}</li>`:""}</ul>`
++`<div class="gd-acts"><a class="pri" href="mailto:${esc(mail)}">${esc(t.mail)}</a>${li?`<a href="${esc(li.href)}" target="_blank" rel="noopener">LinkedIn ↗</a>`:""}${cv?`<a href="${esc(cv)}" target="_blank" rel="noopener">${esc(t.cv)} ↗</a>`:""}${act(t.see,'data-gs="contact"')}</div>`},
+nope(){const t=T();return `<p>${esc(t.nope)}</p>`+acts(t.chips.map(([k,v])=>act(v,`data-gq="${k}"`)))},
+thanks(){return `<p>${esc(T().thanks)}</p>`},hi(){return `<p>${esc(T().hi)}</p>`}};
+function tourStep(){const t=T(),n=t.tour.length;if(step>=n){step=-1;say(`<p>${esc(t.end)}</p>`+acts(t.chips.slice(1).map(([k,v])=>act(v,`data-gq="${k}"`))));return}
+const [k,m]=t.tour[step],s=typeof m=="function"?m(projs().length):m;
+say(`<p><span class="lbl">${esc(t.step(step+1,n))}</span>${esc(s)}</p>`+acts([act(step+1<n?t.next+" ›":t.next,'data-gt="next"',1),act(t.stop,'data-gt="stop"')]));
+goTo(k)}
+function ask(k,label){if(label)say(esc(label),true);
+if(k==="tour"){step=0;tourStep();return}
+step=-1;const h=(R[k]||R.nope)();say(h||R.nope())}
+function route(q){const n=norm(q),words=n.split(" ").filter(Boolean);if(!words.length)return;
+/* 1. un mot propre à un seul projet (ex. « odoo », « valeo ») ouvre ce projet */
+const STOP=new Set("avec pour dans vers with from into nach fur und the and des les une data donnees daten delta lake modeles models modelle projet project".split(" "));
+const p=projs(),freq={};p.forEach(x=>new Set(norm(x.t+" "+x.c).split(" ")).forEach(w=>freq[w]=(freq[w]||0)+1));
+for(const x of p){const own=norm(x.t+" "+x.c).split(" ").filter(w=>w.length>=4&&freq[w]===1&&!STOP.has(w));if(words.some(w=>own.includes(w))){say(esc(q),true);say(`<p>${esc(x.t)} (${esc(x.c)}, ${esc(x.y)})</p>`+acts([act(T().see,`data-gp="${esc(x.id)}"`,1)]));return}}
+/* 2. les deux agents */
+const a=agents();if(words.some(w=>/^(voiture|car|cars|auto|carnet|logbook|logbuch|autologbuch|207|peugeot|kilometrage|mileage|wartung|entretien)$/.test(w))&&a[1]){say(esc(q),true);say(`<p><b>${esc(a[1].t)}</b>${sep()}${esc(a[1].p)}</p>`+acts([act(a[1].t,`data-gh="${a[1].h}"`,1)]));return}
+if(/candidat|bewerb|jobsuche|job search|job agent|recherche d emploi|application/.test(n)&&a[0]){say(esc(q),true);say(`<p><b>${esc(a[0].t)}</b>${sep()}${esc(a[0].p)}</p>`+acts([act(a[0].t,`data-gh="${a[0].h}"`,1)]));return}
+/* 3. une question sur les langues : la ligne « Langues » seule */
+const ll=sec("skills")&&sec("skills").querySelector(".lines>div");if(ll&&words.some(w=>/^(langue|language|sprache|allemand|deutsch|german|anglais|english|englisch|francais|french|franzosisch|arabe|arabic|arabisch|parle|speak|spricht)/.test(w))){say(esc(q),true);say(`<p><span class="lbl">${esc(txt(ll.querySelector(".lbl")))}</span>${esc(txt(ll.lastElementChild))}</p>`);return}
+/* 4. le sujet qui a le plus de mots-clés en commun */
+let best="nope",score=0;for(const k in K){const s=words.filter(w=>K[k].some(x=>x.length<=3?w===x:w.startsWith(x))).length;if(s>score){score=s;best=k}}
+say(esc(q),true);if(best==="tour"){step=0;tourStep();return}step=-1;say(R[best]())}
+function open(){syncLang();box.hidden=false;btn.setAttribute("aria-expanded","true");if(!log.childElementCount)say(`<p>${esc(T().hello)}</p>`);lastFocus=document.activeElement;input.focus({preventScroll:true})}
+function close(refocus=true){box.hidden=true;btn.setAttribute("aria-expanded","false");step=-1;if(refocus)btn.focus({preventScroll:true})}
+btn.addEventListener("click",open);$("#gdX").addEventListener("click",()=>close());
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden){e.preventDefault();close()}});
+form.addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim().slice(0,200);if(!q)return;input.value="";route(q)});
+box.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
+if(d.gq){ask(d.gq,b.textContent)}else if(d.gp){openProj(d.gp)}else if(d.gh){page(d.gh)}else if(d.gs){goTo(d.gs)}
+else if(d.gt){if(d.gt==="next"){step++;tourStep()}else{step=-1;say(`<p>${esc(T().end)}</p>`)}}});
+syncLang();
 }
 </script>
 </body>
