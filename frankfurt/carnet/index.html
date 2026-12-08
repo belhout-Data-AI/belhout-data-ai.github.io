@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Copie générée par tools/sync_carnet.py : modifier l'original, pas ce fichier. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Carnet de voiture : suivi du kilométrage, des pleins, de l'entretien et des trajets, avec lecture de photos par Claude.">
+<title>Carnet de voiture</title>
+<meta name="claude:search" content="Carnet de voiture sur téléphone : suivi du kilométrage, des pleins, des dépenses et des trajets, avec prévision des km. Plan d'entretien avec états et rappels dans l'agenda, diagnostic guidé à la voix avec garde-fous de sécurité, résumé de la semaine. Bandeau bleu façon panneau routier et compteur à tambours.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a personal tool used on the phone
+   IDEA a French road sign and an odometer: blue panel, white lettering, drum digits
+   PICTURE the odometer drum on the blue band, then the cumulative km line running into its dashed projection
+   COLOUR white ground, ink, motorway blue #0f4c9c leading, signal yellow #f2b705 for warnings, red for refusals
+   TYPE Barlow Semi Condensed (road-sign feel) + Barlow
+   LAYOUT phone first: blue band with odometer, three figures, chart, bottom tab bar; wider screens keep one 720px column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1218);--ink:light-dark(#121722,#e9edf3);--mute:light-dark(#5a6372,#9aa4b4);--line:light-dark(#dfe3ea,#283040);--panel:light-dark(#f3f5f8,#161c25);--blue:light-dark(#0f4c9c,#1a4f96);--blue2:light-dark(#3d7fd6,#6aa5f0);--wash:light-dark(#dbe7f7,#1b2c45);--yel:#f2b705;--yelbg:light-dark(#fff6d6,#3a3010);--red:light-dark(#c62828,#ff8a80);--redbg:light-dark(#fdeaea,#3a1616);--okbg:light-dark(#e6f4ea,#14301d);--ok:light-dark(#1e7a3c,#7fd49a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,.num,.odo,nav button,.btn{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif}
+h1{font-size:clamp(32px,8vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:24px;line-height:1.1;margin:0 0 12px}
+p{margin:0}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:24px}
+.hero .car{color:#cfe0f7;font-size:15px;margin-top:4px}
+.odo{display:flex;gap:4px;margin-top:20px;align-items:stretch}
+.odo span{flex:1;max-width:52px;background:#0a1626;color:#fff;border-radius:6px;font-size:clamp(30px,9vw,46px);font-weight:600;text-align:center;line-height:1.35;box-shadow:inset 0 -14px 14px -10px rgba(255,255,255,.12),inset 0 10px 12px -8px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
+.odo b{align-self:flex-end;font-weight:600;font-size:20px;margin-left:8px;color:#cfe0f7}
+.hero .sub{color:#cfe0f7;font-size:15px;margin-top:10px}
+section.body{padding-block:24px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.stat{border-top:3px solid var(--blue2);padding-top:8px}
+.stat .lab{font-size:14px;color:var(--mute)}
+.stat .num{font-size:clamp(24px,6vw,32px);font-weight:700;line-height:1.1;white-space:nowrap}
+.stat .rng{font-size:13px;color:var(--mute)}
+@media(max-width:420px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stat:first-child{grid-column:1/-1}}
+.stats.four{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stats.four .stat:first-child{grid-column:auto}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;background:var(--panel);border-radius:10px;padding:4px;margin-bottom:12px}
+.seg button{min-height:44px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:600 16px "Barlow Semi Condensed",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:420px){.row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row3>:last-child{grid-column:1/-1}}
+.sum{background:var(--panel);border-radius:10px;padding:14px 16px;display:grid;gap:6px}
+.sum b{font:600 20px "Barlow Semi Condensed",sans-serif}
+ol.steps{margin:6px 0 0;padding-left:20px;font-size:15px;color:var(--mute)}
+.fig{position:relative;height:260px;margin:4px 0 8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Barlow,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.note{font-size:14px;color:var(--mute)}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details p{font-size:15px;color:var(--mute);margin-top:6px}
+.empty{background:var(--panel);border-radius:10px;padding:16px;margin-top:8px}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-size:15px;font-weight:500}
+input,select{font:16px Barlow,system-ui,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus{outline:2px solid var(--blue2);outline-offset:1px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.btn{font-size:18px;font-weight:600;min-height:48px;padding:10px 18px;border-radius:10px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:20px}
+.choices>:last-child:nth-child(odd){grid-column:1/-1;min-height:72px}
+.seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}.seg.four{grid-template-columns:repeat(4,minmax(0,1fr))}.seg.four button{font-size:15px}
+.spend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 4px}
+.spend .num{font-size:clamp(20px,5vw,26px)}
+.spend .stat:first-child{grid-column:auto}
+.cost{margin-bottom:24px}
+.map{position:relative;height:min(62vh,440px);border-radius:12px;overflow:hidden;margin-top:4px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.map.drag{cursor:grabbing}
+.map text{pointer-events:none}
+.mtools{position:absolute;right:10px;bottom:34px;display:grid;gap:6px}
+.mtools button,.mplay{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:600 20px "Barlow Semi Condensed",sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.mtools button{width:44px;height:44px}
+.mplay{position:absolute;left:10px;top:10px;min-height:44px;padding:0 14px;font-size:17px}
+.mplay.on{background:var(--yel);color:#121722;border-color:var(--yel)}
+.minfo{position:absolute;max-width:min(260px,70%);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+.minfo b{display:block;font:600 17px "Barlow Semi Condensed",sans-serif}
+.rpbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--line)}.rpbar i{display:block;height:100%;background:var(--yel)}
+.fig{touch-action:pan-y;cursor:crosshair}
+.ftip{position:absolute;top:0;background:var(--ink);color:var(--bg);border-radius:8px;padding:4px 8px;font-size:13px;line-height:1.3;white-space:nowrap;pointer-events:none;transform:translateX(-50%)}
+.ftip b{font:600 16px "Barlow Semi Condensed",sans-serif}
+.cost{position:relative}
+.btip{position:absolute;z-index:2;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.4;pointer-events:none;white-space:nowrap;transform:translateX(-50%)}
+.btip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.map svg{display:block}
+.rbtn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);font:inherit;padding:10px 6px;min-height:52px;cursor:pointer;border-radius:8px}
+.rbtn b{display:block;font-weight:600}
+.rbtn.on{background:var(--yelbg)}
+ul.routes li{display:block;padding:0}
+.pbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--bg);padding:8px 0;margin-bottom:8px;display:grid;gap:6px}
+.pbar .seg{margin:0}
+.pnav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;text-align:center}
+.pnav b{font:600 22px "Barlow Semi Condensed",sans-serif}
+.pnav button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:24px;cursor:pointer}
+.pnav button:disabled{opacity:.35;cursor:default}
+.mbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:150px;margin:6px 0 4px}
+.mb{display:grid;grid-template-rows:18px minmax(0,1fr) 18px;border:0;background:transparent;padding:0;cursor:pointer;color:var(--mute);font:500 13px Barlow,sans-serif}
+.mb .col{display:flex;flex-direction:column-reverse;border-radius:4px 4px 0 0;overflow:hidden;opacity:.35}
+.mb.sel .col{opacity:1}
+.mb .col i{display:block;width:100%}
+.mb .mv{font-size:12px;color:var(--ink);white-space:nowrap;overflow:visible}
+.mb.sel .ml{color:var(--ink);font-weight:700}
+.mb:disabled{cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:4px 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.big{margin:-4px 0 8px;color:var(--mute)}
+.big .num{font-size:clamp(34px,9vw,44px);font-weight:700;color:var(--ink);margin-right:4px}
+.cr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cr b{font:600 20px "Barlow Semi Condensed",sans-serif;white-space:nowrap;min-width:4.2em;text-align:right}
+.track{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px}
+.cost .note{margin-top:10px}
+textarea{font:16px Barlow,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.choice{display:grid;gap:4px;text-align:left;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;min-height:96px}
+.choice[aria-pressed=true]{border:2px solid var(--blue2);background:var(--wash)}
+.choice b{font:600 20px "Barlow Semi Condensed",sans-serif}
+.choice span{font-size:14px;color:var(--mute)}
+.msg{border-radius:8px;padding:10px 12px;font-size:15px}
+.msg.err{background:var(--redbg);color:var(--red)}
+.msg.warn{background:var(--yelbg);border-left:4px solid var(--yel)}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.check{display:flex;gap:10px;align-items:center;font-weight:400}
+.check input{width:22px;height:22px;min-height:0}
+.thumb{max-height:180px;border-radius:8px;justify-self:start}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li-km{font:600 20px "Barlow Semi Condensed",sans-serif;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.li-sub{font-size:14px;color:var(--mute)}
+.del{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--mute);cursor:pointer;font:500 14px Barlow,sans-serif;padding:0 10px}
+.del.arm{border-color:var(--red);color:var(--red)}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);z-index:5}
+nav button{min-height:60px;border:0;background:transparent;color:var(--mute);font-size:clamp(11px,3.5vw,14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;font-weight:600;cursor:pointer;border-top:3px solid transparent}
+nav button[aria-current=page]{color:var(--blue2);border-top-color:var(--blue2)}
+.hero-grid{display:grid;gap:8px}
+.stage{position:relative;height:220px;margin-inline:-8px}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:pan-y;cursor:grab}
+.stage .hint{position:absolute;right:8px;bottom:4px;font-size:13px;color:#cfe0f7}
+@media(min-width:640px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:16px}.stage{height:270px}}
+.preview{position:relative;height:200px;background:var(--wash);border-radius:12px}
+.preview canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:pan-y;cursor:grab}
+.stage .credit,.preview .credit{position:absolute;left:8px;bottom:4px;font-size:11px;max-width:60%;line-height:1.3}
+.stage .credit{color:#cfe0f7;bottom:auto;top:4px}.preview .credit{color:var(--mute);left:12px}
+.preview .hint{position:absolute;left:12px;top:8px;font-size:13px;color:var(--mute)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend{font-size:15px;font-weight:500;padding:0;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);padding:3px;background:var(--bg);cursor:pointer;display:grid}
+.sw i{border-radius:50%;box-shadow:inset 0 -6px 8px rgba(0,0,0,.18)}
+.sw[aria-pressed=true]{border-color:var(--blue2);outline:2px solid var(--blue2);outline-offset:1px}
+.sw.custom{position:relative;overflow:hidden;background:conic-gradient(#e33,#ec3,#3c6,#39e,#a3e,#e33)}
+.sw.custom input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;cursor:pointer}
+.demo{background:var(--yel);color:#121722;font-size:14px;text-align:center;padding:4px 12px}
+@media(prefers-reduced-motion:no-preference){.odo span{animation:roll .5s ease-out backwards}@keyframes roll{from{transform:translateY(-8px);opacity:0}}
+.dr{stroke-dasharray:1 1;stroke-dashoffset:1;animation:dash 1.2s cubic-bezier(.3,.7,.2,1) forwards}@keyframes dash{to{stroke-dashoffset:0}}
+.fade{animation:fadein .6s ease-out backwards}@keyframes fadein{from{opacity:0}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.3,1.6,.5,1) backwards}@keyframes pop{from{transform:scale(0)}}
+.mbars.anim .col{animation:grow .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*45ms)}@keyframes grow{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.crows.anim .track i{animation:wid .8s cubic-bezier(.2,.8,.2,1) backwards}@keyframes wid{from{width:0}}
+.sl{animation:sl .35s ease-out}.sr{animation:sr .35s ease-out}@keyframes sl{from{transform:translateX(28px);opacity:0}}@keyframes sr{from{transform:translateX(-28px);opacity:0}}
+.mb .col{transition:opacity .25s}.mb:hover .col{opacity:.75}.mb.sel .col{opacity:1}}
+.chipst{display:inline-block;font:600 13px Barlow,sans-serif;padding:1px 8px;border-radius:10px;vertical-align:2px;margin-left:4px}
+ul.maint li{grid-template-columns:minmax(0,1fr) auto}
+.mact{display:grid;gap:6px}
+.dr-row{border:1px solid var(--line);border-radius:10px;padding:12px;gap:10px;opacity:.75}.dr-row.on{opacity:1;border-color:var(--blue2)}
+ul.refs{list-style:none;margin:0;padding:0;display:grid;gap:4px}ul.refs li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;font-size:15px}
+.glinks{margin:6px 0 0;padding-left:18px}.glinks a{color:inherit}
+.nextc{display:grid;gap:2px;width:100%;text-align:left;border:1px solid var(--line);border-left:6px solid var(--blue2);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;padding:12px 14px;margin-bottom:20px;cursor:pointer;min-height:44px}
+.nextc.st-retard{border-left-color:var(--red)}.nextc.st-bientot{border-left-color:var(--yel)}.nextc.st-ok{border-left-color:var(--ok)}
+.nextc .lab{font-size:14px;color:var(--mute)}.nextc b{font:600 22px "Barlow Semi Condensed",sans-serif}
+.week{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0 24px;display:grid;gap:8px}
+.wk-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.wk-h h2{margin:0}
+ul.wk{list-style:none;margin:0;padding:0;display:grid;gap:6px}ul.wk li{display:grid;grid-template-columns:1.6em minmax(0,1fr);font-size:15px}
+.wk-retard{color:var(--red)}
+.hlink{display:inline-block;margin-top:8px;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:18px;padding:6px 14px;min-height:36px;background:transparent;font:500 15px Barlow,sans-serif;cursor:pointer}
+.danger{background:var(--redbg);color:var(--ink);border:2px solid var(--red);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.danger b{display:block;color:var(--red);font:700 22px "Barlow Semi Condensed",sans-serif}.danger ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}.danger a{color:var(--red);font-weight:600}
+.dg-tools{display:flex;gap:10px;flex-wrap:wrap}.pick{display:inline-flex;align-items:center}
+.mic{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px "Barlow Semi Condensed",sans-serif;cursor:pointer;flex:none}
+.mic.on{background:var(--red);border-color:var(--red);color:#fff}
+.dg-sym,.dg-t{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin-bottom:10px}
+.dg-res{background:var(--panel);border-radius:12px;padding:14px 16px;margin:12px 0;display:grid;gap:6px}
+.urg{display:inline-block;justify-self:start;font:700 18px "Barlow Semi Condensed",sans-serif;padding:3px 12px;border-radius:8px}.urg.sm{font-size:14px;padding:2px 8px;white-space:nowrap}
+ol.causes{margin:4px 0 0;padding-left:20px;display:grid;gap:8px}
+.dg-q{background:var(--wash);border-radius:12px;padding:14px 16px;margin-top:12px}.dg-q>b{font:600 22px "Barlow Semi Condensed",sans-serif}
+.dg-row{display:flex;gap:8px;align-items:center}
+pre.resume{white-space:pre-wrap;font:15px/1.45 Barlow,system-ui,sans-serif;margin:0}
+details.dgd summary{list-style:none}
+</style>
+
+<div id="demo" class="demo" hidden>Mode démo : données d'exemple, rien n'est enregistré.</div>
+<main id="app"><section class="hero"><div class="wrap"><h1>Carnet de voiture</h1><p class="car">Chargement de votre carnet…</p></div></section></main>
+<nav id="nav" hidden>
+<button data-tab="home">Accueil</button>
+<button data-tab="add">Ajouter</button>
+<button data-tab="maint">Entretien</button>
+<button data-tab="diag">Diagnostic</button>
+<button data-tab="trips">Trajets</button>
+<button data-tab="history">Historique</button>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5;
+const toT=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const now=new Date();
+const TODAY=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+const fmt=n=>Math.round(n).toLocaleString('fr-FR');
+const fdate=d=>new Date(typeof d==='string'?toT(d):d).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const SRC={manuel:'Saisie',photo:'Photo du compteur',depart:'Premier relevé',exemple:'Exemple ajouté par Claude',ticket:'Ticket de carburant',maps:'Google Maps (estimé)',entretien:'Entretien'};
+const CATS=['Vidange','Filtres','Freins','Pneus','Batterie','Distribution','Embrayage','Échappement','Éclairage','Essuie-glaces','Contrôle technique','Carrosserie','Autre'];
+const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+const f1=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f2=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const S={planDoc:null,diags:[],draft:null,dg:null,dict:null,downloads:null,listening:false,prefill:null,dtarget:null,voyant:null,trips:[],tview:'local',selRoute:null,selPlace:null,slide:0,per:{kind:'an',ref:Date.UTC(new Date().getFullYear(),0,1)},car:null,readings:[],fuel:[],ents:[],htab:'km',plan:null,demo:location.hash==='#demo',db:null,sample:null,status:'loading',tab:'home',mode:'manuel',photo:null,reading:false,armed:null};
+
+/* ---------- données ---------- */
+const sorted=()=>[...S.readings].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.km-b.km);
+function kmAt(t){
+  const rs=sorted();if(!rs.length)return 0;
+  if(t<=toT(rs[0].date))return rs[0].km;
+  for(let i=1;i<rs.length;i++){const a=rs[i-1],b=rs[i],ta=toT(a.date),tb=toT(b.date);if(t<=tb)return tb===ta?b.km:a.km+(b.km-a.km)*(t-ta)/(tb-ta)}
+  return rs.at(-1).km;
+}
+function forecast(){
+  const rs=sorted();if(rs.length<2)return{ok:false,need:14};
+  const t0=toT(rs[0].date),tL=toT(rs.at(-1).date),span=(tL-t0)/DAY;
+  if(span<14)return{ok:false,need:Math.ceil(14-span)};
+  let w=0,s=0;
+  for(let i=1;i<rs.length;i++){const a=rs[i-1],b=rs[i],ta=toT(a.date),tb=toT(b.date),dt=(tb-ta)/DAY;if(dt<=0)continue;const age=(tL-(ta+tb)/2)/DAY,wt=dt*0.5**(age/30);s+=wt*(b.km-a.km)/dt;w+=wt}
+  const prob=s/w,recent=(rs.at(-1).km-kmAt(tL-28*DAY))/Math.min(28,span),overall=(rs.at(-1).km-rs[0].km)/span;
+  const low=Math.min(prob,recent,overall)*0.9,high=Math.max(prob,recent,overall)*1.1;
+  const proj=(rate,t)=>rs.at(-1).km+rate*Math.max(0,(t-tL)/DAY);
+  return{ok:true,prob,low,high,recent,overall,span,t0,tL,proj};
+}
+function check(date,km){
+  const errs=[],warns=[];
+  if(!date)errs.push('Indiquez la date du relevé.');
+  else if(toT(date)>TODAY)errs.push('La date ne peut pas être dans le futur.');
+  if(!Number.isFinite(km)||km<0||km>2e6||!Number.isInteger(km))errs.push('Indiquez un kilométrage entier.');
+  if(errs.length)return{errs,warns};
+  const rs=sorted(),prev=[...rs].reverse().find(r=>r.date<=date),next=rs.find(r=>r.date>date);
+  if(prev&&km<prev.km)errs.push(`Refusé : c'est moins que le relevé du ${fdate(prev.date)} (${fmt(prev.km)} km). Un compteur ne recule pas.`);
+  if(next&&km>next.km)errs.push(`Refusé : c'est plus que le relevé suivant, du ${fdate(next.date)} (${fmt(next.km)} km).`);
+  if(prev&&!errs.length){const d=Math.max(1,Math.round((toT(date)-toT(prev.date))/DAY)),rate=(km-prev.km)/d;if(rate>3000)errs.push(`Refusé : ${fmt(km-prev.km)} km en ${d} jour${d>1?'s':''}, ce n'est pas réaliste. Vérifiez le chiffre.`);else if(rate>1200)warns.push(`${fmt(km-prev.km)} km en ${d} jour${d>1?'s':''} depuis le dernier relevé, soit ${fmt(rate)} km par jour. Vérifiez le chiffre.`)}
+  return{errs,warns};
+}
+
+function conso(){
+  const fs=S.fuel.filter(f=>Number.isFinite(f.km)&&f.litres>0).sort((a,b)=>a.km-b.km||(a.date<b.date?-1:1));
+  const per=new Map();let prev=null,accL=0,accE=0,totL=0,totKm=0,totE=0;
+  for(const f of fs){
+    if(!prev){if(f.plein!==false)prev=f;continue}
+    accL+=f.litres;accE+=f.prix||0;
+    if(f.plein!==false){const d=f.km-prev.km;if(d>0){per.set(f.id,accL/d*100);totL+=accL;totKm+=d;totE+=accE}accL=0;accE=0;prev=f}
+  }
+  return{per,avg:totKm?totL/totKm*100:null,eur:totKm?totE/totKm*100:null,n:per.size};
+}
+function checkFuel(f){
+  const errs=[];
+  if(!f.date)errs.push('Indiquez la date du plein.');else if(toT(f.date)>TODAY)errs.push('La date ne peut pas être dans le futur.');
+  if(!(f.litres>0&&f.litres<=150))errs.push('Indiquez un nombre de litres entre 0 et 150.');
+  if(!(f.prix>0&&f.prix<=500))errs.push('Indiquez le prix payé.');
+  if(f.litres>0&&f.prix>0){const pl=f.prix/f.litres;if(pl<.5||pl>4)errs.push(`Prix au litre de ${f2(pl)} €, ce n'est pas réaliste. Vérifiez litres et prix.`)}
+  return errs;
+}
+/* Google Maps : trajets en voiture d'un export de la Chronologie (ancien Takeout, nouvel export Android, export iPhone) */
+const CAR=/^(IN_PASSENGER_VEHICLE|PASSENGER_VEHICLE|DRIVING|IN_CAR|in passenger vehicle)$/i;
+const localDay=ts=>{const d=new Date(ts);return isNaN(d)?null:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const LL=v=>{if(!v)return null;if(typeof v==='object'&&v.latitudeE7!=null)return[v.latitudeE7/1e7,v.longitudeE7/1e7];const m=String(v.latLng??v).match(/(-?\d+(?:\.\d+)?)\D+?(-?\d+(?:\.\d+)?)/);if(!m)return null;const a=+m[1],b=+m[2];return Math.abs(a)<=90&&Math.abs(b)<=180?[+a.toFixed(4),+b.toFixed(4)]:null};
+const hhmm=ts=>{const d=new Date(ts);return isNaN(d)?'':`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+function parseTrips(data,out){
+  const push=(type,m,start,end,a,b)=>{m=Number(m);const day=localDay(start);if(CAR.test(String(type||''))&&m>0&&m<2e6&&day){const t={day,km:m/1000,debut:hhmm(start),fin:hhmm(end)};const A=LL(a),B=LL(b);if(A&&B)t.path=[A,B];out.set(String(start),t)}};
+  if(Array.isArray(data)){data.forEach(a=>a?.activity&&push(a.activity.topCandidate?.type,a.activity.distanceMeters,a.startTime,a.endTime,a.activity.start,a.activity.end));return}
+  if(data?.timelineObjects)data.timelineObjects.forEach(o=>{const a=o.activitySegment;if(a)push(a.activityType,a.distance??a.waypointPath?.distanceMeters,a.duration?.startTimestamp??(a.duration?.startTimestampMs&&+a.duration.startTimestampMs),a.duration?.endTimestamp,a.startLocation,a.endLocation)});
+  if(data?.semanticSegments)data.semanticSegments.forEach(s=>s.activity&&push(s.activity.topCandidate?.type,s.activity.distanceMeters,s.startTime,s.endTime,s.activity.start,s.activity.end));
+}
+function tripDocs(trips){const by={};for(const[id,t]of trips){(by[t.day.slice(0,7)]??=[]).push({id,date:t.day,debut:t.debut,fin:t.fin,km:Math.round(t.km*10)/10,...(t.path?{path:t.path}:{})})}return by}
+function planMaps(trips){
+  const byDay=new Map();for(const t of trips.values())byDay.set(t.day,(byDay.get(t.day)||0)+t.km);
+  const days=[...byDay.keys()].sort();if(!days.length)return{trips:0};
+  const total=[...byDay.values()].reduce((a,b)=>a+b,0);
+  const sumKm=(a,b)=>{let k=0;for(const[d,v]of byDay)if(d>a&&d<=b)k+=v;return k};
+  const rs=sorted(),have=new Set(rs.map(r=>r.date)),add=[],skip={dup:0,bad:0,noref:0};
+  const t0=toT(days[0]),t1=Math.min(toT(days.at(-1)),TODAY),cand=[];
+  for(let t=t0;t<=t1;t+=DAY)if(new Date(t).getUTCDay()===0)cand.push(iso(t));
+  if(!cand.includes(iso(t1)))cand.push(iso(t1));
+  for(const d of cand){
+    if(have.has(d)){skip.dup++;continue}
+    const prev=[...rs].reverse().find(r=>r.date<d),next=rs.find(r=>r.date>d);
+    let km=null;
+    if(prev){const k=sumKm(prev.date,d);if(k<1)continue;km=Math.round(prev.km+k)}
+    else if(next){const k=sumKm(d,next.date);km=Math.round(next.km-k)}
+    else{skip.noref++;continue}
+    if(check(d,km).errs.length){skip.bad++;continue}
+    add.push({date:d,km,source:'maps'});
+  }
+  return{trips:trips.size,total,from:days[0],to:days.at(-1),add,skip,raw:trips,geo:[...trips.values()].some(t=>t.path)};
+}
+
+/* ---------- stockage ---------- */
+const store={
+  async saveCar(c){if(S.demo){S.car=c;return}await S.db.doc('car/main').set(c)},
+  async add(r){r.createdAt=new Date().toISOString();if(S.demo){S.readings.push({...r,id:'d'+Math.random()});return}await S.db.collection('readings').add(r)},
+  async del(id){if(S.demo){S.readings=S.readings.filter(r=>r.id!==id);return}await S.db.doc('readings/'+id).delete()},
+  async addFuel(f){f.createdAt=new Date().toISOString();if(S.demo){S.fuel.push({...f,id:'f'+Math.random()});return}await S.db.collection('fuel').add(f)},
+  async delFuel(id){if(S.demo){S.fuel=S.fuel.filter(f=>f.id!==id);return}await S.db.doc('fuel/'+id).delete()},
+  async addEnt(x){x.createdAt=new Date().toISOString();if(S.demo){S.ents.push({...x,id:'e'+Math.random()});return}await S.db.collection('entretiens').add(x)},
+  async addTrips(month,list){if(S.demo){const ids=new Set(S.trips.map(t=>t.id));S.trips.push(...list.filter(t=>!ids.has(t.id)));return}
+    const ref=S.db.doc('trajets/'+month),cur=await ref.get(),old=cur.exists?(cur.data().trips||[]):[],ids=new Set(old.map(t=>t.id));
+    await ref.set({...(cur.exists?cur.data():{}),trips:[...old,...list.filter(t=>!ids.has(t.id))]})},
+  async savePlan(p){if(S.demo){S.planDoc=p;return}await S.db.doc('plan/main').set(p)},
+  async addDiag(x){x.createdAt=new Date().toISOString();if(S.demo){S.diags.push({...x,id:'g'+Math.random()});return}await S.db.collection('diagnostics').add(x)},
+  async delDiag(id){if(S.demo){S.diags=S.diags.filter(x=>x.id!==id);return}await S.db.doc('diagnostics/'+id).delete()},
+  async delEnt(id){if(S.demo){S.ents=S.ents.filter(x=>x.id!==id);return}await S.db.doc('entretiens/'+id).delete()}
+};
+function loadDemo(){
+  S.car={marque:'Peugeot',modele:'207',carrosserie:'Citadine',annee:2009,moteur:'Diesel',version:'1.6 HDi 90',couleur:'#1f3f77',couleurNom:'Bleu',achat:'2021-03-15'};
+  let s=7,km=84210;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const start=TODAY-92*DAY;S.readings=[{id:'d0',date:iso(start),km,source:'depart'}];
+  for(let t=start;t<=TODAY;t+=DAY){const wd=new Date(t).getUTCDay();km+=wd===0||wd===6?(rnd()<.35?140+rnd()*90:rnd()*25):32+rnd()*22;if(t>start&&(rnd()<.2||t===TODAY))S.readings.push({id:'d'+t,date:iso(t),km:Math.round(km),source:rnd()<.6?'photo':'manuel'})}
+  const st=['Total Énergies','Intermarché','Leclerc','Shell','Carrefour','Esso'];
+  S.fuel=[];let lastKm=null;S.readings.forEach((r,i)=>{if(lastKm!=null&&r.km-lastKm<550)return;const l=lastKm==null?40:+((r.km-lastKm)*(.058+rnd()*.012)).toFixed(2),pl=+(1.72+rnd()*.14).toFixed(3);S.fuel.push({id:'f'+i,date:r.date,km:r.km,litres:l,prix:+(l*pl).toFixed(2),station:st[i%st.length],plein:true});lastKm=r.km});
+  S.car.assurance={assureur:'MAIF',formule:'Tous risques',montant:46.5,periode:'mois'};
+  const kmAgo=d=>Math.round(kmAt(TODAY-d*DAY));
+  S.ents=[{id:'e1',date:iso(TODAY-80*DAY),km:kmAgo(80),categorie:'Vidange',libelle:'Vidange et filtre à huile',details:'Total Quartz Ineo ECS 5W-30, 4,25 L · filtre Purflux L358',prix:92,lieu:'Norauto'},
+   {id:'e2',date:iso(TODAY-41*DAY),km:kmAgo(41),categorie:'Freins',libelle:'Plaquettes avant',details:'Bosch 0 986 494 xxx',prix:96,lieu:'Garage du centre'},
+   {id:'e3',date:iso(TODAY-12*DAY),km:kmAgo(12),categorie:'Essuie-glaces',libelle:'Balais d\'essuie-glace avant',details:'Bosch Aerotwin',prix:29,lieu:'Fait moi-même'}];
+
+  {const H=[48.835,2.240],PL=[['Bureau',[48.892,2.238],9.5,.55],['Supermarché',[48.823,2.268],3.2,.25],['Salle de sport',[48.846,2.276],2.8,.2],['Versailles',[48.805,2.120],14,.06],['Orly',[48.728,2.360],19,.03],['Saint-Germain-en-Laye',[48.898,2.093],18,.04]];
+   const way=(a,b)=>{const n=6,out=[a];for(let i=1;i<n;i++){const f=i/n,j=Math.sin(f*Math.PI)*.006*(rnd()-.5);out.push([+(a[0]+(b[0]-a[0])*f+j).toFixed(4),+(a[1]+(b[1]-a[1])*f-j).toFixed(4)])}out.push(b);return out};
+   S.trips=[];for(let t=TODAY-70*DAY;t<=TODAY;t+=DAY){const wd=new Date(t).getUTCDay(),d=iso(t);let k=0;const go=(pl,h1,h2)=>{const km=+(pl[2]*(.95+rnd()*.15)).toFixed(1),mn=Math.round(km*2.4+rnd()*8),fin=(h,m)=>String(h+Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+       S.trips.push({id:d+'-'+(k++),date:d,debut:fin(h1,0),fin:fin(h1,mn),km,de:'Domicile',vers:pl[0],path:way(H,pl[1])});
+       S.trips.push({id:d+'-'+(k++),date:d,debut:fin(h2,0),fin:fin(h2,mn),km,de:pl[0],vers:'Domicile',path:way(pl[1],H)})};
+     if(wd>0&&wd<6){if(rnd()<.8)go(PL[0],8,18);if(rnd()<.2)go(PL[2],19,20)}else{for(const pl of PL.slice(1))if(rnd()<pl[3]*2)go(pl,10+Math.floor(rnd()*4),15+Math.floor(rnd()*3))}}}
+  S.planDoc={source:'defaut',valideLe:iso(TODAY-60*DAY),items:defaultPlan(S.car).map(x=>x.k==='plaquettes'||x.k==='disques'?{...x,dernier:{date:'2021-03-15',km:61000}}:x.k==='distribution'?{...x,dernier:{date:'2019-06-01',km:0}}:x.k==='ct'?{...x,dernier:{date:iso(TODAY-700*DAY),km:kmAgo(92)-21000}}:x),huile:{viscosite:'0W-30',norme:'PSA B71 2312',capacite:'3,5'}};
+  S.diags=[{id:'g1',date:iso(TODAY-20*DAY),km:kmAgo(20),titre:'Bruit aigu en freinant le matin',symptome:'Bruit aigu en freinant le matin',echanges:[{q:'Quand est-ce que ça arrive ?',r:'En freinant'}],causes:[{cause:'Disques légèrement oxydés par l\'humidité',probabilite:'élevée',pourquoi:'Disparaît après quelques freinages.'}],urgence:'rouler',danger:[],resume:'Bruit aigu au freinage le matin, disparaît après quelques freinages.',mode:'exemple'}];
+  S.status='ready';
+}
+async function init(){
+  if(!S.demo&&!window.claude){S.demo=true;S.standalone=true}
+  if(S.demo){loadDemo();render();return}
+  const timer=setTimeout(()=>{if(S.status==='loading'){S.status='error';render()}},10000);
+  const db=await window.claude?.use?.('db');
+  if(!db){clearTimeout(timer);S.status='nodb';render();return}
+  S.db=db;let got=0;const done=()=>{if(++got>=7&&S.status==='loading'){clearTimeout(timer);S.status='ready';render()}};
+  db.doc('car/main').onSnapshot(sn=>{S.car=sn.exists?sn.data():null;if(S.status==='ready'&&!['add','car'].includes(S.tab))render();done()},e=>{S.status='error';S.err=e.message;render()});
+  db.collection('readings').onSnapshot(q=>{S.readings=q.docs.map(d=>({id:d.id,...d.data()}));if(S.status==='ready'&&!['add','car'].includes(S.tab))render();done()},e=>{S.status='error';S.err=e.message;render()});
+  db.collection('trajets').onSnapshot(q=>{S.trips=q.docs.flatMap(d=>d.data().trips||[]);if(S.status==='ready'&&!['add','car'].includes(S.tab))render();done()},e=>{S.status='error';S.err=e.message;render()});
+  db.collection('entretiens').onSnapshot(q=>{S.ents=q.docs.map(d=>({id:d.id,...d.data()}));if(S.status==='ready'&&!['add','car'].includes(S.tab))render();done()},e=>{S.status='error';S.err=e.message;render()});
+  db.doc('plan/main').onSnapshot(sn=>{S.planDoc=sn.exists?sn.data():null;if(S.status==='ready'&&!['add','car','diag'].includes(S.tab)&&!S.draft)render();done()},e=>{S.status='error';S.err=e.message;render()});
+  db.collection('diagnostics').onSnapshot(q=>{S.diags=q.docs.map(d=>({id:d.id,...d.data()}));if(S.status==='ready'&&S.tab==='history')render();done()},e=>{S.status='error';S.err=e.message;render()});
+  db.collection('fuel').onSnapshot(q=>{S.fuel=q.docs.map(d=>({id:d.id,...d.data()}));if(S.status==='ready'&&!['add','car'].includes(S.tab))render();done()},e=>{S.status='error';S.err=e.message;render()});
+}
+if(!S.demo)window.claude?.use?.('sample').then(x=>{S.sample=x;if(['add','maint','diag'].includes(S.tab)&&S.status==='ready'&&!S.dg)render()});
+if(!S.demo)window.claude?.use?.('dictation').then(d=>{if(d)wireDict(d)});
+window.claude?.use?.('downloads').then(d=>{S.downloads=d});
+
+/* ---------- vues ---------- */
+const carLine=c=>[[c.marque,c.modele].filter(Boolean).join(' '),c.annee,[c.moteur&&c.moteur.toLowerCase(),c.version].filter(Boolean).join(' '),c.couleurNom&&c.couleurNom.toLowerCase()].filter(Boolean).map(esc).join(' · ');
+
+/* ---------- catalogue ---------- */
+const TYPES={
+ citadine:{n:'Citadine',L:3.7,W:1.68,gr:.28,belt:.88,roof:1.42,nose:.78,tail:.9,aF:.8,aT:.05,cT:-1.5,cB:-1.78,wr:.3,wb:1.22},
+ compacte:{n:'Compacte',L:4.2,W:1.75,gr:.28,belt:.88,roof:1.42,nose:.76,tail:.9,aF:.95,aT:.15,cT:-1.6,cB:-2.0,wr:.31,wb:1.35},
+ berline:{n:'Berline',L:4.6,W:1.78,gr:.27,belt:.84,roof:1.38,nose:.72,tail:.86,aF:1.0,aT:.25,cT:-1.0,cB:-1.65,wr:.32,wb:1.45},
+ break:{n:'Break',L:4.6,W:1.78,gr:.28,belt:.86,roof:1.42,nose:.74,tail:.9,aF:1.0,aT:.25,cT:-2.1,cB:-2.25,wr:.32,wb:1.45},
+ suv:{n:'SUV',L:4.4,W:1.85,gr:.4,belt:1.08,roof:1.72,nose:.98,tail:1.08,aF:1.0,aT:.3,cT:-1.85,cB:-2.12,wr:.38,wb:1.38},
+ monospace:{n:'Monospace',L:4.4,W:1.8,gr:.3,belt:.95,roof:1.72,nose:.82,tail:.95,aF:1.45,aT:.55,cT:-1.95,cB:-2.15,wr:.32,wb:1.4},
+ coupe:{n:'Coupé',L:4.3,W:1.8,gr:.25,belt:.78,roof:1.22,nose:.64,tail:.8,aF:.85,aT:-.15,cT:-.95,cB:-1.95,wr:.32,wb:1.35},
+ utilitaire:{n:'Utilitaire',L:4.6,W:1.85,gr:.32,belt:1.0,roof:1.95,nose:.86,tail:1.0,aF:1.75,aT:1.3,cT:-2.27,cB:-2.28,wr:.32,wb:1.5,van:1}
+};
+const M=(s,t)=>Object.fromEntries(s.split(',').map(x=>[x,t]));
+const CAT={
+ 'Audi':{...M('A1','citadine'),...M('A3','compacte'),...M('A4,A6','berline'),...M('Q3,Q5','suv'),...M('TT','coupe')},
+ 'BMW':{...M('Série 1','compacte'),...M('Série 3,Série 5','berline'),...M('Série 4','coupe'),...M('X1,X3','suv')},
+ 'Citroën':{...M('C1,C3','citadine'),...M('C4','compacte'),...M('C5','berline'),...M('C3 Aircross,C5 Aircross','suv'),...M('C4 Picasso','monospace'),...M('Berlingo','utilitaire')},
+ 'Dacia':{...M('Sandero,Spring','citadine'),...M('Logan','berline'),...M('Jogger','break'),...M('Duster','suv')},
+ 'Fiat':{...M('500,Panda','citadine'),...M('Tipo','compacte'),...M('Doblò','utilitaire')},
+ 'Ford':{...M('Fiesta','citadine'),...M('Focus','compacte'),...M('Mondeo','berline'),...M('Puma,Kuga','suv'),...M('Transit','utilitaire')},
+ 'Hyundai':{...M('i10,i20','citadine'),...M('i30','compacte'),...M('Kona,Tucson','suv')},
+ 'Kia':{...M('Picanto,Rio','citadine'),...M('Ceed','compacte'),...M('Niro,Sportage','suv')},
+ 'Mercedes':{...M('Classe A','compacte'),...M('Classe C,Classe E','berline'),...M('GLA,GLC','suv'),...M('Vito','utilitaire')},
+ 'Nissan':{...M('Micra','citadine'),...M('Juke,Qashqai,X-Trail','suv')},
+ 'Opel':{...M('Corsa','citadine'),...M('Astra','compacte'),...M('Mokka,Grandland','suv'),...M('Zafira','monospace')},
+ 'Peugeot':{...M('106,108,206,207,208','citadine'),...M('307,308','compacte'),...M('407,508','berline'),...M('2008,3008,5008','suv'),...M('Rifter','monospace'),...M('Partner,Expert','utilitaire')},
+ 'Renault':{...M('Twingo,Clio,Zoe','citadine'),...M('Mégane','compacte'),...M('Laguna,Talisman','berline'),...M('Captur,Arkana,Austral','suv'),...M('Scénic,Espace','monospace'),...M('Kangoo,Trafic','utilitaire')},
+ 'Seat':{...M('Ibiza','citadine'),...M('Leon','compacte'),...M('Arona,Ateca','suv')},
+ 'Skoda':{...M('Fabia','citadine'),...M('Octavia,Superb','berline'),...M('Karoq,Kodiaq','suv')},
+ 'Tesla':{...M('Model 3','berline'),...M('Model Y','suv')},
+ 'Toyota':{...M('Aygo,Yaris','citadine'),...M('Corolla','compacte'),...M('Prius','berline'),...M('C-HR,RAV4','suv')},
+ 'Volkswagen':{...M('Polo','citadine'),...M('Golf','compacte'),...M('Passat','berline'),...M('T-Roc,Tiguan','suv'),...M('Touran','monospace'),...M('Caddy','utilitaire')}
+};
+const FUELS=['Essence','Diesel','Hybride','Hybride rechargeable','Électrique','GPL','E85'];
+const VERSIONS={Essence:['1.0 70 ch','1.2 PureTech 82','1.2 PureTech 100','1.4 VTi 95','1.6 VTi 120','1.0 TSI 110','1.3 TCe 140'],Diesel:['1.4 HDi 70','1.6 HDi 90','1.6 HDi 110','1.5 dCi 90','1.5 BlueHDi 100','2.0 BlueHDi 150','2.0 TDI 150'],Hybride:['1.8 Hybrid 140','E-Tech 145','1.6 Hybrid 136'],'Hybride rechargeable':['Hybrid 225','E-Tech 160'],'Électrique':['136 ch 50 kWh','156 ch 54 kWh'],GPL:['1.0 TCe 100 GPL'],E85:['1.0 EcoBoost 125 E85']};
+const COLORS=[['Blanc','#f2f2ef'],['Noir','#16181c'],['Gris argent','#b9bec5'],['Gris foncé','#4f555d'],['Bleu','#1f4fa8'],['Bleu clair','#6aa3d8'],['Rouge','#c0262d'],['Vert','#2f6b45'],['Beige','#cdb894'],['Jaune','#e8b923'],['Orange','#e06a1f'],['Marron','#5a3a28']];
+const DIMS_RAW={
+ 'Audi':'A1:4029/1740/1409/2563,A3:4343/1816/1449/2636,A4:4762/1847/1431/2820,A6:4939/1886/1457/2924,Q3:4484/1849/1585/2680,Q5:4682/1893/1662/2819,TT:4191/1832/1353/2505',
+ 'BMW':'Série 1:4319/1799/1434/2670,Série 3:4709/1827/1442/2851,Série 4:4768/1852/1383/2851,Série 5:5060/1900/1515/2995,X1:4500/1845/1642/2692,X3:4708/1891/1676/2864',
+ 'Citroën':'C1:3466/1615/1460/2340,C3:3996/1749/1474/2540,C4:4360/1800/1525/2670,C5:4779/1860/1451/2815,C3 Aircross:4154/1756/1637/2604,C5 Aircross:4500/1859/1689/2730,C4 Picasso:4438/1826/1610/2785,Berlingo:4403/1848/1849/2785',
+ 'Dacia':'Sandero:4088/1848/1499/2604,Spring:3734/1622/1516/2423,Logan:4396/1848/1501/2648,Jogger:4547/1784/1632/2897,Duster:4341/1804/1693/2657',
+ 'Fiat':'500:3571/1627/1488/2300,Panda:3653/1643/1551/2300,Tipo:4368/1792/1495/2638,Doblò:4403/1848/1820/2785',
+ 'Ford':'Fiesta:4040/1735/1476/2493,Focus:4378/1825/1454/2700,Mondeo:4871/1852/1482/2850,Puma:4186/1805/1554/2588,Kuga:4614/1883/1666/2710,Transit:5531/2059/2000/3300',
+ 'Hyundai':'i10:3670/1680/1480/2425,i20:4040/1775/1450/2580,i30:4340/1795/1455/2650,Kona:4350/1825/1580/2660,Tucson:4500/1865/1650/2680',
+ 'Kia':'Picanto:3595/1595/1485/2400,Rio:4065/1725/1450/2580,Ceed:4310/1800/1447/2650,Niro:4420/1825/1545/2720,Sportage:4515/1865/1650/2680',
+ 'Mercedes':'Classe A:4419/1796/1440/2729,Classe C:4751/1820/1438/2865,Classe E:4949/1880/1468/2961,GLA:4410/1834/1611/2729,GLC:4716/1890/1640/2888,Vito:5140/1928/1910/3200',
+ 'Nissan':'Micra:3999/1743/1455/2525,Juke:4210/1800/1595/2636,Qashqai:4425/1835/1625/2665,X-Trail:4680/1840/1725/2705',
+ 'Opel':'Corsa:4060/1765/1435/2538,Astra:4374/1860/1470/2675,Mokka:4151/1791/1534/2557,Grandland:4477/1856/1609/2675,Zafira:4666/1884/1685/2760',
+ 'Peugeot':'106:3680/1590/1380/2385,108:3475/1615/1460/2340,206:3835/1652/1428/2442,207:4030/1720/1472/2540,208:4055/1745/1430/2540,307:4202/1746/1510/2608,308:4367/1852/1441/2675,407:4676/1811/1445/2725,508:4750/1859/1403/2793,2008:4300/1770/1550/2605,3008:4447/1841/1624/2675,5008:4641/1844/1646/2840,Rifter:4403/1848/1878/2785,Partner:4403/1848/1880/2785,Expert:4959/1920/1905/3275',
+ 'Renault':'Twingo:3615/1647/1554/2492,Clio:4050/1798/1440/2583,Zoe:4087/1787/1562/2588,Mégane:4359/1814/1447/2669,Laguna:4695/1811/1445/2756,Talisman:4848/1868/1463/2808,Captur:4227/1797/1576/2639,Arkana:4568/1821/1571/2720,Austral:4510/1825/1645/2667,Scénic:4406/1866/1653/2734,Espace:4857/1888/1677/2884,Kangoo:4486/1860/1838/2716,Trafic:4999/1956/1971/3098',
+ 'Seat':'Ibiza:4059/1780/1444/2564,Leon:4368/1800/1456/2686,Arona:4138/1780/1552/2566,Ateca:4381/1841/1615/2638',
+ 'Skoda':'Fabia:4108/1780/1459/2564,Octavia:4689/1829/1470/2686,Superb:4869/1864/1469/2841,Karoq:4390/1841/1603/2638,Kodiaq:4697/1882/1655/2791',
+ 'Tesla':'Model 3:4694/1849/1443/2875,Model Y:4751/1921/1624/2890',
+ 'Toyota':'Aygo:3465/1615/1460/2340,Yaris:3940/1745/1500/2560,Corolla:4370/1790/1435/2640,Prius:4600/1780/1430/2750,C-HR:4360/1795/1555/2640,RAV4:4600/1855/1685/2690',
+ 'Volkswagen':'Polo:4053/1751/1446/2552,Golf:4284/1789/1456/2636,Passat:4775/1832/1483/2786,T-Roc:4234/1819/1573/2603,Tiguan:4486/1839/1654/2681,Touran:4527/1829/1659/2786,Caddy:4500/1855/1797/2755'
+};
+const DIMS=Object.fromEntries(Object.entries(DIMS_RAW).map(([b,s])=>[b,Object.fromEntries(s.split(',').map(x=>{const[m,d]=x.split(':');return[m,d.split('/').map(Number)]}))]));
+const dimsOf=c=>DIMS[c.marque]?.[c.modele]||null;
+const m2=v=>(v/1000).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' m';
+function scaleType(b,d){if(!d)return b;const[L,W,H,WB]=d.map(v=>v/1000),sx=L/b.L,sy=H/(b.roof+.035);return{...b,L,W,gr:b.gr*sy,belt:b.belt*sy,roof:b.roof*sy,nose:b.nose*sy,tail:b.tail*sy,aF:b.aF*sx,aT:b.aT*sx,cT:b.cT*sx,cB:b.cB*sx,wb:WB/2,wr:b.wr*Math.min(1.1,Math.max(.92,sy))}}
+const typeOf=c=>c.carrosserie||CAT[c.marque]?.[c.modele]||'compacte';
+const colorOf=c=>c.couleur||'#b9bec5';
+
+/* ---------- miniature 3D ---------- */
+const V3={r:null,ro:null,key:'',ang:3.75,drag:null,run:false};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function buildCar(type,color,dims){
+  const T3=THREE,t=scaleType(TYPES[type]||TYPES.compacte,dims),g=new T3.Group(),L=t.L/2;
+  const paint=new T3.MeshStandardMaterial({color,metalness:.15,roughness:.38});
+  const glass=new T3.MeshStandardMaterial({color:0x26334a,metalness:.4,roughness:.15});
+  const black=new T3.MeshStandardMaterial({color:0x1b1d21,roughness:.8});
+  const ext=(pts,depth,mat,bev=.05)=>{const s=new T3.Shape();pts.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));const geo=new T3.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:3,steps:1});geo.translate(0,0,-depth/2);return new T3.Mesh(geo,mat)};
+  const W=t.W-.1;
+  g.add(ext([[-L,t.gr],[-L,t.tail],[t.cB,t.belt],[t.aF,t.belt],[L,t.nose],[L,t.gr]],W,paint,.08));
+  g.add(ext([[t.cB+.04,t.belt],[t.cT,t.roof-.02],[t.aT,t.roof-.02],[t.aF-.04,t.belt]],W-.16,glass,.03));
+  const roof=new T3.Mesh(new T3.BoxGeometry(t.aT-t.cT+.06,.07,W-.06),paint);roof.position.set((t.aT+t.cT)/2,t.roof,0);g.add(roof);
+  const bx=t.van?t.aT-.35:(t.aT+t.cT)/2+.15,pil=new T3.Mesh(new T3.BoxGeometry(t.van?bx-t.cB:.09,t.roof-t.belt,W-.04),paint);pil.position.set(t.van?(bx+t.cB)/2:bx,(t.roof+t.belt)/2,0);g.add(pil);
+  const sk=new T3.Mesh(new T3.BoxGeometry(t.L+.12,.14,W+.12),black);sk.position.y=t.gr+.04;g.add(sk);
+  const lamp=(x,c,e)=>{const m=new T3.Mesh(new T3.BoxGeometry(.06,.1,.34),new T3.MeshStandardMaterial({color:c,emissive:e,emissiveIntensity:.6}));for(const z of[-1,1]){const k=m.clone();k.position.set(x,(x>0?t.nose:t.tail)-.12,z*(W/2-.12));g.add(k)}};
+  lamp(L+.08,0xfff6dd,0x887755);lamp(-L-.08,0xd21f2a,0x7a0b10);
+  const tyre=new T3.CylinderGeometry(t.wr,t.wr,.24,28),hub=new T3.CylinderGeometry(t.wr*.55,t.wr*.55,.25,20),hubM=new T3.MeshStandardMaterial({color:0xc9ced6,metalness:.6,roughness:.3});
+  for(const x of[-t.wb,t.wb])for(const z of[-1,1]){const w=new T3.Mesh(tyre,black),h=new T3.Mesh(hub,hubM);for(const m of[w,h]){m.rotation.x=Math.PI/2;m.position.set(x,t.wr,z*(W/2+.02));g.add(m)}}
+  const c=document.createElement('canvas');c.width=c.height=128;const cx=c.getContext('2d'),gr=cx.createRadialGradient(64,64,8,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=gr;cx.fillRect(0,0,128,128);
+  const sh=new T3.Mesh(new T3.PlaneGeometry(t.L+1,W+1),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(c),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.005;g.add(sh);
+  return g;
+}
+const MODELS={'Peugeot|207':{url:'p207.json',credit:'Modèle 3D : Qba, Blend Swap, CC BY 3.0'}};
+const modelOf=c=>MODELS[(c.marque||'')+'|'+(c.modele||'')]||null;
+const GL={};
+function loadModel(url){return GL[url]??=new Promise((res,rej)=>{if(!THREE.GLTFLoader)return rej(new Error('no loader'));new THREE.GLTFLoader().load(url,g=>res(g.scene),undefined,rej)})}
+function fitModel(src,color,dims){
+  const T3=THREE,inner=src.clone(true);
+  inner.traverse(o=>{if(!o.isMesh)return;const fix=m=>{const c=m.clone();if(/^carpaint/.test(m.name)){c.color.set(color);c.metalness=.2;c.roughness=.35}else if(c.metalness>.5){c.metalness=.45;c.roughness=.3}return c};o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material)});
+  const wrap=new T3.Group();wrap.add(inner);
+  let b=new T3.Box3().setFromObject(wrap),sz=b.getSize(new T3.Vector3());
+  if(sz.z>sz.x){inner.rotation.y=MODEL_TURN;b=new T3.Box3().setFromObject(wrap);sz=b.getSize(new T3.Vector3())}else if(MODEL_FLIP)inner.rotation.y=Math.PI;
+  b=new T3.Box3().setFromObject(wrap);sz=b.getSize(new T3.Vector3());
+  const L=dims?dims[0]/1000:4,k=L/sz.x,c=b.getCenter(new T3.Vector3());
+  inner.position.set(-c.x,-b.min.y,-c.z);const g=new T3.Group();wrap.scale.setScalar(k);g.add(wrap);
+  g.add(blob(L,sz.z*k));return g;
+}
+const MODEL_TURN=-Math.PI/2,MODEL_FLIP=false;
+function blob(l,w){const T3=THREE,c=document.createElement('canvas');c.width=c.height=128;const cx=c.getContext('2d'),gr=cx.createRadialGradient(64,64,8,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=gr;cx.fillRect(0,0,128,128);const sh=new T3.Mesh(new T3.PlaneGeometry(l+1,w+1),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(c),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.005;return sh}
+function setCar(obj){if(V3.car){V3.turn.remove(V3.car);V3.car.traverse(o=>{o.geometry?.dispose();(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m?.dispose?.())})}V3.car=obj;V3.turn.add(obj)}
+function mount3d(box,car){
+  if(!box)return;
+  if(!window.THREE){box.hidden=true;return}
+  try{
+  if(!V3.r){
+    const T3=THREE,r=new T3.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));
+    const sc=new T3.Scene(),cam=new T3.PerspectiveCamera(28,1,.1,100);
+    sc.add(new T3.HemisphereLight(0xffffff,0x556677,.85));const k=new T3.DirectionalLight(0xffffff,.85);k.position.set(4,7,5);sc.add(k);const f=new T3.DirectionalLight(0xffffff,.3);f.position.set(-5,3,-4);sc.add(f);
+    const turn=new T3.Group();sc.add(turn);
+    const pl=new T3.Mesh(new T3.CylinderGeometry(3,3.08,.16,72),new T3.MeshStandardMaterial({color:0xe8edf4,roughness:.6}));pl.position.y=-.08;turn.add(pl);
+    const rim=new T3.Mesh(new T3.CylinderGeometry(3.09,3.09,.04,72),new T3.MeshStandardMaterial({color:0x9aa6b6,roughness:.5}));rim.position.y=-.15;turn.add(rim);
+    Object.assign(V3,{r,sc,cam,turn});
+    const el=r.domElement;
+    el.addEventListener('pointerdown',e=>{V3.drag=e.clientX;el.setPointerCapture(e.pointerId)});
+    el.addEventListener('pointermove',e=>{if(V3.drag==null)return;V3.ang+=(e.clientX-V3.drag)*.012;V3.drag=e.clientX;if(still)frame()});
+    const up=()=>V3.drag=null;el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  }
+  const dm=dimsOf(car),key=typeOf(car)+colorOf(car)+dm;
+  if(key!==V3.key){V3.key=key;const md=modelOf(car);
+    if(md&&GL[md.url+'ok'])setCar(fitModel(GL[md.url+'ok'],colorOf(car),dm));else setCar(buildCar(typeOf(car),colorOf(car),dm));
+    if(md&&!GL[md.url+'ok'])loadModel(md.url).then(sc=>{GL[md.url+'ok']=sc;if(V3.key===key){setCar(fitModel(sc,colorOf(car),dm));frame()}}).catch(()=>{});}
+  const cr=box.querySelector('.credit'),md2=modelOf(car);if(cr)cr.textContent=md2?md2.credit:'';
+  box.prepend(V3.r.domElement);
+  V3.ro?.disconnect();V3.ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;V3.r.setSize(w,h,false);const a=w/h;V3.cam.aspect=a;const d=Math.max(8.6,3.7/(Math.tan(14*Math.PI/180)*a));V3.cam.position.set(0,d*.42,d);V3.cam.lookAt(0,.35,0);V3.cam.updateProjectionMatrix();frame()});V3.ro.observe(box);
+  if(!V3.run&&!still){V3.run=true;requestAnimationFrame(tick)}
+  }catch(e){box.hidden=true}
+}
+function frame(){V3.turn.rotation.y=V3.ang;V3.r.render(V3.sc,V3.cam)}
+function tick(){if(!V3.r.domElement.isConnected){V3.run=false;return}if(V3.drag==null&&!document.hidden)V3.ang+=.004;frame();requestAnimationFrame(tick)}
+function hero(title,sub){return`<section class="hero"><div class="wrap"><h1>${title}</h1><p class="car">${sub}</p></div></section>`}
+function viewHome(){
+  const rs=sorted(),last=rs.at(-1),f=forecast(),d=new Date(TODAY),y=d.getUTCFullYear(),m=d.getUTCMonth();
+  const digits=String(Math.round(last?.km??0)).padStart(6,'0').split('').map(x=>`<span>${x}</span>`).join('');
+  const mStart=Date.UTC(y,m,1),qStart=Date.UTC(y,Math.floor(m/3)*3,1),qEnd=Date.UTC(y,Math.floor(m/3)*3+3,1),yStart=Date.UTC(y,0,1),yEnd=Date.UTC(y+1,0,1);
+  const month=kmAt(Math.min(TODAY,toT(last.date)))-kmAt(mStart);
+  const q=Math.floor(m/3)+1;
+  const stat=(lab,num,rng)=>`<div class="stat"><p class="lab">${lab}</p><p class="num">${num}</p><p class="rng">${rng}</p></div>`;
+  let stats=stat('Ce mois-ci',fmt(month)+' km','depuis le 1er '+new Date(mStart).toLocaleDateString('fr-FR',{month:'long',timeZone:'UTC'}));
+  if(f.ok){
+    const part=t=>t<f.t0?' (depuis le 1er relevé)':'';
+    const per=(a,b)=>r=>f.proj(r,b)-kmAt(a);
+    const Q=per(qStart,qEnd),Y=per(yStart,yEnd);
+    stats+=stat(`Prévision T${q}`,'≈ '+fmt(Q(f.prob))+' km',`entre ${fmt(Q(f.low))} et ${fmt(Q(f.high))}${part(qStart)}`);
+    stats+=stat(`Prévision ${y}`,'≈ '+fmt(Y(f.prob))+' km',`entre ${fmt(Y(f.low))} et ${fmt(Y(f.high))}${part(yStart)}`);
+  }
+  const cs=conso();if(cs.avg)stats+=stat('Consommation',f1(cs.avg)+' L/100',`${f2(cs.eur)} € aux 100 km · ${cs.n} plein${cs.n>1?'s':''}`);
+  const nst=(stats.match(/class="stat"/g)||[]).length;
+  return`<section class="hero"><div class="wrap hero-grid"><div><p class="car">${carLine(S.car)}</p><h1>Carnet de voiture</h1>
+  <div class="odo" aria-label="${fmt(last.km)} kilomètres">${digits}<b>km</b></div>
+  <p class="sub">Dernier relevé le ${fdate(last.date)} · ${esc(SRC[last.source]||last.source)}${(TODAY-toT(last.date))/DAY>=10?' · pensez à faire un relevé':''}</p><button class="hlink" data-tab="car">Ma voiture ›</button></div>
+  <div class="stage" id="stage" aria-label="Miniature 3D de la voiture"><span class="hint">Glissez pour tourner</span><span class="credit"></span></div></div></section>
+  <section class="body"><div class="wrap">
+  <div class="stats${nst===4?' four':''}">${stats}</div>
+  ${nextBlock()}
+  ${weekBlock()}
+  ${periodBar()}
+  ${costBlock()}
+  ${f.ok?`<h2>Kilométrage · ${perRange().label}</h2><div class="fig" id="fig"></div>
+  <p class="note">Trait plein : vos relevés. Pointillés (si la période n'est pas finie) : rythme probable de ${fmt(f.prob)} km par jour, zone claire : fourchette basse à haute. Calculé sur ${fmt(f.span)} jours de données.</p>
+  <details><summary>Comment la prévision est calculée</summary>
+  <p>On calcule le rythme en km par jour entre chaque paire de relevés, puis on en fait la moyenne en donnant plus de poids aux semaines récentes (le poids est divisé par deux tous les 30 jours). On compare ce rythme à celui des 28 derniers jours (${fmt(f.recent)} km/j) et à la moyenne depuis le premier relevé (${fmt(f.overall)} km/j). La fourchette va du plus bas de ces trois rythmes moins 10 % au plus haut plus 10 %.</p>
+  <p>La projection part du dernier relevé jusqu'à la fin du trimestre et de l'année. Elle se met à jour à chaque nouveau relevé.</p></details>`
+  :`<div class="empty"><h2>Prévision bientôt disponible</h2><p>La prévision du trimestre et de l'année s'affiche après 2 semaines de relevés, pour ne pas extrapoler à partir de quelques jours. Encore ${f.need} jour${f.need>1?'s':''} : ajoutez un relevé de temps en temps.</p></div>`}
+  </div></section>`;
+}
+function costBlock(){
+  const P=perRange(),inP=x=>x.date&&toT(x.date)>=P.s&&toT(x.date)<P.e,f0=firstData();
+  const fe=S.fuel.filter(inP).reduce((a,x)=>a+(x.prix||0),0),me=S.ents.filter(inP).reduce((a,x)=>a+(x.prix||0),0);
+  const A=S.car.assurance,insM=A&&A.montant>0?(A.periode==='an'?A.montant/12:A.montant):0;
+  const s0=Math.max(P.s,f0),eE=Math.min(P.e,TODAY+DAY),months=Math.max(.03,(eE-s0)/DAY/30.44),ins=insM*months,tot=fe+me+ins;
+  const km=kmAt(Math.min(P.e,TODAY))-kmAt(P.s),one=S.per.kind==='mois';
+  const rows=[['Carburant',fe,'var(--blue)',`${S.fuel.filter(inP).length} plein${S.fuel.filter(inP).length>1?'s':''}`],['Entretien et pièces',me,'var(--yel)',`${S.ents.filter(inP).length} intervention${S.ents.filter(inP).length>1?'s':''}`],['Assurance',ins,'var(--mute)',A&&insM?[A.assureur,A.formule,eur(insM)+' par mois'].filter(Boolean).map(esc).join(' · '):'non renseignée']];
+  const mx=Math.max(...rows.map(r=>r[1]),1);
+  return`<section class="cost"><h2>Coût de la voiture</h2>
+   <p class="big"><span class="num">${eur(one?tot:tot/months)}</span> ${one?(P.e>TODAY?'ce mois-ci, à ce jour':'sur le mois'):'par mois en moyenne'}</p>
+   ${monthBars()}
+   <div class="crows">${rows.map(([l,v,c,sub])=>`<div class="cr"><div><p>${l}</p><p class="li-sub">${sub}</p></div><div class="track"><i style="width:${(v/mx*100).toFixed(1)}%;background:${c}"></i></div><b>${eur(v)}</b></div>`).join('')}</div>
+   <p class="note">${P.label} : ${eur(tot)} au total${km>0?`, ${fmt(km)} km parcourus, soit ${f2(tot/km)} € du km`:''}.${insM?' L\'assurance est répartie par mois.':' Ajoutez votre assurance dans Ma voiture pour un coût complet.'}</p></section>`;
+}
+function viewAdd(){
+  const photoOk=!!S.sample,today=iso(TODAY),m=S.mode;
+  const ch=(k,t,sub,dis)=>`<button class="choice" data-mode="${k}" aria-pressed="${m===k}" ${dis?'disabled':''}><b>${t}</b><span>${sub}</span></button>`;
+  let body='';
+  if(m==='photo'||m==='manuel')body=`<form id="add">
+   ${m==='photo'?`<label>Photo du compteur<input type="file" id="f-photo" accept="image/*" capture="environment"></label>
+   ${S.photo?`<img class="thumb" src="${S.photo}" alt="Photo du compteur">`:''}
+   <div id="f-read">${S.reading?'<p class="msg warn">Lecture du compteur en cours…</p>':''}</div>`:''}
+   <div class="row2"><label>Date<input type="date" id="f-date" value="${today}" max="${today}"></label>
+   <label>Kilométrage<input type="number" id="f-km" inputmode="numeric" min="0" step="1" placeholder="ex. 84 950"></label></div>
+   <div id="f-check"></div>
+   <button class="btn" id="f-save" disabled>Enregistrer le relevé</button>
+  </form>`;
+  if(m==='ticket')body=`<form id="ticket">
+   ${photoOk?`<label>Photo du ticket (facultatif)<input type="file" id="t-photo" accept="image/*" capture="environment"></label><img class="thumb" id="t-thumb" alt="Photo du ticket" hidden><div id="t-read"></div>`:''}
+   <div class="row2"><label>Date<input type="date" id="t-date" value="${today}" max="${today}"></label>
+   <label>Station<input id="t-station" placeholder="ex. Total, Leclerc"></label></div>
+   <div class="row3"><label>Litres<input type="number" id="t-litres" inputmode="decimal" step="0.01" min="0" placeholder="ex. 38,52"></label>
+   <label>Prix payé (€)<input type="number" id="t-prix" inputmode="decimal" step="0.01" min="0" placeholder="ex. 66,40"></label>
+   <label>Km au compteur<input type="number" id="t-km" inputmode="numeric" step="1" min="0" placeholder="conseillé"></label></div>
+   <label class="check"><input type="checkbox" id="t-plein" checked> Plein complet (nécessaire pour calculer la consommation)</label>
+   <div id="t-check"></div>
+   <button class="btn" id="t-save" disabled>Enregistrer le plein</button>
+  </form>`;
+  if(m==='entretien')body=`<form id="ent">
+   <div class="row2"><label>Date<input type="date" id="e-date" value="${today}" max="${today}"></label>
+   <label>Km au compteur<input type="number" id="e-km" inputmode="numeric" step="1" min="0" placeholder="conseillé"></label></div>
+   <div class="row2"><label>Catégorie<select id="e-cat">${CATS.map(c=>`<option${S.prefill?.cat===c?' selected':''}>${c}</option>`).join('')}</select></label>
+   <label>Prix (€)<input type="number" id="e-prix" inputmode="decimal" step="0.01" min="0" placeholder="ex. 89"></label></div>
+   <label>Intervention<input id="e-lib" placeholder="ex. Vidange et filtre à huile" required value="${esc(S.prefill?.lib||'')}"></label>
+   <label>Pièces, marques, références<textarea id="e-det" rows="2" placeholder="ex. Total Quartz 5W-30, 4,25 L · filtre Purflux L358"></textarea></label>
+   <label>Lieu<input id="e-lieu" list="e-lieux" placeholder="Garage ou fait moi-même"><datalist id="e-lieux"><option value="Fait moi-même"><option value="Norauto"><option value="Feu Vert"><option value="Speedy"><option value="Midas"><option value="Garage Peugeot"></datalist></label>
+   <div id="e-check"></div>
+   <button class="btn" id="e-save">Enregistrer l'entretien</button></form>`;
+  if(m==='maps'){const P=S.plan;body=`<div class="sum"><b>Exporter la Chronologie Google Maps</b>
+   <ol class="steps"><li>Android : Paramètres › Position › Services de localisation › Chronologie › Exporter les données de la Chronologie. Vous obtenez <i>Timeline.json</i>.</li>
+   <li>iPhone : Google Maps › votre photo › Vos données dans Maps › Exporter les données de la Chronologie.</li>
+   <li>Ancien export Google Takeout : prenez les fichiers JSON du dossier <i>Semantic Location History</i> (plusieurs à la fois si besoin).</li></ol></div>
+   <form id="maps" style="margin-top:16px"><label>Fichier(s) JSON de la Chronologie<input type="file" id="m-file" accept=".json,application/json" multiple></label>
+   <div id="m-out">${P?planHtml(P):''}</div></form>
+   <p class="note" style="margin-top:12px">Le fichier est lu sur votre téléphone. Seuls les relevés calculés sont enregistrés, pas vos trajets ni vos lieux.</p>`}
+  return hero('Ajouter des km','Chaque relevé est vérifié avant d\'être enregistré.')+`<section class="body"><div class="wrap">
+  <div class="choices">
+   ${ch('photo','Photo du compteur',photoOk?'Claude lit le chiffre, vous validez.':'Indisponible ici : ouvrez le carnet dans claude.ai.',!photoOk)}
+   ${ch('ticket','Ticket de carburant','Litres, prix, consommation.')}
+   ${ch('maps','Import Google Maps','Vos trajets en voiture.')}
+   ${ch('manuel','Saisie','Date et kilométrage.')}
+   ${ch('entretien','Entretien ou pièce','Vidange, freins, pneus… avec le prix.')}
+  </div>${body}</div></section>`;
+}
+function planHtml(P){
+  if(!P.trips)return'<p class="msg err">Aucun trajet en voiture trouvé dans ce fichier. Vérifiez que c\'est bien un export de la Chronologie.</p>';
+  const sk=[P.skip.dup&&`${P.skip.dup} jour${P.skip.dup>1?'s':''} déjà relevé${P.skip.dup>1?'s':''}`,P.skip.bad&&`${P.skip.bad} incohérent${P.skip.bad>1?'s':''} avec vos relevés`,P.skip.noref&&`${P.skip.noref} sans relevé de référence`].filter(Boolean).join(', ');
+  return`<div class="sum" style="margin-top:12px"><b>${P.trips} trajet${P.trips>1?'s':''} en voiture, ${fmt(P.total)} km</b>
+   <p>Du ${fdate(P.from)} au ${fdate(P.to)}. Les autres déplacements (à pied, train, bus…) sont ignorés.</p>
+   <p>${P.add.length} relevé${P.add.length>1?'s':''} estimé${P.add.length>1?'s':''} à ajouter (un par semaine, le dimanche), calculé${P.add.length>1?'s':''} à partir de vos relevés existants.${sk?' Écartés : '+sk+'.':''}</p>
+   ${P.add.length?`<ul class="list">${P.add.slice(0,6).map(r=>`<li><span>${fdate(r.date)}</span><span class="li-km">${fmt(r.km)} km</span><span></span></li>`).join('')}</ul>${P.add.length>6?`<p class="note">… et ${P.add.length-6} autres.</p>`:''}
+   `:''}
+   <label class="check"><input type="checkbox" id="m-keep" checked> Garder aussi les trajets pour la carte${P.geo?'':' (ce fichier ne contient pas de positions)'}</label>
+   <button type="button" class="btn" id="m-go">Importer</button>${''}</div>`;
+}
+/* ---------- trajets et carte ---------- */
+const PERIPH=[[48.878,2.283],[48.894,2.313],[48.898,2.360],[48.897,2.386],[48.878,2.410],[48.864,2.409],[48.847,2.410],[48.828,2.389],[48.819,2.359],[48.823,2.325],[48.832,2.288],[48.848,2.257],[48.871,2.275],[48.878,2.283]];
+const SEINE=[[48.790,2.420],[48.817,2.440],[48.828,2.395],[48.840,2.373],[48.853,2.352],[48.858,2.335],[48.862,2.315],[48.861,2.295],[48.852,2.283],[48.842,2.268],[48.835,2.255],[48.845,2.235],[48.865,2.230],[48.885,2.250],[48.905,2.270],[48.925,2.290],[48.945,2.320],[48.950,2.280],[48.945,2.240],[48.920,2.190],[48.890,2.160],[48.895,2.110],[48.930,2.130],[48.955,2.160],[48.980,2.120],[48.990,2.090],[48.960,2.050],[48.935,2.030],[48.990,1.900],[48.995,1.720],[49.080,1.520],[49.240,1.200],[49.420,1.080],[49.380,0.800],[49.440,0.350],[49.470,0.100]];
+const OISE=[[49.140,2.250],[49.100,2.170],[49.070,2.120],[49.052,2.098],[49.040,2.075],[49.030,2.050],[49.015,2.045],[49.005,2.065],[48.990,2.090]];
+const TOWNS=[['Paris',48.857,2.345],['Argenteuil',48.947,2.248],['Saint-Germain-en-Laye',48.898,2.093],['Conflans',48.992,2.097],['Mantes-la-Jolie',48.990,1.717],['Rouen',49.443,1.099],['Évry',48.629,2.441]];
+const hav=(a,b)=>{const r=Math.PI/180,d1=(b[0]-a[0])*r,d2=(b[1]-a[1])*r,x=Math.sin(d1/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const short=n=>String(n||'').replace(/\s*\(.*\)$/,'');
+function tripData(){
+  const P=perRange(),T=S.trips.filter(t=>t.date&&toT(t.date)>=P.s&&toT(t.date)<P.e).sort((a,b)=>a.id<b.id?-1:1);
+  const places=[];const place=(ll,name)=>{if(!ll)return null;let p=places.find(q=>hav(q.ll,ll)<.5);if(!p){p={ll,name:name||'',n:0,id:'p'+places.length};places.push(p)}if(name&&!p.name)p.name=name;p.n++;return p};
+  const routes=new Map();
+  for(const t of T){const a=t.path?.[0],b=t.path?.at(-1),pa=place(a,t.de),pb=place(b,t.vers);t._a=pa;t._b=pb;
+    const k=pa&&pb?[pa.id,pb.id].sort().join('-'):'?';t._k=k;const r=routes.get(k)??{k,n:0,km:0,path:t.path,a:pa,b:pb};r.n++;r.km+=t.km;routes.set(k,r)}
+  places.sort((a,b)=>b.n-a.n);let u=1;places.forEach(p=>{if(!p.name)p.name=p===places[0]?'Lieu le plus fréquent':'Lieu '+(u++)});
+  return{P,T,places,routes:[...routes.values()].sort((a,b)=>b.km-a.km)};
+}
+function viewTrips(){
+  const D=tripData(),{P,T}=D,km=T.reduce((a,t)=>a+t.km,0),sh=T.filter(t=>t.km<5).length,diesel=/diesel/i.test(S.car.moteur||'');
+  const longest=T.reduce((m,t)=>t.km>(m?.km||0)?t:m,null),geo=T.some(t=>t.path);
+  const stat=(l,n,r)=>`<div class="stat"><p class="lab">${l}</p><p class="num">${n}</p><p class="rng">${r}</p></div>`;
+  const rname=r=>r.a&&r.b?`${esc(short(r.a.name))} ↔ ${esc(short(r.b.name))}`:'Trajet sans position';
+  return hero('Trajets',`${T.length} trajet${T.length>1?'s':''} en voiture · ${fmt(km)} km · ${P.label}`)+`<section class="body"><div class="wrap">
+  ${periodBar()}
+  ${!S.trips.length?`<div class="empty"><h2>Aucun trajet</h2><p>Importez votre Chronologie Google Maps depuis l'onglet Ajouter, en gardant les trajets pour la carte.</p></div>`:
+  !T.length?`<div class="empty"><p>Aucun trajet sur cette période. Changez de période avec les flèches.</p></div>`:`
+  ${geo?`<div class="seg"><button data-tv="local" aria-pressed="${S.tview==='local'}">Autour de chez moi</button><button data-tv="all" aria-pressed="${S.tview==='all'}">Tous les trajets</button></div>
+  <div class="map" id="map" role="img" aria-label="Carte des trajets en voiture"></div>
+  <p class="note">Fond simplifié : la Seine et l'Oise en bleu clair, le périphérique en pointillés, quelques villes en repère. Les traits plus épais sont les trajets les plus fréquents. Pincez ou utilisez + et − pour zoomer, glissez pour vous déplacer. Touchez un trajet ou un lieu pour le détail, ou rejouez vos trajets dans l'ordre.</p>`:'<p class="note">Ces trajets n\'ont pas de positions : la carte ne peut pas les placer.</p>'}
+  <div class="stats four" style="margin-top:16px">
+   ${stat('Trajets',fmt(T.length),`${f1(T.length/Math.max(1,(Math.min(P.e,TODAY+DAY)-Math.max(P.s,toT(T[0].date)))/DAY))} par jour`)}
+   ${stat('Distance',fmt(km)+' km',`${f1(km/T.length)} km par trajet`)}
+   ${stat('Trajets courts',Math.round(sh/T.length*100)+' %','moins de 5 km')}
+   ${stat('Plus long',longest?fmt(longest.km)+' km':'–',longest?`${fdate(longest.date)}${longest.de?' · '+esc(short(longest.de))+' → '+esc(short(longest.vers)):''}`:'')}
+  </div>
+  ${diesel&&sh/T.length>.4?`<p class="msg warn" style="margin-bottom:16px">Beaucoup de trajets courts pour un diesel : le filtre à particules se régénère mal. Faites de temps en temps 20 minutes sur voie rapide.</p>`:''}
+  <h2>Trajets fréquents</h2><ul class="list routes">${D.routes.slice(0,8).map(r=>`<li><button class="rbtn${S.selRoute===r.k?' on':''}" data-route="${esc(r.k)}"><span><b>${rname(r)}</b><span class="li-sub">${r.n} fois · ${f1(r.km/r.n)} km en moyenne</span></span><span class="li-km">${fmt(r.km)} km</span></button></li>`).join('')}</ul>
+  <h2 style="margin-top:20px">Lieux</h2><ul class="list">${D.places.slice(0,8).map(p=>`<li><div><p>${esc(p.name)}</p><p class="li-sub">${p.n} arrivée${p.n>1?'s':''} ou départ${p.n>1?'s':''}</p></div><span></span><span></span></li>`).join('')}</ul>
+  <h2 style="margin-top:20px">Derniers trajets</h2><ul class="list">${T.slice(-8).reverse().map(t=>`<li><div><p>${fdate(t.date)}${t.debut?' · '+esc(t.debut):''}</p><p class="li-sub">${t.de?esc(short(t.de))+' → '+esc(short(t.vers)):'Trajet en voiture'}</p></div><span class="li-km">${f1(t.km)} km</span><span></span></li>`).join('')}</ul>`}
+  </div></section>`;
+}
+let mro=null,MV={key:'',z:1,x:0,y:0},RP=null,mapDraw=null;
+function drawMap(){
+  const box=$('#map');if(!box)return;mro?.disconnect();
+  const D=tripData(),home=D.places[0];
+  let pts=D.T.flatMap(t=>t.path||[]);
+  if(S.tview==='local'&&home){const near=pts.filter(p=>hav(p,home.ll)<14);if(near.length>3)pts=near}
+  if(!pts.length)return;
+  const vkey=D.P.label+'|'+S.tview+'|'+D.T.length;
+  if(MV.key!==vkey){MV={key:vkey,z:1,x:0,y:0};RP=null;S.selPlace=null}
+  let anim=fresh('map',vkey),geo=null;
+  box.innerHTML=`<div class="msvg"></div><div class="mtools"><button type="button" data-mz="1" aria-label="Zoomer">+</button><button type="button" data-mz="-1" aria-label="Dézoomer">−</button><button type="button" data-mz="0" aria-label="Recentrer la carte">⤢</button></div><button type="button" class="mplay"></button><div class="minfo" hidden></div><div class="rpbar" hidden><i></i></div>`;
+  const sv=box.querySelector('.msvg'),info=box.querySelector('.minfo'),play=box.querySelector('.mplay'),bar=box.querySelector('.rpbar');
+  let la0=Math.min(...pts.map(p=>p[0])),la1=Math.max(...pts.map(p=>p[0])),lo0=Math.min(...pts.map(p=>p[1])),lo1=Math.max(...pts.map(p=>p[1]));
+  const lat=(la0+la1)/2,cx=Math.cos(lat*Math.PI/180),dx=Math.max((lo1-lo0)*cx,.01),dy=Math.max(la1-la0,.01);
+  const rname=r=>r.a&&r.b?`${esc(short(r.a.name))} ↔ ${esc(short(r.b.name))}`:'Trajet';
+  const draw=()=>{
+    const W=box.clientWidth,H=box.clientHeight,pad=34;if(W<40||H<40)return;
+    const k0=Math.min((W-2*pad)/dx,(H-2*pad)/dy),k=k0*MV.z,ox=W/2-((lo0+lo1)/2)*cx*k+MV.x,oy=H/2+lat*k+MV.y;
+    const X=p=>(p[1]*cx*k+ox).toFixed(1),Y=p=>(oy-p[0]*k).toFixed(1),pl=a=>a.map(p=>X(p)+','+Y(p)).join(' ');geo={W,H,X,Y};
+    const kmPx=k/111.2,stp=nice(80/kmPx);if(!(stp*kmPx>4))return;let g=`<rect width="${W}" height="${H}" fill="var(--wash)"/>`;
+    const gx=((ox%(stp*kmPx))+stp*kmPx)%(stp*kmPx),gy=((oy%(stp*kmPx))+stp*kmPx)%(stp*kmPx);
+    for(let x=gx;x<W;x+=stp*kmPx)g+=`<line x1="${x}" x2="${x}" y1="0" y2="${H}" stroke="var(--line)" stroke-width=".6"/>`;
+    for(let y=gy;y<H;y+=stp*kmPx)g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width=".6"/>`;
+    g+=`<polyline points="${pl(SEINE)}" fill="none" stroke="var(--blue2)" stroke-opacity=".28" stroke-width="${2*Math.sqrt(MV.z)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    g+=`<polygon points="${pl(PERIPH)}" fill="var(--bg)" fill-opacity=".45" stroke="var(--mute)" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    g+=`<polyline points="${pl(OISE)}" fill="none" stroke="var(--blue2)" stroke-opacity=".28" stroke-width="${2*Math.sqrt(MV.z)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const sel=S.selRoute,mx=Math.max(...D.routes.map(r=>r.n),1),rp=RP&&RP.i>=0;let hits='';
+    [...D.routes].sort((a,b)=>a.n-b.n).forEach((r,i,arr)=>{if(!r.path)return;const on=!sel||sel===r.k;
+      g+=`<polyline${anim?` class="dr" pathLength="1" style="animation-delay:${((arr.length-1-i)*60)}ms"`:''} points="${pl(r.path)}" fill="none" stroke="${sel===r.k?'var(--yel)':'var(--blue)'}" stroke-opacity="${rp?.12:on?.92:.15}" stroke-width="${(2+5*Math.sqrt(r.n/mx)).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      hits+=`<polyline data-rk="${esc(r.k)}" points="${pl(r.path)}" fill="none" stroke="transparent" stroke-width="18" pointer-events="stroke"/>`});
+    if(rp){const done=RP.trips.slice(0,RP.i);g+=done.map(t=>`<polyline points="${pl(t.path)}" fill="none" stroke="var(--yel)" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+    g+=hits;
+    const inside=p=>{const x=+X(p.ll),y=+Y(p.ll);return x>-5&&x<W+5&&y>-5&&y<H+5};
+    const boxes=[],hit=(a)=>boxes.some(b=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h);
+    const vis=D.places.filter(inside),pd=anim?D.routes.length*60+500:0;
+    vis.forEach((p,i)=>{const x=+X(p.ll),y=+Y(p.ll),r=4+Math.min(6,Math.sqrt(p.n));boxes.push({x:x-r,y:y-r,w:2*r,h:2*r});
+      g+=`<circle${anim?` class="pop" style="animation-delay:${pd+i*40}ms"`:''} data-pid="${p.id}" cx="${x}" cy="${y}" r="${r+(S.selPlace===p.id?3:0)}" fill="${p===D.places[0]?'var(--ink)':S.selPlace===p.id?'var(--yel)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/>`});
+    const nl=Math.min(vis.length,MV.z>2?14:8);
+    vis.slice(0,nl).forEach(p=>{const x=+X(p.ll),y=+Y(p.ll),r=4+Math.min(6,Math.sqrt(p.n)),t=short(p.name),w=t.length*7.4+4,h=16;
+      const opts=[[x+r+4,y-8,'start'],[x-r-4-w,y-8,'end'],[x-w/2,y-r-20,'middle'],[x-w/2,y+r+4,'middle']];
+      for(const[bx,by,an]of opts){const b={x:bx,y:by,w,h};if(bx<2||bx+w>W-2||by<2||by+h>H-2||hit(b))continue;boxes.push(b);
+        const tx=an==='start'?bx:an==='end'?bx+w:bx+w/2;g+=`<text${anim?' class="fade" style="animation-delay:'+pd+'ms"':''} x="${tx}" y="${by+12}" text-anchor="${an}" style="fill:var(--ink);font-weight:${p===D.places[0]?700:500}">${esc(t)}</text>`;break}});
+    TOWNS.forEach(([n,a,b])=>{const x=+X([a,b]),y=+Y([a,b]),w=n.length*6.6,bx={x:x-w/2,y:y-12,w,h:16};if(bx.x>4&&bx.x+w<W-4&&y>20&&y<H-24&&!hit(bx)){boxes.push(bx);g+=`<text x="${x}" y="${y}" text-anchor="middle" style="font-style:italic">${n}</text>`}});
+    let car=null;
+    if(rp&&RP.i<RP.trips.length){const t=RP.trips[RP.i],P=t.path,seg=[];let L=0;for(let j=1;j<P.length;j++){const d=hav(P[j-1],P[j]);seg.push(d);L+=d}
+      let need=L*RP.f,part=[P[0]];for(let j=1;j<P.length;j++){if(need>=seg[j-1]){part.push(P[j]);need-=seg[j-1];continue}const q=seg[j-1]?need/seg[j-1]:0;part.push([P[j-1][0]+(P[j][0]-P[j-1][0])*q,P[j-1][1]+(P[j][1]-P[j-1][1])*q]);break}
+      car=part.at(-1);g+=`<polyline points="${pl(part)}" fill="none" stroke="var(--yel)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X(car)}" cy="${Y(car)}" r="8" fill="var(--ink)" stroke="var(--yel)" stroke-width="3"/>`}
+    const sb=stp*kmPx;g+=`<line x1="14" x2="${14+sb}" y1="${H-14}" y2="${H-14}" stroke="var(--ink)" stroke-width="2"/><text x="${14+sb/2}" y="${H-20}" text-anchor="middle">${stp} km</text><text x="${W-14}" y="22" text-anchor="end" style="font-weight:600">N ↑</text>`;
+    sv.innerHTML=`<svg width="${W}" height="${H}">${g}</svg>`;anim=false;
+    // panneau d'info
+    let html='',at=null;
+    if(rp){const t=RP.trips[Math.min(RP.i,RP.trips.length-1)],dd=new Date(toT(t.date)).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+      html=`<b>${dd}${t.debut?' · '+esc(t.debut):''}</b>${t.de?esc(short(t.de))+' → '+esc(short(t.vers)):'Trajet'} · ${f1(t.km)} km<br>Trajet ${Math.min(RP.i+1,RP.trips.length)} sur ${RP.trips.length} · ${fmt(RP.km)} km parcourus`;at='top'}
+    else if(sel){const r=D.routes.find(r=>r.k===sel);if(r?.path){const m=r.path[Math.floor(r.path.length/2)],last=D.T.filter(t=>t._k===r.k).at(-1);
+      html=`<b>${rname(r)}</b>${r.n} fois · ${f1(r.km/r.n)} km en moyenne<br>${fmt(r.km)} km au total${last?' · dernier le '+fdate(last.date):''}`;at=[+X(m),+Y(m)]}}
+    else if(S.selPlace){const p=D.places.find(p=>p.id===S.selPlace);if(p){const n=D.T.filter(t=>t._b===p).length;html=`<b>${esc(p.name)}</b>${p.n} départ${p.n>1?'s':''} ou arrivée${p.n>1?'s':''}<br>${n} visite${n>1?'s':''} sur la période`;at=[+X(p.ll),+Y(p.ll)]}}
+    info.hidden=!html;if(html){info.innerHTML=html;const w=info.offsetWidth,h=info.offsetHeight;
+      if(at==='top'){info.style.left=Math.max(10,W-w-10)+'px';info.style.top='10px';if(W-w-10<170)info.style.top='62px'}
+      else{info.style.left=Math.max(8,Math.min(W-w-8,at[0]-w/2))+'px';info.style.top=(at[1]-h-16>58?at[1]-h-16:Math.min(H-h-8,at[1]+16))+'px'}}
+    play.textContent=RP?.playing?'❚❚ Pause':RP&&RP.i>=0&&RP.i<RP.trips.length?'▶ Reprendre':RP?.i>=RP?.trips.length?'↺ Rejouer':'▶ Rejouer les trajets';play.classList.toggle('on',!!RP?.playing);
+    bar.hidden=!rp;if(rp)bar.firstChild.style.width=(RP.el/RP.total*100).toFixed(1)+'%';
+  };
+  mapDraw=draw;
+  mro=new ResizeObserver(draw);mro.observe(box);
+  // zoom et déplacement
+  const zoomAt=(f,px,py)=>{const nz=Math.max(1,Math.min(16,MV.z*f)),q=nz/MV.z,W=box.clientWidth,H=box.clientHeight;
+    MV.x=px-W/2-(px-W/2-MV.x)*q;MV.y=py-H/2-(py-H/2-MV.y)*q;MV.z=nz;if(nz===1){MV.x=0;MV.y=0}clampMV();draw()};
+  const clampMV=()=>{const W=box.clientWidth,H=box.clientHeight,lx=W*MV.z/2,ly=H*MV.z/2;MV.x=Math.max(-lx,Math.min(lx,MV.x));MV.y=Math.max(-ly,Math.min(ly,MV.y))};
+  box.querySelectorAll('[data-mz]').forEach(b=>b.addEventListener('click',()=>{const z=+b.dataset.mz;if(!z){MV.z=1;MV.x=0;MV.y=0;draw()}else zoomAt(z>0?1.6:1/1.6,box.clientWidth/2,box.clientHeight/2)}));
+  box.addEventListener('wheel',e=>{e.preventDefault();const r=box.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0025),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  box.addEventListener('dblclick',e=>{if(e.target.closest('button'))return;const r=box.getBoundingClientRect();zoomAt(2,e.clientX-r.left,e.clientY-r.top)});
+  const ptr=new Map();let moved=0,pinch=null,raf=0;const redraw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+  box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;box.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;box.classList.add('drag');
+    if(ptr.size===2){const[a,b]=[...ptr.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])}}});
+  box.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId),n=[e.clientX,e.clientY];ptr.set(e.pointerId,n);moved+=Math.abs(n[0]-o[0])+Math.abs(n[1]-o[1]);
+    if(ptr.size===2&&pinch){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=box.getBoundingClientRect();const f=d/pinch.d;pinch.d=d;
+      const nz=Math.max(1,Math.min(16,MV.z*f)),q=nz/MV.z,px=(a[0]+b[0])/2-r.left,py=(a[1]+b[1])/2-r.top,W=box.clientWidth,H=box.clientHeight;
+      MV.x=px-W/2-(px-W/2-MV.x)*q+(n[0]-o[0])/2;MV.y=py-H/2-(py-H/2-MV.y)*q+(n[1]-o[1])/2;MV.z=nz;clampMV();redraw()}
+    else if(ptr.size===1&&MV.z>1){MV.x+=n[0]-o[0];MV.y+=n[1]-o[1];clampMV();redraw()}});
+  const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(!ptr.size)box.classList.remove('drag');
+    if(e.type==='pointerup'&&!ptr.size&&moved<8&&!RP?.playing){if(RP){RP=null;draw();return}const el=document.elementFromPoint(e.clientX,e.clientY),rk=el?.closest?.('[data-rk]')?.dataset.rk,pid=el?.closest?.('[data-pid]')?.dataset.pid;
+      if(pid){S.selPlace=S.selPlace===pid?null:pid;S.selRoute=null;draw()}
+      else if(rk){S.selRoute=S.selRoute===rk?null:rk;S.selPlace=null;render()}
+      else if(S.selRoute||S.selPlace){const hadR=!!S.selRoute;S.selRoute=null;S.selPlace=null;hadR?render():draw()}}};
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  // rejouer les trajets dans l'ordre
+  play.addEventListener('click',()=>{
+    if(RP?.playing){RP.playing=false;draw();return}
+    if(!RP||RP.i>=RP.trips.length){const tr=D.T.filter(t=>t.path?.length>1),tot=tr.reduce((a,t)=>a+t.km,0)||1,n=tr.length,base=Math.min(300,4500/n);
+      let c=0;const ends=tr.map(t=>c+=base+11000*t.km/tot);RP={trips:tr,ends,total:c,el:0,i:0,f:0,km:0}}
+    RP.playing=true;S.selRoute=null;S.selPlace=null;let last=performance.now();
+    const tick=now=>{if(!RP?.playing)return;if(!$('#map')){RP=null;return}
+      RP.el=Math.min(RP.total,RP.el+(now-last));last=now;let i=RP.ends.findIndex(e=>e>RP.el);if(i<0)i=RP.trips.length;
+      RP.i=i;const s0=i?RP.ends[i-1]:0;RP.f=i<RP.trips.length?(RP.el-s0)/(RP.ends[i]-s0):1;RP.km=RP.trips.slice(0,i).reduce((a,t)=>a+t.km,0)+(i<RP.trips.length?RP.trips[i].km*RP.f:0);
+      if(i>=RP.trips.length)RP.playing=false;mapDraw();if(RP.playing)requestAnimationFrame(tick)};
+    if(RM){RP.el=RP.total-1}requestAnimationFrame(tick)});
+  if(RP?.playing){RP.playing=false;play.click()}
+}
+const segH=ht=>`<div class="seg four"><button data-htab="km" aria-pressed="${ht==='km'}">Relevés</button><button data-htab="fuel" aria-pressed="${ht==='fuel'}">Pleins</button><button data-htab="ent" aria-pressed="${ht==='ent'}">Entretiens</button><button data-htab="diag" aria-pressed="${ht==='diag'}">Diagnostics</button></div>`;
+function viewHistory(){
+  const rs=sorted().reverse(),cs=conso(),fu=[...S.fuel].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0),ht=S.htab;
+  const del=(id,label,attr)=>`<button class="del${S.armed===id?' arm':''}" ${attr}="${esc(id)}" aria-label="Supprimer ${label}">${S.armed===id?'Confirmer':'Suppr.'}</button>`;
+  const items=rs.map((r,i)=>{const p=rs[i+1];const dl=p?`+${fmt(r.km-p.km)} km en ${Math.round((toT(r.date)-toT(p.date))/DAY)} j`:'';
+    return`<li><div><p>${fdate(r.date)}</p><p class="li-sub">${esc(SRC[r.source]||r.source)}${dl?' · '+dl:''}</p></div><span class="li-km">${fmt(r.km)} km</span>${del(r.id,'le relevé du '+fdate(r.date),'data-del')}</li>`}).join('');
+  const fitems=fu.map(f=>{const c=cs.per.get(f.id);
+    return`<li><div><p>${fdate(f.date)}${f.station?' · '+esc(f.station):''}</p><p class="li-sub">${f2(f.litres)} L · ${f2(f.prix)} € · ${f2(f.prix/f.litres)} €/L${Number.isFinite(f.km)?' · '+fmt(f.km)+' km':''}${f.plein===false?' · partiel':''}${f.exemple?' · exemple':''}</p></div><span class="li-km">${c?f1(c)+' L/100':'–'}</span>${del(f.id,'le plein du '+fdate(f.date),'data-delfuel')}</li>`}).join('');
+  const en=[...S.ents].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0),etot=en.reduce((a,x)=>a+(x.prix||0),0);
+  const eitems=en.map(x=>`<li><div><p>${fdate(x.date)} · ${esc(x.libelle)}</p><p class="li-sub">${esc(x.categorie||'')}${x.details?' · '+esc(x.details):''}${Number.isFinite(x.km)?' · '+fmt(x.km)+' km':''}${x.lieu?' · '+esc(x.lieu):''}${x.exemple?' · exemple':''}</p></div><span class="li-km">${x.prix!=null?f2(x.prix)+' €':'–'}</span>${del(x.id,'l\'entretien du '+fdate(x.date),'data-delent')}</li>`).join('');
+  if(ht==='diag'){const L=[...S.diags].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
+    return hero('Historique',`${L.length} diagnostic${L.length>1?'s':''}`)+`<section class="body"><div class="wrap">${segH(ht)}
+    ${L.length?`<ul class="list">${L.map(d=>`<li><details class="dgd"><summary><p>${fdate(d.date)} · ${esc(d.titre)}</p><p class="li-sub">${d.causes?.[0]?esc(d.causes[0].cause):''}${Number.isFinite(d.km)?' · '+fmt(d.km)+' km':''} · toucher pour le résumé</p></summary><pre class="resume">${esc(d.resume||'')}</pre></details><span class="urg sm" style="background:${URG[d.urgence]?.[1]};color:${URG[d.urgence]?.[2]}">${URG[d.urgence]?.[0]||''}</span>${del(d.id,'le diagnostic du '+fdate(d.date),'data-deldiag')}</li>`).join('')}</ul>`:'<p class="empty">Aucun diagnostic. Lancez-en un depuis l\'onglet Diagnostic.</p>'}</div></section>`}
+  const sub=ht==='ent'?`${en.length} intervention${en.length>1?'s':''} · ${eur(etot)} au total`:ht==='km'?`${rs.length} relevé${rs.length>1?'s':''} de kilométrage`:`${fu.length} plein${fu.length>1?'s':''}${cs.avg?' · moyenne '+f1(cs.avg)+' L/100 km':''}`;
+  return hero('Historique',sub)+`<section class="body"><div class="wrap">
+  ${segH(ht)}
+  ${ht==='ent'?(eitems?`<ul class="list">${eitems}</ul>`:'<p class="empty">Aucun entretien. Ajoutez-en un depuis l\'onglet Ajouter.</p>'):ht==='km'?(items?`<ul class="list">${items}</ul>`:'<p class="empty">Aucun relevé.</p>')
+   :(fitems?`<ul class="list">${fitems}</ul><p class="note" style="margin-top:12px">La consommation se calcule entre deux pleins complets dont les km sont connus.</p>`:'<p class="empty">Aucun plein. Ajoutez un ticket depuis l\'onglet Ajouter.</p>')}</div></section>`;
+}
+function carForm(c,first){
+  const inCat=!!CAT[c.marque],fuel=c.moteur||'Essence';
+  return`<form id="carf">
+   <div class="preview" id="preview" aria-label="Aperçu 3D"><span class="hint">Aperçu · glissez pour tourner</span><span class="credit"></span></div>
+   <p class="note" id="c-dims"></p>
+   <div class="row2"><label>Marque<select id="c-marque" required><option value="">Choisir…</option>${Object.keys(CAT).map(b=>`<option${b===c.marque?' selected':''}>${b}</option>`).join('')}<option value="__autre"${c.marque&&!inCat?' selected':''}>Autre marque</option></select></label>
+   <label>Modèle<select id="c-modele" required></select></label></div>
+   <div class="row2"><label id="l-marque2" hidden>Nom de la marque<input id="c-marque2" value="${inCat?'':esc(c.marque)}"></label>
+   <label id="l-modele2" hidden>Nom du modèle<input id="c-modele2" value="${esc(c.modele)}"></label></div>
+   <fieldset><legend>Type de carrosserie</legend><div class="chips" id="c-type">${Object.entries(TYPES).map(([k,t])=>`<button type="button" data-type="${k}">${t.n}</button>`).join('')}</div></fieldset>
+   <div class="row2"><label>Carburant<select id="c-moteur">${FUELS.map(x=>`<option${x===fuel?' selected':''}>${x}</option>`).join('')}</select></label>
+   <label>Motorisation<input id="c-version" list="c-versions" value="${esc(c.version)}" placeholder="ex. 1.6 HDi 90" autocomplete="off"><datalist id="c-versions"></datalist></label></div>
+   <fieldset><legend>Couleur : <span id="c-cname"></span></legend><div class="swatches">${COLORS.map(([n,h])=>`<button type="button" class="sw" data-color="${h}" data-cname="${n}" aria-label="${n}"><i style="background:${h}"></i></button>`).join('')}<label class="sw custom" aria-label="Autre couleur"><input type="color" id="c-color" value="${esc(colorOf(c))}"></label></div></fieldset>
+   <div class="row2"><label>Année<input id="c-annee" type="number" inputmode="numeric" min="1950" max="${new Date().getFullYear()+1}" required value="${esc(c.annee)}"></label>
+   <label>Date d'achat<input id="c-achat" type="date" value="${esc(c.achat)}"></label></div>
+   <fieldset><legend>Assurance</legend>
+   <div class="row2"><label>Assureur<input id="c-ass" value="${esc(c.assurance?.assureur)}" placeholder="ex. MAIF, MAAF"></label>
+   <label>Formule<select id="c-form">${['','Au tiers','Tiers plus','Tous risques'].map(x=>`<option value="${x}"${x===(c.assurance?.formule||'')?' selected':''}>${x||'Choisir…'}</option>`).join('')}</select></label></div>
+   <div class="row3"><label>Montant (€)<input id="c-assm" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(c.assurance?.montant)}" placeholder="ex. 38"></label>
+   <label>Paiement<select id="c-assp"><option value="mois"${c.assurance?.periode!=='an'?' selected':''}>par mois</option><option value="an"${c.assurance?.periode==='an'?' selected':''}>par an</option></select></label>
+   <label>Échéance<input id="c-asse" type="date" value="${esc(c.assurance?.echeance)}"></label></div></fieldset>
+   ${first?`<label>Km actuels<input id="c-km" type="number" inputmode="numeric" min="0" step="1" required placeholder="ex. 84 210"></label>`:''}
+   <button class="btn">${first?'Créer mon carnet':'Enregistrer'}</button><div id="c-msg"></div></form>`;
+}
+function viewSetup(){return hero('Bienvenue','Renseignez votre voiture pour commencer. Vous pourrez tout modifier ensuite.')+`<section class="body"><div class="wrap">${carForm({},true)}</div></section>`}
+function viewCar(){return hero('Ma voiture',carLine(S.car))+`<section class="body"><div class="wrap">${carForm(S.car,false)}
+  <p class="note" style="margin-top:20px">${S.planDoc?.huile?.viscosite?`Huile recommandée : ${esc(S.planDoc.huile.viscosite)}${S.planDoc.huile.norme?' · '+esc(S.planDoc.huile.norme):''}${S.planDoc.huile.capacite?' · '+esc(S.planDoc.huile.capacite)+' L':''}. `:''}Plan d'entretien, huile et références : onglet <a href="#" data-tab="maint">Entretien</a>.</p></div></section>`}
+function viewMsg(t,p){return hero('Carnet de voiture','')+`<section class="body"><div class="wrap"><div class="empty"><h2>${t}</h2><p>${p}</p><p style="margin-top:12px"><a href="#demo" onclick="setTimeout(()=>location.reload())">Voir la démo avec des données d'exemple</a></p></div></div></section>`}
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,seen={};
+const fresh=(id,key)=>{if(seen[id]===key)return false;seen[id]=key;return!RM};
+function countUp(el){const m=el.textContent.match(/\d[\d\s\u202f\u00a0]*(?:,\d+)?/);if(!m)return;const raw=m[0].trim(),dec=(raw.split(',')[1]||'').length,v=parseFloat(raw.replace(/[\s\u202f\u00a0]/g,'').replace(',','.'));if(!(v>0))return;
+  const pre=el.textContent.slice(0,m.index),post=el.textContent.slice(m.index+raw.length),t0=performance.now(),d=900;
+  const f=now=>{if(!el.isConnected)return;const k=Math.min(1,(now-t0)/d),e=1-(1-k)**3;el.textContent=pre+(v*e).toLocaleString('fr-FR',{minimumFractionDigits:dec,maximumFractionDigits:dec})+post;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function motion(){
+  const lab=perRange().label;
+  if(fresh('nums',S.tab+'|'+lab))document.querySelectorAll('.stat .num,.big .num').forEach(countUp);
+  const mb=$('.mbars');if(mb&&fresh('bars',S.tab+'|'+perRange().y))mb.classList.add('anim');
+  const cr=$('.crows');if(cr&&fresh('crows',S.tab+'|'+lab))cr.classList.add('anim');
+  if(S.slide&&!RM)document.querySelectorAll('.pbar ~ *').forEach(el=>el.classList.add(S.slide>0?'sl':'sr'));S.slide=0;
+  const c=$('.cost');if(c)bindCost(c);
+}
+function bindCost(c){
+  let x0=null,y0=0,sw=false;
+  c.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;x0=e.clientX;y0=e.clientY;sw=false});
+  c.addEventListener('pointermove',e=>{if(x0==null||sw)return;const dx=e.clientX-x0;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(e.clientY-y0)){sw=true;x0=null;shiftPer(dx<0?1:-1)}});
+  c.addEventListener('pointerup',()=>{x0=null});
+  c.addEventListener('click',e=>{if(sw){e.stopPropagation();e.preventDefault();sw=false}},true);
+  const tip=document.createElement('div');tip.className='btip';tip.hidden=true;c.appendChild(tip);
+  c.querySelectorAll('.mb').forEach(b=>{
+    b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||b.disabled)return;const[fu,en,ins]=b.dataset.v.split(',').map(Number);
+      tip.innerHTML=`<b>${esc(b.dataset.lab)}</b> · ${eur(fu+en+ins)}<br><i style="background:var(--blue2)"></i>Carburant ${eur(fu)}<br><i style="background:var(--yel)"></i>Entretien ${eur(en)}<br><i style="background:var(--mute)"></i>Assurance ${eur(ins)}`;
+      const r=b.getBoundingClientRect(),cr=c.getBoundingClientRect();tip.hidden=false;const w=tip.offsetWidth;
+      tip.style.left=Math.max(w/2,Math.min(cr.width-w/2,r.left-cr.left+r.width/2))+'px';tip.style.top=(r.top-cr.top-tip.offsetHeight-6)+'px'});
+    b.addEventListener('pointerleave',()=>tip.hidden=true)});
+}
+function render(){
+  const app=$('#app'),nav=$('#nav');
+  if(S.status==='nodb'){app.innerHTML=viewMsg('Connexion requise','Ouvrez ce carnet dans claude.ai, connecté à votre compte, pour enregistrer vos relevés.');nav.hidden=true;return}
+  if(S.status==='error'){app.innerHTML=viewMsg('Le carnet ne répond pas',esc(S.err||'Le chargement a pris trop de temps.')+' Rechargez la page.');nav.hidden=true;return}
+  if(S.status!=='ready')return;
+  if(!S.car){app.innerHTML=viewSetup();nav.hidden=true;bindCar(true);return}
+  nav.hidden=false;
+  if(S.tab==='home'&&!S.readings.length)S.tab='add';
+  nav.querySelectorAll('button').forEach(b=>b.dataset.tab===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  app.innerHTML={home:viewHome,add:viewAdd,trips:viewTrips,history:viewHistory,car:viewCar,maint:viewMaint,diag:viewDiag}[S.tab]();
+  if(S.tab==='add')S.prefill=null;
+  if(S.tab==='maint')bindDraft();
+  if(S.tab==='diag')bindDiag();
+  nav.querySelectorAll('button').forEach(b=>b.dataset.tab===(S.tab==='car'?'home':S.tab)&&b.setAttribute('aria-current','page'));
+  if(S.tab==='trips')drawMap();
+  if(S.tab==='home'){drawChart();mount3d($('#stage'),S.car)}
+  if(S.tab==='add')bindAdd();
+  if(S.tab==='car')bindCar(false);
+  motion();
+}
+
+/* ---------- plan d'entretien ---------- */
+const PIECES={
+ vidange:{n:'Vidange et filtre à huile',re:/vidange|filtre à huile/i,cat:'Vidange'},
+ filtre_air:{n:'Filtre à air',re:/filtre à air/i,cat:'Filtres'},
+ habitacle:{n:'Filtre d\'habitacle',re:/habitacle|pollen/i,cat:'Filtres'},
+ carburant:{n:'Filtre à carburant',re:/filtre à (gazole|gasoil|carburant|essence)/i,cat:'Filtres'},
+ plaquettes:{n:'Plaquettes de frein',re:/plaquette/i,cat:'Freins'},
+ disques:{n:'Disques de frein',re:/disque/i,cat:'Freins'},
+ pneus:{n:'Pneus',re:/pneu/i,cat:'Pneus'},
+ distribution:{n:'Courroie de distribution',re:/distribution/i,cat:'Distribution'},
+ bougies:{n:'Bougies',re:/bougie/i,cat:'Autre'},
+ liq_frein:{n:'Liquide de frein',re:/liquide de frein/i,cat:'Freins'},
+ refroid:{n:'Liquide de refroidissement',re:/refroidissement/i,cat:'Autre'},
+ batterie:{n:'Batterie',re:/batterie/i,cat:'Batterie'},
+ ct:{n:'Contrôle technique',re:/contr[ôo]le technique/i,cat:'Contrôle technique'},
+ essuie:{n:'Balais d\'essuie-glace',re:/essuie/i,cat:'Essuie-glaces'},
+ clim:{n:'Recharge de climatisation',re:/clim/i,cat:'Autre'}
+};
+function defaultPlan(c){
+  const fu=c?.moteur||'Essence',el=fu==='Électrique',di=fu==='Diesel';
+  const L=[['vidange',di?20000:15000,12,'Selon le carnet : souvent 15 000 à 30 000 km ou 1 à 2 ans.'],['filtre_air',30000,24],['habitacle',15000,12],
+    ['carburant',di?40000:60000,di?24:48],['plaquettes',30000,0,'Variable selon la conduite : faire contrôler à chaque vidange.'],['disques',60000,0],['pneus',40000,72,'Témoins d\'usure à 1,6 mm, pneus de plus de 6 ans à surveiller.'],
+    ['distribution',di?180000:120000,120,'Intervalle très variable selon le moteur : vérifiez dans le carnet constructeur.'],['bougies',di?0:60000,di?0:48,di?'':'Moteur essence.'],['liq_frein',0,24],['refroid',0,60],['batterie',0,60,'Remplacer selon les tests.'],
+    ['ct',0,24,'Tous les 2 ans à partir des 4 ans de la voiture.'],['essuie',0,12],['clim',0,24]];
+  return L.filter(([k,km,mo])=>(km||mo)&&!(el&&['vidange','filtre_air','carburant','distribution','bougies'].includes(k))).map(([k,km,mois,note])=>({k,nom:PIECES[k].n,km:km||null,mois:mois||null,note:note||''}));
+}
+const cleanPlan=list=>(Array.isArray(list)?list:[]).map(x=>{const k=PIECES[x?.k]?x.k:'autre_'+String(x?.nom||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,24);const n=v=>{const y=Math.round(Number(v));return y>0&&y<1e6?y:null};
+  return{k,nom:String(x?.nom||PIECES[k]?.n||'Pièce').slice(0,60),km:n(x?.km),mois:n(x?.mois)&&Math.min(n(x.mois),240),note:String(x?.note||'').slice(0,160)}}).filter(x=>x.km||x.mois);
+function lastDone(it){
+  const re=PIECES[it.k]?.re||new RegExp(it.nom.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+  const hit=S.ents.filter(e=>re.test(e.libelle||'')||(it.k==='ct'&&e.categorie==='Contrôle technique')).sort((a,b)=>a.date<b.date?1:-1)[0];
+  const man=it.dernier&&it.dernier.date?it.dernier:null;
+  if(hit&&(!man||hit.date>=man.date))return{date:hit.date,km:Number.isFinite(hit.km)?hit.km:Math.round(kmAt(toT(hit.date))),src:'carnet'};
+  if(man)return{date:man.date,km:Number.isFinite(man.km)?man.km:null,src:'saisi'};
+  if(it.k==='ct'&&S.car?.annee&&+S.car.annee+4>=new Date(TODAY).getUTCFullYear()){const y=+S.car.annee;return{date:`${y+2}-06-01`,km:null,src:'estime',first:true}}
+  return null;
+}
+function dueOf(it){
+  const last=lastDone(it),cur=sorted().at(-1)?.km??0,f=forecast(),rate=f.ok&&f.prob>0?f.prob:null;
+  if(!last)return{it,last:null,state:'inconnu'};
+  let dKm=null,tKm=null,dT=null;
+  if(it.km&&last.km!=null){dKm=last.km+it.km;if(rate)tKm=TODAY+Math.round((dKm-cur)/rate)*DAY}
+  if(it.mois&&last.date){const d=new Date(toT(last.date));dT=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+it.mois,d.getUTCDate())}
+  if(dKm==null&&dT==null)return{it,last,state:'inconnu'};
+  const ts=[tKm,dT].filter(x=>x!=null),t=ts.length?Math.min(...ts):null,restKm=dKm!=null?dKm-cur:null,restJ=t!=null?Math.round((t-TODAY)/DAY):null;
+  const state=(restKm!=null&&restKm<0)||(dT!=null&&dT<TODAY)?'retard':(restKm!=null&&restKm<1000)||(restJ!=null&&restJ<30)?'bientot':'ok';
+  return{it,last,dKm,dT,tKm,t,restKm,restJ,state,byKm:tKm!=null&&(dT==null||tKm<dT)};
+}
+const ST={retard:['En retard','var(--redbg)','var(--red)'],bientot:['Bientôt','var(--yelbg)','var(--ink)'],ok:['OK','var(--okbg)','var(--ok)'],inconnu:['À renseigner','var(--panel)','var(--mute)']};
+const chip=s=>`<span class="chipst" style="background:${ST[s][1]};color:${ST[s][2]}">${ST[s][0]}</span>`;
+const ORD={retard:0,bientot:1,ok:2,inconnu:3};
+const dues=()=>(S.planDoc?.items||[]).map(dueOf).sort((a,b)=>ORD[a.state]-ORD[b.state]||(a.t??9e15)-(b.t??9e15));
+function dueText(d){
+  if(d.state==='inconnu')return d.last?'Intervalle incomplet':'Dernier changement inconnu';
+  const p=[];
+  if(d.restKm!=null)p.push(d.restKm<0?`dépassé de ${fmt(-d.restKm)} km`:`dans ${fmt(d.restKm)} km`);
+  if(d.restJ!=null)p.push(d.restJ<0?`en retard de ${fmt(-d.restJ)} j`:d.byKm?`vers le ${fdate(d.t)}`:`avant le ${fdate(d.t)}`);
+  return p.join(' · ');
+}
+const kmMo=it=>[it.km&&fmt(it.km)+' km',it.mois&&(it.mois%12?it.mois+' mois':it.mois/12+' an'+(it.mois>12?'s':''))].filter(Boolean).join(' ou ');
+function viewMaint(){
+  const P=S.planDoc,c=S.car;
+  if(S.draft)return hero('Plan d\'entretien',carLine(c))+`<section class="body"><div class="wrap">${draftHtml()}</div></section>`;
+  if(!P?.items?.length)return hero('Entretien',carLine(c))+`<section class="body"><div class="wrap">
+   <div class="empty"><h2>Votre plan d'entretien</h2><p>Chaque pièce a un intervalle en km et en mois. Le carnet calcule l'échéance (la première atteinte), l'état et vous rappelle dans votre agenda.</p></div>
+   <div class="choices" style="margin-top:16px">
+    <button class="choice" data-act="plan-ai" ${S.sample?'':'disabled'}><b>Proposer avec Claude</b><span>${S.sample?`Plan adapté à votre ${esc([c.marque,c.modele].join(' '))} ${esc(c.version||c.moteur||'')}, à valider ligne par ligne.`:'Indisponible ici : ouvrez le carnet dans claude.ai.'}</span></button>
+    <button class="choice" data-act="plan-def"><b>Partir du plan type</b><span>Intervalles courants pour un moteur ${esc((c.moteur||'essence').toLowerCase())}, à corriger avec votre carnet.</span></button>
+   </div><div id="pl-msg"></div></div></section>`;
+  const D=dues(),n=s=>D.filter(d=>d.state===s).length,up=D.filter(d=>d.t!=null);
+  const H=P.huile||{};
+  return hero('Entretien',[n('retard')&&n('retard')+' en retard',n('bientot')&&n('bientot')+' bientôt',n('ok')&&n('ok')+' à jour',n('inconnu')&&n('inconnu')+' à renseigner'].filter(Boolean).join(' · '))+`<section class="body"><div class="wrap">
+   <ul class="list maint">${D.map(d=>`<li><div><p><b>${esc(d.it.nom)}</b> ${chip(d.state)}</p>
+     <p class="li-sub">${esc(dueText(d))}</p>
+     <p class="li-sub">Tous les ${esc(kmMo(d.it))}${d.last?` · dernier : ${d.last.first?'premier CT estimé ':''}${fdate(d.last.date)}${d.last.km!=null&&!d.last.first?', '+fmt(d.last.km)+' km':''}`:''}${d.it.note?' · '+esc(d.it.note):''}</p></div>
+     <div class="mact">${d.t!=null?`<button class="del" data-ics="${esc(d.it.k)}" aria-label="Ajouter ${esc(d.it.nom)} à l'agenda">Agenda</button>`:''}<button class="del" data-fait="${esc(d.it.k)}" aria-label="Marquer ${esc(d.it.nom)} comme fait">Fait</button></div></li>`).join('')}</ul>
+   <div id="ics-out"></div>
+   ${up.length?`<button class="btn" data-ics="*" style="width:100%;margin-top:16px">Tout ajouter à l'agenda (${up.length})</button>`:''}
+   <p class="note" style="margin-top:8px">Un fichier .ics par entretien, avec un rappel 7 jours avant. La date tient compte de votre rythme de ${forecast().ok?fmt(forecast().prob)+' km par jour':'roulage (estimé dès 2 semaines de relevés)'}. États : bientôt = moins de 1 000 km ou 30 jours.</p>
+   <section class="sum" style="margin-top:20px"><b>Huile et références</b>
+    <p>${H.viscosite||H.norme?`Huile ${esc(H.viscosite||'')}${H.norme?' · norme '+esc(H.norme):''}${H.capacite?' · '+esc(H.capacite)+' L avec filtre':''}`:'Huile recommandée non renseignée.'}</p>
+    ${refsHtml()}
+    <p class="note">À vérifier avec le carnet constructeur. Le carnet vous prévient si une vidange saisie ne mentionne pas cette norme.</p></section>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost" data-act="plan-edit">Modifier le plan</button><button class="btn ghost" data-tab="car">Ma voiture</button></div>
+   <p class="note" style="margin-top:12px">Plan validé le ${fdate(P.valideLe||iso(TODAY))}${P.source==='claude'?', proposé par Claude':''}. Les conseils restent généraux : le carnet constructeur et le garagiste priment.</p>
+  </div></section>`;
+}
+function refsHtml(){
+  const seen=new Set(),rows=[];
+  for(const e of[...S.ents].sort((a,b)=>a.date<b.date?1:-1)){if(!e.details||seen.has(e.categorie))continue;seen.add(e.categorie);rows.push(`<li><span>${esc(e.categorie)}</span><span class="li-sub">${esc(e.details)}</span></li>`)}
+  return rows.length?`<ul class="refs">${rows.slice(0,6).join('')}</ul>`:'';
+}
+function draftHtml(){
+  const D=S.draft,H=D.huile||{},nOk=D.items.filter(x=>x.ok).length;
+  return`<form id="draft"><p class="note">${D.source==='claude'?'Proposé par Claude pour votre voiture.':'Plan type.'} Cochez chaque ligne après l'avoir comparée à votre carnet d'entretien et corrigez les intervalles. Seules les lignes cochées sont enregistrées.</p>
+   ${D.items.map((x,i)=>{const L=lastDone({...x,dernier:null});return`<fieldset class="dr-row${x.ok?' on':''}"><label class="check"><input type="checkbox" data-di="${i}" data-f="ok"${x.ok?' checked':''}> <b>${esc(x.nom)}</b></label>
+    <div class="row2"><label>Tous les … km<input type="number" inputmode="numeric" min="0" step="500" data-di="${i}" data-f="km" value="${x.km??''}" placeholder="aucun"></label>
+    <label>ou tous les … mois<input type="number" inputmode="numeric" min="0" step="1" data-di="${i}" data-f="mois" value="${x.mois??''}" placeholder="aucun"></label></div>
+    ${L&&L.src==='carnet'?`<p class="li-sub">Dernier changement trouvé dans vos entretiens : ${fdate(L.date)}${L.km!=null?', '+fmt(L.km)+' km':''}.</p>`:`<div class="row2"><label>Dernier changement (date)<input type="date" max="${iso(TODAY)}" data-di="${i}" data-f="ddate" value="${esc(x.dernier?.date||'')}"></label><label>à … km<input type="number" inputmode="numeric" min="0" data-di="${i}" data-f="dkm" value="${x.dernier?.km??''}" placeholder="si connu"></label></div>`}
+    ${x.note?`<p class="li-sub">${esc(x.note)}</p>`:''}</fieldset>`}).join('')}
+   <fieldset class="dr-row on"><legend>Huile recommandée</legend><div class="row3"><label>Viscosité<input id="h-visc" value="${esc(H.viscosite||'')}" placeholder="ex. 5W-30"></label><label>Norme<input id="h-norme" value="${esc(H.norme||'')}" placeholder="ex. PSA B71 2290"></label><label>Capacité (L)<input id="h-cap" value="${esc(H.capacite||'')}" placeholder="ex. 3,75"></label></div></fieldset>
+   <div id="dr-msg"></div>
+   <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="dr-save">Enregistrer ${nOk} ligne${nOk>1?'s':''} validée${nOk>1?'s':''}</button><button type="button" class="btn ghost" data-act="dr-all">Tout cocher</button><button type="button" class="btn ghost" data-act="dr-cancel">Annuler</button></div></form>`;
+}
+function bindDraft(){
+  const f=$('#draft');if(!f)return;
+  f.addEventListener('input',e=>{const el=e.target,i=el.dataset.di;if(i==null)return;const x=S.draft.items[+i],v=el.value;
+    if(el.dataset.f==='ok'){x.ok=el.checked;el.closest('.dr-row').classList.toggle('on',el.checked);const n=S.draft.items.filter(y=>y.ok).length;$('#dr-save').textContent=`Enregistrer ${n} ligne${n>1?'s':''} validée${n>1?'s':''}`}
+    else if(el.dataset.f==='km'||el.dataset.f==='mois')x[el.dataset.f]=v===''?null:Math.max(0,Math.round(+v))||null;
+    else if(el.dataset.f==='ddate')(x.dernier??={}).date=v;else if(el.dataset.f==='dkm')(x.dernier??={}).km=v===''?null:Math.round(+v)});
+  f.addEventListener('submit',async e=>{e.preventDefault();
+    const items=S.draft.items.filter(x=>x.ok&&(x.km||x.mois)).map(({ok,...x})=>{if(!x.dernier?.date)delete x.dernier;else if(x.dernier.km==null)delete x.dernier.km;return x});
+    const msg=$('#dr-msg');if(!items.length){msg.innerHTML='<p class="msg err">Cochez au moins une ligne avec un intervalle.</p>';return}
+    const huile={viscosite:$('#h-visc').value.trim(),norme:$('#h-norme').value.trim(),capacite:$('#h-cap').value.trim()};
+    try{await store.savePlan({items,huile,source:S.draft.source,valideLe:iso(TODAY)});S.draft=null;render();scrollTo(0,0)}
+    catch(err){msg.innerHTML=`<p class="msg err">Pas enregistré : ${esc(err.message||err.code)}</p>`}});
+}
+async function proposePlan(btn){
+  const c=S.car,msg=$('#pl-msg');btn.disabled=true;msg.innerHTML='<p class="msg warn">Claude prépare le plan de votre voiture…</p>';
+  try{
+    const r=await S.sample.json(`Tu es un conseiller d'entretien automobile en France. Voiture : ${[c.marque,c.modele,c.annee,c.moteur,c.version].filter(Boolean).join(' ')}, ${fmt(sorted().at(-1)?.km||0)} km. Propose le plan d'entretien constructeur de CE modèle et moteur (préconisations du carnet constructeur, en restant prudent). Clés possibles : ${Object.keys(PIECES).join(', ')} (n'inclus que celles qui s'appliquent à ce moteur ; pour un diesel, "bougies" = bougies de préchauffage seulement si pertinent). Réponds uniquement en JSON : {"items":[{"k":"clé","nom":"nom court en français","km":entier ou null,"mois":entier ou null,"note":"précision courte, ex. moteur concerné ou à vérifier"}],"huile":{"viscosite":"ex. 5W-30","norme":"norme constructeur","capacite":"litres avec filtre"},"remarque":"une phrase"}`,{modelTier:'default'});
+    const items=cleanPlan(r?.items);if(!items.length)throw{code:'empty'};
+    const H=r?.huile||{};S.draft={source:'claude',items:items.map(x=>({...x,ok:false})),huile:{viscosite:String(H.viscosite||'').slice(0,20),norme:String(H.norme||'').slice(0,60),capacite:String(H.capacite||'').slice(0,10)}};render();
+  }catch(err){btn.disabled=false;msg.innerHTML=`<p class="msg err">${err.code==='not_granted'?'Claude n\'a pas été autorisé.':err.code==='rate_limited'?'Trop de demandes, réessayez dans un moment.':'La proposition n\'a pas abouti.'} Vous pouvez partir du plan type.</p>`}
+}
+/* agenda .ics */
+const icsTxt=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+const fold=l=>{const o=[];let s=l;while(s.length>60){o.push(s.slice(0,60));s=' '+s.slice(60)}o.push(s);return o.join('\r\n')};
+function buildIcs(list){
+  const ymd=t=>iso(t).replace(/-/g,''),st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),car=[S.car?.marque,S.car?.modele].filter(Boolean).join(' ');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Carnet de voiture//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  for(const d of list){const late=d.t<TODAY+DAY,t=late?TODAY+DAY:d.t;
+    L.push('BEGIN:VEVENT',`UID:${d.it.k}-${ymd(t)}@carnet-de-voiture`,`DTSTAMP:${st}`,`DTSTART;VALUE=DATE:${ymd(t)}`,`DTEND;VALUE=DATE:${ymd(t+DAY)}`,
+      fold('SUMMARY:'+icsTxt(`${d.it.nom}${car?' · '+car:''}${late?' (en retard)':''}`)),
+      fold('DESCRIPTION:'+icsTxt(`${dueText(d)}. Intervalle : tous les ${kmMo(d.it)}.${d.dKm?` Échéance km : ${fmt(d.dKm)} km.`:''} Rappel du Carnet de voiture.`)),
+      'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+icsTxt(d.it.nom)),late?'TRIGGER:PT9H':'TRIGGER:-P7D','END:VALARM','END:VEVENT');}
+  L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n';
+}
+const gcal=d=>{const t=d.t<TODAY+DAY?TODAY+DAY:d.t,ymd=x=>iso(x).replace(/-/g,'');return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:d.it.nom+' · '+[S.car?.marque,S.car?.modele].filter(Boolean).join(' '),dates:ymd(t)+'/'+ymd(t+DAY),details:dueText(d)+'. Tous les '+kmMo(d.it)+'.'})};
+async function saveFile(filename,data,out){
+  const dl=S.downloads;
+  if(dl){try{await dl.save({filename,data});out&&(out.innerHTML=`<p class="msg ok">${esc(filename)} enregistré. Ouvrez-le pour l'ajouter à votre agenda ou le partager.</p>`);return true}
+    catch(err){if(err?.code==='declined'){out&&(out.innerHTML='<p class="msg warn">Téléchargement annulé.</p>');return false}if(err?.code==='rate_limited'){out&&(out.innerHTML='<p class="msg warn">Une demande est déjà ouverte, réessayez dans un instant.</p>');return false}}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.ics')?'text/calendar':'text/plain'}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return'link'}catch{return false}
+}
+async function exportIcs(key){
+  const D=dues().filter(d=>d.t!=null),list=key==='*'?D:D.filter(d=>d.it.k===key),out=$('#ics-out');if(!list.length)return;
+  const name=key==='*'?'entretiens-voiture.ics':`entretien-${key.replace(/_/g,'-')}.ics`;
+  const r=await saveFile(name,buildIcs(list),out);
+  if(r!==true&&out&&!/annulé|déjà/.test(out.textContent))out.innerHTML=`<div class="msg warn">Si aucun fichier ne s'ouvre, ajoutez ${list.length>1?'les rappels':'le rappel'} directement à Google Agenda :<ul class="glinks">${list.map(d=>`<li><a href="${esc(gcal(d))}" target="_blank" rel="noopener">${esc(d.it.nom)} · ${fdate(d.t<TODAY+DAY?TODAY+DAY:d.t)}</a></li>`).join('')}</ul></div>`;
+  out?.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function nextBlock(){
+  if(!S.planDoc?.items?.length)return`<button class="nextc" data-tab="maint"><span class="lab">Prochain entretien</span><b>Créer votre plan d'entretien</b><span class="li-sub">Vidange, filtres, freins, CT… avec rappels dans l'agenda.</span></button>`;
+  const d=dues().find(x=>x.state!=='inconnu');if(!d)return'';
+  return`<button class="nextc st-${d.state}" data-tab="maint"><span class="lab">Prochain entretien ${chip(d.state)}</span><b>${esc(d.it.nom)}</b><span class="li-sub">${esc(dueText(d))}</span></button>`;
+}
+
+/* ---------- résumé hebdomadaire ---------- */
+function weekly(){
+  const wd=(new Date(TODAY).getUTCDay()+6)%7,mon=TODAY-wd*DAY,from=mon-7*DAY,to=mon,rs=sorted(),last=rs.at(-1),tL=last?toT(last.date):0;
+  const km=tL>from?Math.max(0,kmAt(Math.min(to,tL))-kmAt(from)):0,part=tL<to-DAY&&tL>from;
+  const f=forecast(),y=new Date(TODAY).getUTCFullYear(),yE=Date.UTC(y+1,0,1);
+  const L=[];L.push({k:'km',t:`${fmt(km)} km du ${fdate(from).replace(/ \d{4}$/,'')} au ${fdate(to-DAY)}${part?' (relevés jusqu\'au '+fdate(last.date).replace(/ \d{4}$/,'')+')':''}`});
+  if(f.ok)L.push({k:'prev',t:`Prévision ${y} : ≈ ${fmt(f.proj(f.prob,yE)-kmAt(Date.UTC(y,0,1)))} km (entre ${fmt(f.proj(f.low,yE)-kmAt(Date.UTC(y,0,1)))} et ${fmt(f.proj(f.high,yE)-kmAt(Date.UTC(y,0,1)))}), rythme ${fmt(f.prob)} km/j`});
+  const D=dues(),hot=D.filter(d=>d.state==='retard'||d.state==='bientot');
+  if(hot.length)hot.slice(0,4).forEach(d=>L.push({k:d.state,t:`${d.it.nom} : ${dueText(d)}`}));
+  else{const n=D.find(d=>d.t!=null);L.push({k:'ok',t:n?`Prochain entretien : ${n.it.nom}, ${dueText(n)}`:S.planDoc?'Aucun entretien à prévoir':'Plan d\'entretien à créer'})}
+  const age=last?Math.round((TODAY-tL)/DAY):null;
+  if(age!=null&&age>=10)L.push({k:'releve',t:`Aucun relevé depuis ${age} jours : prenez le compteur en photo.`});
+  const dg=[...S.diags].sort((a,b)=>a.date<b.date?1:-1)[0];if(dg&&toT(dg.date)>=from&&dg.urgence!=='rouler')L.push({k:'diag',t:`Diagnostic en cours : ${dg.titre} (${URG[dg.urgence]?.[0]||''})`});
+  return{titre:`Semaine du ${fdate(from).replace(/ \d{4}$/,'')} au ${fdate(to-DAY)}`,lignes:L};
+}
+const wkText=W=>`Carnet de voiture · ${W.titre}\n`+W.lignes.map(l=>'• '+l.t).join('\n');
+function weekBlock(){
+  const W=weekly(),ic={km:'🛣',prev:'📈',retard:'⛔',bientot:'⚠️',ok:'✅',releve:'📷',diag:'🩺'};
+  return`<section class="week"><div class="wk-h"><h2>Résumé de la semaine</h2><span class="li-sub">envoyé le lundi matin</span></div>
+   <p class="li-sub">${esc(W.titre)}</p><ul class="wk">${W.lignes.map(l=>`<li class="wk-${l.k}"><span aria-hidden="true">${ic[l.k]||'•'}</span><span>${esc(l.t)}</span></li>`).join('')}</ul>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="del" data-act="wk-copy">Copier</button><button class="del" data-act="wk-dl">Télécharger</button></div><div id="wk-out"></div></section>`;
+}
+
+/* ---------- diagnostic guidé ---------- */
+const URG={rouler:['Rouler normalement','var(--okbg)','var(--ok)'],bientot:['Consulter bientôt','var(--yelbg)','var(--ink)'],stop:['Ne pas rouler','var(--redbg)','var(--red)']};
+const URK={rouler:0,bientot:1,stop:2};
+const DANGER=[
+ ['Freinage défaillant',/ne freine (plus|pas|mal)|freine (plus|mal)|pédale[^.!?]{0,20}(molle|spongieuse|plancher|s'enfonce|descend|dure)|frein[^.!?]{0,40}(lâch|défaill|ne répond|au plancher)|frein à main[^.!?]{0,20}(ne tient|lâch)|liquide de frein[^.!?]{0,25}(fuite|vide|bas)|fuite[^.!?]{0,25}liquide de frein|voyant[^.!?]{0,20}frein/i],
+ ['Direction anormale',/direction[^.!?]{0,30}(dure|bloqu|lâch|ne répond|du jeu|flotte)|volant[^.!?]{0,30}(bloqu|très dur|ne tourne|du jeu)/i],
+ ['Fumée ou feu',/fum[ée]e|flamme|\bfeu\b|incendie|odeur de (brûlé|plastique brûlé)|ça brûle|étincelle/i],
+ ['Voyant huile',/voyant[^.!?]{0,30}(huile|burette)|(huile|burette)[^.!?]{0,30}voyant|pression d'huile|manque d'huile/i],
+ ['Surchauffe moteur',/(température|temp|aiguille)[^.!?]{0,40}(rouge|max|monte|élev|haute)|surchauff|moteur (chauffe|bout)|vapeur|voyant[^.!?]{0,30}(température|refroidissement)|liquide de refroidissement[^.!?]{0,20}(bout|fuite|vide)/i],
+ ['Odeur ou fuite de carburant',/(odeur|fuite|goutte)[^.!?]{0,25}(essence|carburant|gazole|gasoil|diesel)|(essence|carburant|gazole|gasoil)[^.!?]{0,20}(fuit|coule)/i],
+ ['Voyant rouge',/voyant[^.!?]{0,25}rouge|rouge[^.!?]{0,15}voyant|voyant stop|\bstop\b[^.!?]{0,15}(allumé|rouge)/i],
+ ['Roue ou pneu',/roue[^.!?]{0,25}(desserr|se détache|bouge|voil)|pneu[^.!?]{0,25}(éclat|crev|à plat|hernie|déchir)|crevaison/i]
+];
+const NEG=/\b(pas|aucune?|sans|jamais|ni|non plus)\b[^.,;!?]{0,28}/gi;
+function guard(txt){const raw=String(txt||''),s=raw.replace(NEG,' ');return DANGER.filter(([,re])=>{const m=raw.match(re);return m&&(re.test(s)||/\b(pas|plus|mal)\b/i.test(m[0]))}).map(([n])=>n)}
+const KB=[
+ {re:/frein/,and:/grinc|couin|criss|sifflement|bruit|frott/,c:'Plaquettes usées (témoin d\'usure qui frotte)',p:'Bruit aigu au freinage, typique de plaquettes en fin de vie.',u:'bientot',ki:'plaquettes'},
+ {re:/frein/,and:/vibr|trembl|volant|pédale qui vibre|à-coup/,c:'Disques de frein voilés ou usés',p:'Vibrations au freinage transmises au volant ou à la pédale.',u:'bientot',ki:'disques'},
+ {re:/tourn|braqu|virage|manœuvr/,and:/claqu|cliquet|craqu/,c:'Cardan ou soufflet de cardan',p:'Claquement en braquant, souvent un cardan usé.',u:'bientot'},
+ {re:/grond|ronfl|bourdon|ronron/,c:'Roulement de roue',p:'Bruit sourd qui augmente avec la vitesse.',u:'bientot'},
+ {re:/vibr|trembl|shimmy/,and:/vitesse|autoroute|\d{2,3} ?km/,c:'Équilibrage ou géométrie des roues',p:'Vibrations à une vitesse précise, souvent un équilibrage.',u:'bientot'},
+ {re:/sifflement|siffle/,and:/accél|turbo|monte/,c:'Turbo ou durite de suralimentation',p:'Sifflement à l\'accélération, fuite d\'air possible.',u:'bientot'},
+ {re:/(démarr|démarre)[^.]{0,20}(mal|pas|difficile)|froid/,and:/démarr|cale|tousse|ralenti/,c:'Préchauffage ou batterie faible',p:'Démarrage difficile à froid, typique des bougies de préchauffage sur diesel ou d\'une batterie fatiguée.',u:'bientot',ki:'batterie'},
+ {re:/batterie|clic|ne démarre|tableau (de bord )?s'éteint|lumière faible/,c:'Batterie ou alternateur',p:'Signes d\'une charge électrique insuffisante.',u:'bientot',ki:'batterie'},
+ {re:/voyant/,and:/orange|moteur|antipollution|jaune|préchauffage clignot/,c:'Défaut moteur ou antipollution (FAP, vanne EGR, capteur)',p:'Voyant orange : un code défaut est enregistré, une lecture à la valise le précise.',u:'bientot'},
+ {re:/perte de puissance|mode dégradé|n'accélère|à-coups|broute/,c:'Mode dégradé (FAP encrassé, EGR, injecteurs)',p:'Perte de puissance, souvent liée à l\'antipollution sur diesel.',u:'bientot'},
+ {re:/essuie|balai/,c:'Balais d\'essuie-glace usés',p:'Traces ou bruit sur le pare-brise.',u:'rouler',ki:'essuie'},
+ {re:/clim|ventil|buée/,c:'Climatisation ou filtre d\'habitacle',p:'Air faible ou odeur, souvent le filtre d\'habitacle ou le gaz de clim.',u:'rouler',ki:'habitacle'},
+ {re:/tire (à|a) (droite|gauche)|tire d'un côté/,c:'Pression des pneus ou parallélisme',p:'Une voiture qui tire d\'un côté : pression inégale ou géométrie.',u:'bientot'},
+ {re:/bruit/,and:/dos d'âne|bosse|suspension|amortiss|cogn/,c:'Silentblocs, biellettes ou amortisseurs',p:'Bruit sur les bosses, pièces de suspension usées.',u:'bientot'}
+];
+const QS=[['Quand est-ce que ça arrive ?',['À froid','En freinant','En accélérant','À haute vitesse','En tournant','Tout le temps']],
+ ['Entendez-vous un bruit ?',['Grincement aigu','Claquement','Sifflement','Grondement sourd','Aucun bruit']],
+ ['Une odeur ou de la fumée ?',['Aucune','Odeur de brûlé','Odeur de carburant','Fumée']],
+ ['Un voyant est-il allumé ?',['Aucun','Orange (moteur)','Voyant rouge (huile, température, frein)']],
+ ['Depuis quand ?',['Aujourd\'hui','Quelques jours','Plusieurs semaines']]];
+function offlineStep(dg){
+  const txt=[dg.symptome,...dg.turns.map(t=>t.r||'')].join(' . ').toLowerCase().replace(NEG,' ');
+  const sc=KB.map(k=>({k,s:(k.re.test(txt)?1:0)+(k.and?(k.and.test(txt)?1:0):k.re.test(txt)?.5:0)})).filter(x=>x.s>=1.5||(!x.k.and&&x.s>=1)).sort((a,b)=>b.s-a.s).slice(0,3);
+  const prob=['élevée','moyenne','faible'];
+  const causes=sc.map((x,i)=>{let p=x.k.p;if(x.k.ki){const l=lastDone({k:x.k.ki,nom:PIECES[x.k.ki].n});if(l)p+=` Dernier changement : ${fdate(l.date)}.`}return{cause:x.k.c,probabilite:prob[i],pourquoi:p}});
+  const DC={'Voyant huile':['Manque d\'huile ou perte de pression d\'huile','Rouler sans pression d\'huile détruit le moteur en quelques minutes.'],'Surchauffe moteur':['Manque de liquide de refroidissement, pompe à eau ou thermostat','Une surchauffe peut endommager le joint de culasse.'],'Freinage défaillant':['Fuite de liquide de frein ou défaut du circuit de freinage','Le freinage peut lâcher complètement.'],'Fumée ou feu':['Fuite d\'huile ou de liquide sur une pièce chaude, court-circuit','Risque d\'incendie.'],'Odeur ou fuite de carburant':['Fuite sur le circuit de carburant','Risque d\'incendie.'],'Direction anormale':['Défaut de direction assistée ou de rotule','Perte de contrôle possible.'],'Roue ou pneu':['Pneu endommagé ou roue mal serrée','Risque d\'éclatement ou de perte de roue.'],'Voyant rouge':['Défaut grave signalé par la voiture','Un voyant rouge impose de s\'arrêter.']};
+  const dz=[...new Set([...dg.danger,...guard([dg.symptome,...dg.turns.map(t=>t.r)].join('. '))])];
+  dz.filter(n=>DC[n]).slice(0,2).forEach((n,i)=>causes.splice(i,0,{cause:DC[n][0],probabilite:'élevée',pourquoi:DC[n][1]}));causes.splice(3);
+  if(causes.length===1)causes.push({cause:'Autre cause à confirmer à l\'essai',probabilite:'faible',pourquoi:'Un garagiste pourra lire les codes défaut et essayer la voiture.'});
+  if(!causes.length)causes.push({cause:'Cause à préciser',probabilite:'moyenne',pourquoi:'Les réponses ne suffisent pas pour orienter : un garagiste pourra lire les codes défaut et essayer la voiture.'});
+  const u=sc.reduce((m,x)=>URK[x.k.u]>URK[m]?x.k.u:m,'rouler');
+  const n=dg.turns.length;const q=QS[n];
+  return{question:q?q[0]:null,choix:q?q[1]:[],causes,urgence:causes[0].cause==='Cause à préciser'?'bientot':u,raison:'',fini:!q};
+}
+function diagCtx(){
+  const c=S.car,last=sorted().at(-1);
+  const ents=[...S.ents].sort((a,b)=>a.date<b.date?1:-1).slice(0,8).map(e=>`${e.date} ${e.libelle}${Number.isFinite(e.km)?' à '+e.km+' km':''}`).join(' ; ');
+  const pl=dues().filter(d=>d.state!=='ok').slice(0,5).map(d=>`${d.it.nom} ${ST[d.state][0].toLowerCase()}`).join(' ; ');
+  return`Voiture : ${[c.marque,c.modele,c.annee,c.moteur,c.version].filter(Boolean).join(' ')}, ${fmt(last?.km||0)} km. Derniers entretiens : ${ents||'aucun'}. Échéances : ${pl||'à jour ou inconnues'}.`;
+}
+async function aiStep(dg){
+  const hist=dg.turns.map((t,i)=>`Q${i+1} : ${t.q}\nR${i+1} : ${t.r}`).join('\n');
+  const prompt=`Tu aides un conducteur français à pré-diagnostiquer une panne, comme un mécanicien prudent. ${diagCtx()}
+Règles : une seule question courte à la fois (quand ça arrive, bruit, odeur, voyant, fumée, depuis quand…), en tenant compte du modèle, des km et de l'historique. Donne 2 ou 3 causes probables classées. Urgence : "rouler" (rouler normalement), "bientot" (consulter bientôt), "stop" (ne pas rouler). Mets "stop" pour tout signe de danger : freins, direction, fumée, voyant huile ou température rouge, odeur d'essence, surchauffe, roue. Ne conseille JAMAIS de réparation ou de manipulation dangereuse (sous la voiture, bouchon de radiateur chaud, freins, circuit de carburant, airbag, haute tension) : au plus des contrôles visuels sans risque, moteur arrêté et froid. Termine ("fini": true) après 4 à 6 questions ou dès que c'est clair.
+Symptôme décrit : ${dg.symptome}${dg.voyant?`\nPhoto d'un voyant jointe.`:''}
+${hist?'Échanges :\n'+hist:''}
+Réponds uniquement en JSON : {"question":"prochaine question ou null si fini","choix":["2 à 5 réponses courtes"],"causes":[{"cause":"","probabilite":"élevée|moyenne|faible","pourquoi":"une phrase"}],"urgence":"rouler|bientot|stop","raison":"une phrase sur l'urgence","fini":false}`;
+  const opt={modelTier:'default'};if(dg.voyant&&!dg.turns.length)opt.images=[dg.voyant];
+  const r=await S.sample.json(prompt,opt);
+  const urg=URG[r?.urgence]?r.urgence:'bientot';
+  return{question:r?.fini?null:String(r?.question||'').slice(0,200)||null,choix:(Array.isArray(r?.choix)?r.choix:[]).slice(0,5).map(x=>String(x).slice(0,40)),
+    causes:(Array.isArray(r?.causes)?r.causes:[]).slice(0,3).map(x=>({cause:String(x?.cause||'').slice(0,90),probabilite:String(x?.probabilite||'').slice(0,10),pourquoi:String(x?.pourquoi||'').slice(0,220)})).filter(x=>x.cause),
+    urgence:urg,raison:String(r?.raison||'').slice(0,220),fini:!!r?.fini||!r?.question};
+}
+async function diagStep(){
+  const dg=S.dg;dg.busy=true;dg.err=null;renderDiag();
+  let res;try{res=dg.offline||!S.sample?offlineStep(dg):await aiStep(dg)}
+  catch(err){if(err?.code==='not_granted'){dg.offline=true;res=offlineStep(dg)}else{dg.busy=false;dg.err=err?.code==='rate_limited'?'Trop de demandes, réessayez dans un moment.':'Claude n\'a pas répondu. Réessayez.';renderDiag();return}}
+  const danger=[...new Set([...dg.danger,...guard([dg.symptome,...dg.turns.map(t=>t.r)].join('. '))])];
+  dg.danger=danger;dg.busy=false;dg.causes=res.causes.length?res.causes:dg.causes;
+  dg.urgence=danger.length?'stop':res.urgence;dg.raison=danger.length?`Signe de danger : ${danger.join(', ').toLowerCase()}.`:res.raison;
+  if(res.fini||dg.turns.length>=8){dg.q=null;await finishDiag()}else{dg.q={q:res.question,choix:res.choix}}
+  renderDiag();
+}
+function diagSummary(dg){
+  const c=S.car,last=sorted().at(-1);
+  return[`Pré-diagnostic · ${fdate(dg.date)}`,`${[c.marque,c.modele,c.annee,c.version||c.moteur].filter(Boolean).join(' ')} · ${fmt(last?.km||0)} km`,'',`Symptôme : ${dg.symptome}`,
+   ...dg.turns.map(t=>`- ${t.q} ${t.r}`),'',`Pistes : `+dg.causes.map((x,i)=>`${i+1}. ${x.cause}${x.probabilite?' ('+x.probabilite+')':''}`).join(' ; '),
+   `Urgence : ${URG[dg.urgence][0]}${dg.raison?' · '+dg.raison:''}`,'','Ce pré-diagnostic oriente, il ne remplace pas l\'avis d\'un mécanicien.'].join('\n');
+}
+async function finishDiag(){
+  const dg=S.dg;dg.fini=true;if(!dg.causes.length){const o=offlineStep(dg);dg.causes=o.causes;dg.urgence=dg.urgence||o.urgence}dg.urgence=dg.danger.length?'stop':dg.urgence||'bientot';dg.resume=diagSummary(dg);
+  const doc={date:dg.date,km:sorted().at(-1)?.km??null,titre:dg.symptome.slice(0,70),symptome:dg.symptome,echanges:dg.turns.map(t=>({q:t.q,r:t.r})),causes:dg.causes,urgence:dg.urgence,danger:dg.danger,resume:dg.resume,mode:dg.offline||!S.sample?'hors-ligne':'claude'};
+  try{await store.addDiag(doc);dg.saved=true}catch(err){dg.saveErr=err.message||err.code}
+}
+function dangerHtml(dg){
+  if(!dg.danger.length)return'';const A=S.car?.assurance;
+  return`<div class="danger" role="alert"><b>Arrêtez-vous dès que possible, en sécurité</b>
+   <p>${esc(dg.danger.join(' · '))} : ne continuez pas à rouler.</p>
+   <ol><li>Garez-vous hors de la circulation, allumez les feux de détresse, mettez le gilet et sortez côté trottoir.</li><li>Coupez le moteur. N'ouvrez pas le capot si ça fume ou si ça sent l'essence.</li><li>Appelez une dépanneuse : l'assistance de votre assurance${A?.assureur?` (${esc(A.assureur)})`:''}, numéro sur la carte verte. Sur autoroute, utilisez une borne orange.</li><li>En cas de feu ou de danger : <a href="tel:112">112</a> (pompiers <a href="tel:18">18</a>).</li></ol></div>`;
+}
+function viewDiag(){return hero('Diagnostic','Décrivez le problème, Claude pose une question à la fois.')+`<section class="body"><div class="wrap" id="dg">${diagHtml()}</div></section>`}
+function diagHtml(){
+  const dg=S.dg,mic=S.dict?`<button type="button" class="mic${S.listening?' on':''}" data-act="mic" aria-label="${S.listening?'Arrêter la dictée':'Dicter à la voix'}" aria-pressed="${!!S.listening}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg>${S.listening?'Écoute…':'Voix'}</button>`:'';
+  const foot='<p class="note" style="margin-top:16px">Le diagnostic oriente mais ne remplace pas un mécanicien. Le carnet ne conseille jamais de réparation dangereuse.</p>';
+  if(!dg){return`<form id="dg-start"><label>Que se passe-t-il ?<textarea id="dg-in" rows="3" placeholder="ex. Ça grince quand je freine, surtout le matin"></textarea></label>
+   <div class="dg-tools">${mic}${S.sample?`<label class="del pick">Photo d'un voyant<input type="file" id="dg-ph" accept="image/*" capture="environment" hidden></label>`:''}</div>
+   <img class="thumb" id="dg-th" alt="Photo du voyant" hidden>
+   <div class="chips">${['Bruit en freinant','Voyant moteur orange','Démarre mal à froid','Vibrations sur autoroute','Voyant huile rouge'].map(x=>`<button type="button" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+   <div id="dg-warn"></div><button class="btn">Commencer le diagnostic</button>
+   ${S.sample?'':'<p class="note">Mode simplifié : questions et pistes types, sans Claude.</p>'}</form>${foot}${diagList()}`}
+  const u=URG[dg.urgence||'bientot'];
+  return`${dangerHtml(dg)}
+   <div class="dg-sym"><p class="li-sub">Symptôme</p><p>${esc(dg.symptome)}</p></div>
+   ${dg.turns.map(t=>`<div class="dg-t"><p class="li-sub">${esc(t.q)}</p><p>${esc(t.r)}</p></div>`).join('')}
+   ${dg.causes.length?`<section class="dg-res"><p class="urg" style="background:${u[1]};color:${u[2]}">${u[0]}</p>${dg.raison?`<p class="li-sub">${esc(dg.raison)}</p>`:''}
+    <ol class="causes">${dg.causes.map(x=>`<li><b>${esc(x.cause)}</b>${x.probabilite?` <span class="li-sub">· probabilité ${esc(x.probabilite)}</span>`:''}<p class="li-sub">${esc(x.pourquoi)}</p></li>`).join('')}</ol></section>`:''}
+   ${dg.busy?'<p class="msg warn">Claude réfléchit…</p>':''}${dg.err?`<p class="msg err">${esc(dg.err)} <button class="del" data-act="dg-retry">Réessayer</button></p>`:''}
+   ${!dg.fini&&dg.q&&!dg.busy?`<form id="dg-ans" class="dg-q"><b>${esc(dg.q.q)}</b>
+    ${dg.q.choix.length?`<div class="chips">${dg.q.choix.map(x=>`<button type="button" data-ans="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}
+    <div class="dg-row"><input id="dg-a" placeholder="Ou répondez avec vos mots" autocomplete="off">${mic}</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn">Répondre</button><button type="button" class="btn ghost" data-act="dg-end">Terminer</button></div></form>`:''}
+   ${dg.fini?`<section class="sum" style="margin-top:16px"><b>Résumé pour le garagiste</b><pre class="resume">${esc(dg.resume)}</pre>
+    <p class="li-sub">${dg.saved?'Enregistré dans l\'historique.':dg.saveErr?'Pas enregistré : '+esc(dg.saveErr):''}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="del" data-act="dg-copy">Copier</button><button class="del" data-act="dg-dl">Télécharger</button><button class="del" data-act="dg-new">Nouveau diagnostic</button></div><div id="dg-out"></div></section>`:''}
+   ${foot}`;
+}
+function diagList(){const L=[...S.diags].sort((a,b)=>a.date<b.date?1:-1).slice(0,3);if(!L.length)return'';
+  return`<h2 style="margin-top:24px">Derniers diagnostics</h2><ul class="list">${L.map(d=>`<li><div><p>${esc(d.titre)}</p><p class="li-sub">${fdate(d.date)}</p></div><span class="urg sm" style="background:${URG[d.urgence]?.[1]};color:${URG[d.urgence]?.[2]}">${URG[d.urgence]?.[0]||''}</span><span></span></li>`).join('')}</ul><p class="note"><a href="#" data-tab="history" data-ht="diag">Tout l'historique</a></p>`}
+function renderDiag(){const box=$('#dg');if(!box||S.tab!=='diag')return;box.innerHTML=diagHtml();bindDiag()}
+function bindDiag(){
+  const st=$('#dg-start'),an=$('#dg-ans'),inp=$('#dg-in')||$('#dg-a');S.dtarget=inp;
+  const warn=()=>{const w=$('#dg-warn');if(!w)return;const g=guard(inp.value);w.innerHTML=g.length?dangerHtml({danger:g}):''};
+  if(st){inp.addEventListener('input',warn);warn();
+    st.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){inp.value=b.dataset.ex;warn();inp.focus()}});
+    $('#dg-ph')?.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;S.voyant=await shrink(f);const th=$('#dg-th');th.src=URL.createObjectURL(S.voyant);th.hidden=false;if(!inp.value)inp.value='Ce voyant est allumé'});
+    st.addEventListener('submit',e=>{e.preventDefault();const s=inp.value.trim();if(!s){inp.focus();return}stopDict();
+      S.dg={date:iso(TODAY),symptome:s.slice(0,400),turns:[],causes:[],danger:guard(s),urgence:null,voyant:S.voyant||null,offline:!S.sample};S.voyant=null;diagStep()});}
+  if(an){const send=r=>{r=String(r||'').trim();if(!r)return;stopDict();S.dg.turns.push({q:S.dg.q.q,r:r.slice(0,300)});S.dg.q=null;diagStep()};
+    an.querySelector('.chips')?.addEventListener('click',e=>{const b=e.target.closest('[data-ans]');if(b)send(b.dataset.ans)});
+    an.addEventListener('submit',e=>{e.preventDefault();send($('#dg-a').value)});}
+}
+/* dictée */
+let dictBase='';
+function startDict(){const d=S.dict,el=S.dtarget;if(!d||!el)return;dictBase=el.value?el.value.replace(/\s*$/,' '):'';
+  d.start().catch(err=>{S.listening=false;if(err?.code==='not_granted'){S.dict=null}const b=$('[data-act=mic]');if(S.tab==='diag')renderDiag();});S.listening=true;document.querySelectorAll('[data-act=mic]').forEach(b=>{b.classList.add('on');b.setAttribute('aria-pressed','true');b.lastChild.textContent='Écoute…'})}
+function stopDict(){if(S.listening&&S.dict){S.dict.stop().catch(()=>{})}S.listening=false}
+function wireDict(d){S.dict=d;
+  d.onPartial?.(({text})=>{const el=S.dtarget;if(el&&el.isConnected){el.value=dictBase+text;el.dispatchEvent(new Event('input'))}});
+  d.onFinal?.(({text})=>{const el=S.dtarget;if(el&&el.isConnected){dictBase=(dictBase+text).replace(/\s*$/,' ');el.value=dictBase;el.dispatchEvent(new Event('input'))}});
+  d.onState?.(({state})=>{const on=state==='listening';if(S.listening!==on){S.listening=on;document.querySelectorAll('[data-act=mic]').forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.lastChild.textContent=on?'Écoute…':'Voix'})}});
+  if(S.tab==='diag'&&S.status==='ready')renderDiag();
+}
+async function copyText(t,out){try{await navigator.clipboard.writeText(t);out.innerHTML='<p class="msg ok">Copié.</p>'}catch{out.innerHTML=`<p class="msg warn">Copie bloquée ici : sélectionnez le texte ci-dessous.</p><textarea rows="6" readonly>${esc(t)}</textarea>`;out.querySelector('textarea').select()}}
+
+/* ---------- graphique ---------- */
+let ro=null;
+function perRange(){
+  const p=S.per,d=new Date(p.ref),y=d.getUTCFullYear(),m=d.getUTCMonth();
+  if(p.kind==='an')return{s:Date.UTC(y,0,1),e:Date.UTC(y+1,0,1),label:String(y),y};
+  if(p.kind==='trim'){const q=Math.floor(m/3);return{s:Date.UTC(y,q*3,1),e:Date.UTC(y,q*3+3,1),label:`T${q+1} ${y}`,y}}
+  const l=new Date(Date.UTC(y,m,1)).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'});
+  return{s:Date.UTC(y,m,1),e:Date.UTC(y,m+1,1),label:l[0].toUpperCase()+l.slice(1),y};
+}
+function firstData(){return[...S.readings,...S.fuel,...S.ents].reduce((m,x)=>x.date?Math.min(m,toT(x.date)):m,TODAY)}
+function shiftPer(dir){
+  const st={an:12,trim:3,mois:1}[S.per.kind],d=new Date(perRange().s),n=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+dir*st,1);
+  if(n>TODAY)return;const tmp=S.per;S.per={kind:tmp.kind,ref:n};if(perRange().e<=firstData()){S.per=tmp;return}S.slide=dir;render();
+}
+function setKind(k){const P=perRange(),t=Math.min(P.e-DAY,TODAY),d=new Date(t);S.per={kind:k,ref:Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)};render()}
+function periodBar(){
+  const P=perRange(),k=S.per.kind,st={an:12,trim:3,mois:1}[k],d=new Date(P.s);
+  const nextOk=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+st,1)<=TODAY,prevOk=P.s>firstData();
+  return`<div class="pbar"><div class="seg three">${[['mois','Mois'],['trim','Trimestre'],['an','Année']].map(([v,l])=>`<button data-pk="${v}" aria-pressed="${k===v}">${l}</button>`).join('')}</div>
+  <div class="pnav"><button data-pnav="-1" aria-label="Période précédente" ${prevOk?'':'disabled'}>‹</button><b>${P.label}</b><button data-pnav="1" aria-label="Période suivante" ${nextOk?'':'disabled'}>›</button></div></div>`;
+}
+function monthBars(){
+  const P=perRange(),y=P.y,A=S.car.assurance,insM=A&&A.montant>0?(A.periode==='an'?A.montant/12:A.montant):0,f0=firstData();
+  const ms=[...Array(12)].map((_,m)=>{const s=Date.UTC(y,m,1),e=Date.UTC(y,m+1,1),inM=x=>x.date&&toT(x.date)>=s&&toT(x.date)<e;
+    const fu=S.fuel.filter(inM).reduce((a,x)=>a+(x.prix||0),0),en=S.ents.filter(inM).reduce((a,x)=>a+(x.prix||0),0);
+    const live=s<=TODAY&&e>f0,ins=live?insM*Math.min(1,(Math.min(e,TODAY+DAY)-Math.max(s,f0))/(e-s)):0;
+    return{s,fu,en,ins,tot:fu+en+ins,live,sel:s>=P.s&&s<P.e}});
+  const mx=Math.max(...ms.map(m=>m.tot),1);
+  return`<div class="mbars" role="group" aria-label="Coût par mois en ${y}">${ms.map((m,i)=>{const lab=new Date(m.s).toLocaleDateString('fr-FR',{month:'short',timeZone:'UTC'});
+    return`<button class="mb${m.sel?' sel':''}" style="--i:${i}" data-pm="${m.s}" data-lab="${lab} ${y}" data-v="${m.fu.toFixed(0)},${m.en.toFixed(0)},${m.ins.toFixed(0)}" ${m.live?'':'disabled'} aria-label="${lab} ${y} : ${eur(m.tot)}" title="${lab} : ${eur(m.tot)}">
+    <span class="mv">${m.sel&&m.tot?Math.round(m.tot):''}</span><span class="col"><i style="height:${m.ins/mx*100}%;background:var(--mute)"></i><i style="height:${m.en/mx*100}%;background:var(--yel)"></i><i style="height:${m.fu/mx*100}%;background:var(--blue)"></i></span><span class="ml">${'jfmamjjasond'[i]}</span></button>`}).join('')}</div>
+  <p class="legend"><span><i style="background:var(--blue)"></i>Carburant</span><span><i style="background:var(--yel)"></i>Entretien</span><span><i style="background:var(--mute)"></i>Assurance</span><span>Touchez un mois pour le détail, glissez pour changer de période.</span></p>`;
+}
+function drawChart(){
+  const box=$('#fig');if(!box)return;ro?.disconnect();
+  const f=forecast(),rs=sorted(),P=perRange(),x0=P.s,x1=P.e,proj=f.ok&&x1>f.tL,ta=Math.min(x1,f.tL??x1);
+  let anim=fresh('chart',P.label+'|'+rs.length),G=null;
+  const draw=()=>{
+    const W=box.clientWidth,H=box.clientHeight,L=58,R=W<520?64:84,T=16,B=28;
+    const y0=kmAt(x0),y1=proj?f.proj(f.high,x1):kmAt(x1);
+    const st=nice(Math.max(y1-y0,40)/4),ya=Math.floor(y0/st)*st,yb=Math.max(Math.ceil(y1/st)*st,ya+st);
+    const X=t=>L+(t-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-(v-ya)/(yb-ya))*(H-T-B);G={X,Y,L,R,W,H,T,B};
+    let g='';
+    for(let v=ya;v<=yb+1;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+    const span=(x1-x0)/DAY,ticks=[];
+    if(span<=31){for(let t=x0;t<x1;t+=7*DAY)ticks.push([t,new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'})])}
+    else{const d=new Date(x0);for(let mo=0;;mo++){const t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+mo,1);if(t>=x1)break;ticks.push([t,new Date(t).toLocaleDateString('fr-FR',{month:'short',timeZone:'UTC'})])}}
+    const step=(ticks.length>6||W<520)&&ticks.length>3?2:1;
+    ticks.forEach(([t,l],i)=>{if(i%step)return;g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${H-B}" y2="${H-B+5}" stroke="var(--mute)"/><text x="${X(t)+3}" y="${H-8}">${l}</text>`});
+    const A=anim?' class="fade"':'',dl=anim?' class="fade" style="animation-delay:1s"':'';
+    if(ta>x0){
+      const pts=[[x0,kmAt(x0)],...rs.filter(r=>toT(r.date)>x0&&toT(r.date)<ta).map(r=>[toT(r.date),r.km]),[ta,kmAt(ta)]];
+      const line=pts.map(([t,v])=>`${X(t).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+      g+=`<polygon${A} points="${X(x0)},${Y(ya)} ${line} ${X(ta)},${Y(ya)}" fill="var(--wash)"/><polyline${anim?' class="dr" pathLength="1"':''} points="${line}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>`;
+      g+=`<g${dl}>`+pts.slice(1,-1).map(([t,v])=>`<circle cx="${X(t).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3" fill="var(--bg)" stroke="var(--blue)" stroke-width="2"/>`).join('')+'</g>';
+    }
+    if(proj){const tp=Math.max(f.tL,x0),yEnd=f.proj(f.prob,x1);
+      g+=`<g${dl}><polygon points="${X(tp)},${Y(f.proj(f.low,tp))} ${X(x1)},${Y(f.proj(f.low,x1))} ${X(x1)},${Y(f.proj(f.high,x1))} ${X(tp)},${Y(f.proj(f.high,tp))}" fill="var(--blue2)" opacity=".16"/>
+      <line x1="${X(tp)}" y1="${Y(f.proj(f.prob,tp))}" x2="${X(x1)}" y2="${Y(yEnd)}" stroke="var(--blue2)" stroke-width="2.5" stroke-dasharray="6 5"/>
+      ${f.tL>=x0?`<circle cx="${X(f.tL)}" cy="${Y(rs.at(-1).km)}" r="5" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/>`:''}
+      <text x="${X(x1)+6}" y="${Y(yEnd)+4}" style="fill:var(--ink);font-weight:600">≈ ${fmt(yEnd)}</text><text x="${X(x1)+6}" y="${Y(yEnd)+20}">fin de période</text></g>`}
+    else if(ta>x0)g+=`<g${dl}><text x="${X(ta)+6}" y="${Y(kmAt(ta))+4}" style="fill:var(--ink);font-weight:600">+${fmt(kmAt(ta)-kmAt(x0))}</text><text x="${X(ta)+6}" y="${Y(kmAt(ta))+20}">km</text></g>`;
+    g+=`<g id="scrub" visibility="hidden"><line id="sc-l" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/><circle id="sc-c" r="6" fill="var(--yel)" stroke="var(--bg)" stroke-width="2"/></g>`;
+    box.innerHTML=`<svg role="img" aria-label="Kilométrage sur la période ${P.label}">${g}</svg><div class="ftip" hidden></div>`;anim=false;
+  };
+  ro=new ResizeObserver(draw);ro.observe(box);
+  let hideT=0;
+  const show=e=>{if(!G)return;const r=box.getBoundingClientRect(),px=e.clientX-r.left,{X,Y,L,R,W}=G;
+    const tEnd=proj?x1:ta;if(tEnd<=x0)return;let t=x0+(px-L)/(W-L-R)*(x1-x0);t=Math.max(x0,Math.min(tEnd,t));t=Math.round(t/DAY)*DAY;
+    const fut=proj&&t>f.tL,v=fut?f.proj(f.prob,t):kmAt(t);
+    const sc=box.querySelector('#scrub'),tip=box.querySelector('.ftip');if(!sc)return;
+    sc.setAttribute('visibility','visible');const l=sc.querySelector('#sc-l'),c=sc.querySelector('#sc-c');l.setAttribute('x1',X(t));l.setAttribute('x2',X(t));c.setAttribute('cx',X(t));c.setAttribute('cy',Y(v));c.setAttribute('fill',fut?'var(--blue2)':'var(--yel)');
+    const d=new Date(t).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+    tip.innerHTML=`${d} · <b>${fut?'≈ ':''}${fmt(v)} km</b><br>${fut?`prévision, entre ${fmt(f.proj(f.low,t))} et ${fmt(f.proj(f.high,t))}`:`+${fmt(v-kmAt(x0))} km depuis le début`}`;
+    tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.max(w/2,Math.min(W-w/2,X(t)))+'px';tip.style.top=Math.max(-8,Y(v)-tip.offsetHeight-14)+'px';clearTimeout(hideT)};
+  const hide=()=>{const sc=box.querySelector('#scrub'),tip=box.querySelector('.ftip');sc?.setAttribute('visibility','hidden');if(tip)tip.hidden=true};
+  box.addEventListener('pointerdown',show);box.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)show(e)});
+  box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});box.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){clearTimeout(hideT);hideT=setTimeout(hide,2500)}});
+  box.addEventListener('pointercancel',()=>{hideT=setTimeout(hide,1500)});
+}
+function nice(r){const p=10**Math.floor(Math.log10(Math.max(r,1))),n=r/p;return(n<=1?1:n<=2?2:n<=5?5:10)*p}
+
+/* ---------- interactions ---------- */
+function bindAdd(){
+  if(S.mode==='ticket')return bindTicket();
+  if(S.mode==='maps')return bindMaps();
+  if(S.mode==='entretien')return bindEnt();
+  const dEl=$('#f-date'),kEl=$('#f-km'),out=$('#f-check'),btn=$('#f-save');
+  const upd=()=>{
+    const km=kEl.value===''?NaN:Number(kEl.value);
+    if(kEl.value===''){out.innerHTML='';btn.disabled=true;return}
+    const c=check(dEl.value,km);
+    out.innerHTML=c.errs.map(e=>`<p class="msg err">${esc(e)}</p>`).join('')+c.warns.map(w=>`<p class="msg warn">${esc(w)}</p><label class="check"><input type="checkbox" id="f-sure"> Le chiffre est juste</label>`).join('')+(!c.errs.length&&!c.warns.length?'<p class="msg ok">Relevé cohérent avec l\'historique.</p>':'');
+    const sure=$('#f-sure');btn.disabled=!!c.errs.length||(!!sure&&!sure.checked);
+    sure?.addEventListener('change',()=>btn.disabled=!sure.checked);
+  };
+  dEl.addEventListener('input',upd);kEl.addEventListener('input',upd);
+  $('#add').addEventListener('submit',async e=>{
+    e.preventDefault();const km=Number(kEl.value),c=check(dEl.value,km);if(c.errs.length)return;
+    btn.disabled=true;btn.textContent='Enregistrement…';
+    try{await store.add({date:dEl.value,km,source:S.mode});S.photo=null;S.tab='home';render()}
+    catch(err){out.innerHTML=`<p class="msg err">Pas enregistré : ${esc(err.message||err.code)}</p>`;btn.disabled=false;btn.textContent='Enregistrer le relevé'}
+  });
+  $('#f-photo')?.addEventListener('change',async e=>{
+    const file=e.target.files[0];if(!file)return;
+    const blob=await shrink(file);S.photo=URL.createObjectURL(blob);S.reading=true;render();
+    const read=$('#f-read');
+    try{
+      const r=await S.sample.json('Tu lis la photo d\'un tableau de bord de voiture. Donne le kilométrage TOTAL (odomètre), pas le compteur journalier (trip). Réponds uniquement en JSON : {"km": entier ou null si illisible, "confiance": "haute"|"moyenne"|"basse", "remarque": "courte phrase en français"}.',{images:[blob],modelTier:'default'});
+      S.reading=false;
+      const km=Number.isInteger(r?.km)?r.km:Number.isFinite(Number(r?.km))?Math.round(Number(r.km)):null;
+      if(km==null){read.innerHTML=`<p class="msg err">Compteur illisible${r?.remarque?' : '+esc(r.remarque):''}. Reprenez la photo ou saisissez le chiffre.</p>`;return}
+      $('#f-km').value=km;
+      read.innerHTML=`<p class="msg ${r.confiance==='haute'?'ok':'warn'}">Lu : ${fmt(km)} km (confiance ${esc(r.confiance||'?')}). Vérifiez avant d'enregistrer.${r.remarque?' '+esc(r.remarque):''}</p>`;
+      $('#f-km').dispatchEvent(new Event('input'));
+    }catch(err){S.reading=false;read.innerHTML=`<p class="msg err">${err.code==='not_granted'?'Lecture par Claude refusée. Saisissez le chiffre.':err.code==='rate_limited'?'Trop de lectures, réessayez dans un moment.':'Lecture impossible. Saisissez le chiffre.'}</p>`}
+  });
+}
+function bindTicket(){
+  const g=id=>$('#t-'+id),num=id=>{const v=g(id).value.replace(',','.');return v===''?NaN:Number(v)},out=g('check'),btn=g('save');
+  const val=()=>({date:g('date').value,station:g('station').value.trim(),litres:num('litres'),prix:num('prix'),km:g('km').value===''?null:Number(g('km').value),plein:g('plein').checked});
+  const upd=()=>{
+    const f=val(),errs=checkFuel(f);let warns=[],kmErr=[];
+    if(f.km!=null){const c=check(f.date,f.km);kmErr=c.errs;warns=c.warns}
+    const ready=Number.isFinite(f.litres)||Number.isFinite(f.prix);
+    if(!ready){out.innerHTML='';btn.disabled=true;return}
+    const all=[...errs,...kmErr];
+    out.innerHTML=all.map(e=>`<p class="msg err">${esc(e)}</p>`).join('')+warns.map(w=>`<p class="msg warn">${esc(w)}</p><label class="check"><input type="checkbox" id="t-sure"> Le kilométrage est juste</label>`).join('')
+      +(!all.length?`<p class="msg ok">${f2(f.prix/f.litres)} € le litre.${f.km==null?' Sans les km, ce plein ne compte pas dans la consommation.':' Les km seront aussi ajoutés à vos relevés.'}</p>`:'');
+    const sure=$('#t-sure');btn.disabled=!!all.length||(!!sure&&!sure.checked);
+    sure?.addEventListener('change',()=>btn.disabled=!sure.checked);
+  };
+  ['date','station','litres','prix','km','plein'].forEach(id=>g(id).addEventListener('input',upd));
+  $('#ticket').addEventListener('submit',async e=>{
+    e.preventDefault();const f=val();if(checkFuel(f).length||(f.km!=null&&check(f.date,f.km).errs.length))return;
+    btn.disabled=true;btn.textContent='Enregistrement…';
+    try{
+      const doc={date:f.date,litres:Math.round(f.litres*100)/100,prix:Math.round(f.prix*100)/100,plein:f.plein};
+      if(f.station)doc.station=f.station;if(f.km!=null)doc.km=f.km;
+      await store.addFuel(doc);
+      if(f.km!=null&&!S.readings.some(r=>r.date===f.date&&r.km===f.km))await store.add({date:f.date,km:f.km,source:'ticket'});
+      S.htab='fuel';S.tab='history';render();scrollTo(0,0);
+    }catch(err){out.innerHTML=`<p class="msg err">Pas enregistré : ${esc(err.message||err.code)}</p>`;btn.disabled=false;btn.textContent='Enregistrer le plein'}
+  });
+  g('photo')?.addEventListener('change',async e=>{
+    const file=e.target.files[0];if(!file)return;
+    const blob=await shrink(file),th=g('thumb'),read=g('read');th.src=URL.createObjectURL(blob);th.hidden=false;
+    read.innerHTML='<p class="msg warn">Lecture du ticket en cours…</p>';
+    try{
+      const r=await S.sample.json(`Tu lis la photo d'un ticket de carburant d'une station-service française. Réponds uniquement en JSON : {"date": "AAAA-MM-JJ" ou null, "litres": nombre ou null, "prix_total": nombre en euros ou null, "prix_litre": nombre ou null, "station": "enseigne" ou null, "carburant": "Gazole"|"SP95"|"SP98"|"E10"|"E85"|"GPL"|null, "km": entier si un kilométrage est imprimé sinon null, "confiance": "haute"|"moyenne"|"basse", "remarque": "courte phrase en français"}. Aujourd'hui nous sommes le ${iso(TODAY)}.`,{images:[blob],modelTier:'default'});
+      const n=v=>{const x=Number(String(v??'').replace(',','.'));return Number.isFinite(x)&&x>0?x:null};
+      const lit=n(r?.litres),tot=n(r?.prix_total)??(lit&&n(r?.prix_litre)?Math.round(lit*n(r.prix_litre)*100)/100:null);
+      if(r?.date&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&toT(r.date)<=TODAY)g('date').value=r.date;
+      if(lit)g('litres').value=lit;if(tot)g('prix').value=tot;if(r?.station)g('station').value=String(r.station).slice(0,40);
+      if(Number.isInteger(r?.km)&&r.km>0)g('km').value=r.km;
+      read.innerHTML=lit||tot?`<p class="msg ${r.confiance==='haute'?'ok':'warn'}">Ticket lu${r.carburant?' ('+esc(r.carburant)+')':''}, confiance ${esc(r.confiance||'?')}. Vérifiez chaque champ${g('km').value?'':' et ajoutez les km du compteur'}.${r.remarque?' '+esc(r.remarque):''}</p>`:`<p class="msg err">Ticket illisible${r?.remarque?' : '+esc(r.remarque):''}. Saisissez les champs.</p>`;
+      upd();
+    }catch(err){read.innerHTML=`<p class="msg err">${err.code==='not_granted'?'Lecture par Claude refusée. Saisissez les champs.':err.code==='rate_limited'?'Trop de lectures, réessayez dans un moment.':'Lecture impossible. Saisissez les champs.'}</p>`}
+  });
+}
+function bindEnt(){
+  const g=id=>$('#e-'+id),out=g('check');
+  $('#ent').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const x={date:g('date').value,categorie:g('cat').value,libelle:g('lib').value.trim(),details:g('det').value.trim(),lieu:g('lieu').value.trim()};
+    const prix=g('prix').value===''?null:Number(g('prix').value.replace(',','.')),km=g('km').value===''?null:Number(g('km').value);
+    const errs=[];if(!x.date||toT(x.date)>TODAY)errs.push('Indiquez une date passée.');if(!x.libelle)errs.push('Décrivez l\'intervention.');
+    if(prix!=null&&!(prix>=0&&prix<20000))errs.push('Prix invalide.');
+    const H=S.planDoc?.huile,nk=t=>String(t||'').toLowerCase().replace(/[\s.\-]/g,'');
+    if(!errs.length&&/vidange|huile/i.test(x.categorie+' '+x.libelle)&&H&&(H.norme||H.viscosite)&&!$('#e-oil')?.checked){const miss=[H.viscosite&&!nk(x.details).includes(nk(H.viscosite))&&'la viscosité '+H.viscosite,H.norme&&!nk(x.details).includes(nk(H.norme))&&'la norme '+H.norme].filter(Boolean);
+      if(miss.length){out.innerHTML=`<p class="msg warn">L'huile saisie ne mentionne pas ${esc(miss.join(' ni '))} recommandée${miss.length>1?'s':''} pour votre voiture. Vérifiez le bidon ou la facture.</p><label class="check"><input type="checkbox" id="e-oil"> L'huile utilisée est quand même conforme</label>`;return}}
+    if(km!=null){const c=check(x.date,km);if(!Number.isInteger(km)||km<0)errs.push('Kilométrage invalide.');else{const lo=[...sorted()].reverse().find(r=>r.date<=x.date),hi=sorted().find(r=>r.date>x.date);if(lo&&km<lo.km||hi&&km>hi.km)errs.push(c.errs[0]||'Kilométrage incohérent avec vos relevés.')}}
+    if(errs.length){out.innerHTML=errs.map(t=>`<p class="msg err">${esc(t)}</p>`).join('');return}
+    if(prix!=null)x.prix=Math.round(prix*100)/100;if(km!=null)x.km=km;Object.keys(x).forEach(k=>x[k]===''&&delete x[k]);
+    const btn=g('save');btn.disabled=true;btn.textContent='Enregistrement…';
+    try{await store.addEnt(x);if(km!=null&&!S.readings.some(r=>r.date===x.date))await store.add({date:x.date,km,source:'entretien'});S.htab='ent';S.tab='history';render();scrollTo(0,0)}
+    catch(err){out.innerHTML=`<p class="msg err">Pas enregistré : ${esc(err.message||err.code)}</p>`;btn.disabled=false;btn.textContent='Enregistrer l\'entretien'}
+  });
+}
+function bindMaps(){
+  const out=$('#m-out');
+  $('#m-file').addEventListener('change',async e=>{
+    const files=[...e.target.files];if(!files.length)return;
+    out.innerHTML='<p class="msg warn">Lecture du fichier…</p>';
+    const trips=new Map();let bad=0;
+    for(const f of files){try{parseTrips(JSON.parse(await f.text()),trips)}catch{bad++}}
+    if(bad===files.length){out.innerHTML='<p class="msg err">Ce fichier n\'est pas un JSON lisible. Choisissez le fichier .json exporté (pas le .zip).</p>';return}
+    S.plan=planMaps(trips);out.innerHTML=planHtml(S.plan);bindGo();
+  });
+  const bindGo=()=>$('#m-go')?.addEventListener('click',async ev=>{
+    const b=ev.currentTarget,P=S.plan;b.disabled=true;let n=0;
+    const keep=$('#m-keep')?.checked;
+    try{for(const r of P.add){await store.add({...r});b.textContent=`Import… ${++n}/${P.add.length}`}
+      let nt=0;if(keep){const by=tripDocs(P.raw);for(const m in by){await store.addTrips(m,by[m]);nt+=by[m].length}}
+      S.plan=null;out.innerHTML=`<p class="msg ok">${n} relevé${n>1?'s':''} importé${n>1?'s':''}${keep?`, ${nt} trajets gardés pour la carte (onglet Trajets)`:''}.</p>`;
+    }catch(err){out.innerHTML=`<p class="msg err">Import arrêté après ${n} relevé${n>1?'s':''} : ${esc(err.message||err.code)}</p>`}
+  });
+  bindGo();
+}
+async function shrink(file){
+  try{const img=await createImageBitmap(file),k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85))}catch{return file}
+}
+function bindCar(first){
+  const c=first?{}:S.car,F={type:first?'':typeOf(c),color:colorOf(c),cname:c.couleurNom||(COLORS.find(x=>x[1]===colorOf(c))||['Gris argent'])[0]};
+  const mSel=$('#c-marque'),moSel=$('#c-modele');
+  const brand=()=>mSel.value==='__autre'?$('#c-marque2').value.trim():mSel.value;
+  const model=()=>moSel.value==='__autre'||mSel.value==='__autre'?$('#c-modele2').value.trim():moSel.value;
+  const paint=()=>{
+    document.querySelectorAll('#c-type button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===F.type));
+    document.querySelectorAll('.sw[data-color]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.color===F.color));
+    $('#c-cname').textContent=F.cname;
+    const pc={marque:brand(),modele:model(),carrosserie:F.type||'compacte',couleur:F.color},d=dimsOf(pc);$('#c-dims').textContent=d?`Proportions réelles : ${m2(d[0])} de long, ${m2(d[1])} de large, ${m2(d[2])} de haut, empattement ${m2(d[3])} (génération récente, à titre indicatif).`:'Modèle hors catalogue : proportions types de la carrosserie choisie.';mount3d($('#preview'),pc);
+  };
+  const fillModels=keep=>{
+    const b=mSel.value,list=CAT[b]?Object.keys(CAT[b]):[];
+    $('#l-marque2').hidden=b!=='__autre';
+    moSel.disabled=!list.length;moSel.required=!!list.length;
+    moSel.innerHTML=list.length?`<option value="">Choisir…</option>${list.map(m=>`<option${m===keep?' selected':''}>${esc(m)}</option>`).join('')}<option value="__autre"${keep&&!list.includes(keep)?' selected':''}>Autre modèle</option>`:'<option value="">Saisir ci-dessous</option>';
+    $('#l-modele2').hidden=!(b==='__autre'||moSel.value==='__autre');
+  };
+  const fillVersions=()=>{$('#c-versions').innerHTML=(VERSIONS[$('#c-moteur').value]||[]).map(v=>`<option value="${esc(v)}">`).join('')};
+  mSel.addEventListener('change',()=>{fillModels('');paint()});
+  moSel.addEventListener('change',()=>{$('#l-modele2').hidden=moSel.value!=='__autre';const t=CAT[mSel.value]?.[moSel.value];if(t)F.type=t;paint()});
+  $('#c-moteur').addEventListener('change',fillVersions);
+  $('#c-type').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(b){F.type=b.dataset.type;paint()}});
+  document.querySelector('.swatches').addEventListener('click',e=>{const b=e.target.closest('[data-color]');if(b){F.color=b.dataset.color;F.cname=b.dataset.cname;$('#c-color').value=F.color;paint()}});
+  $('#c-color').addEventListener('input',e=>{F.color=e.target.value;F.cname='Personnalisée';paint()});
+  fillModels(c.modele||'');fillVersions();paint();
+  $('#carf').addEventListener('submit',async e=>{
+    e.preventDefault();const v=id=>$('#c-'+id).value.trim();
+    const msg0=$('#c-msg');
+    if(!brand()||!model()){msg0.innerHTML='<p class="msg err">Choisissez la marque et le modèle.</p>';return}
+    if(!F.type){msg0.innerHTML='<p class="msg err">Choisissez le type de carrosserie.</p>';return}
+    const car={marque:brand(),modele:model(),carrosserie:F.type,annee:Number(v('annee')),moteur:v('moteur'),version:v('version'),couleur:F.color,couleurNom:F.cname,achat:v('achat')};
+    const am=v('assm')===''?null:Number(v('assm').replace(',','.'));
+    if(am!=null&&!(am>=0&&am<20000)){msg0.innerHTML='<p class="msg err">Montant d\'assurance invalide.</p>';return}
+    if(am!=null||v('ass')){car.assurance={assureur:v('ass'),formule:v('form'),periode:v('assp'),echeance:v('asse')};if(am!=null)car.assurance.montant=Math.round(am*100)/100}
+    const msg=$('#c-msg');
+    try{
+      if(first){const km=Number(v('km'));if(!Number.isInteger(km)||km<0){msg.innerHTML='<p class="msg err">Indiquez les km actuels (nombre entier).</p>';return}await store.add({date:iso(TODAY),km,source:'depart'})}
+      await store.saveCar(car);S.tab='home';
+      if(S.demo||first)render();else msg.innerHTML='<p class="msg ok">Fiche enregistrée.</p>';
+    }catch(err){msg.innerHTML=`<p class="msg err">Pas enregistré : ${esc(err.message||err.code)}</p>`}
+  });
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-tab],[data-mode],[data-del],[data-delfuel],[data-delent],[data-deldiag],[data-htab],[data-pk],[data-pnav],[data-pm],[data-tv],[data-route],[data-act],[data-ics],[data-fait]');if(!t)return;
+  if(t.dataset.tab){e.preventDefault();if(S.tab==='diag')stopDict();S.tab=t.dataset.tab;if(t.dataset.ht)S.htab=t.dataset.ht;S.armed=null;render();scrollTo(0,0)}
+  else if(t.dataset.ics){exportIcs(t.dataset.ics)}
+  else if(t.dataset.fait){const it=S.planDoc.items.find(x=>x.k===t.dataset.fait);S.prefill={cat:PIECES[it.k]?.cat||'Autre',lib:it.nom};S.mode='entretien';S.tab='add';render();scrollTo(0,0)}
+  else if(t.dataset.act){const a=t.dataset.act;
+    if(a==='plan-ai')proposePlan(t);
+    else if(a==='plan-def'){S.draft={source:'defaut',items:defaultPlan(S.car).map(x=>({...x,ok:false})),huile:{}};render();scrollTo(0,0)}
+    else if(a==='plan-edit'){S.draft={source:S.planDoc.source,items:S.planDoc.items.map(x=>({...x,ok:true})),huile:{...(S.planDoc.huile||{})}};render();scrollTo(0,0)}
+    else if(a==='dr-all'){S.draft.items.forEach(x=>x.ok=true);render()}
+    else if(a==='dr-cancel'){S.draft=null;render();scrollTo(0,0)}
+    else if(a==='mic'){S.listening?stopDict():startDict();if(!S.listening)document.querySelectorAll('[data-act=mic]').forEach(b=>{b.classList.remove('on');b.lastChild.textContent='Voix'})}
+    else if(a==='dg-end'){stopDict();S.dg.q=null;finishDiag().then(renderDiag);S.dg.fini=true;renderDiag()}
+    else if(a==='dg-retry')diagStep();
+    else if(a==='dg-new'){S.dg=null;renderDiag()}
+    else if(a==='dg-copy')copyText(S.dg.resume,$('#dg-out'));
+    else if(a==='dg-dl'){const r=await saveFile(`diagnostic-${S.dg.date}.txt`,S.dg.resume,$('#dg-out'));if(r==='link')$('#dg-out').innerHTML=''}
+    else if(a==='wk-copy')copyText(wkText(weekly()),$('#wk-out'));
+    else if(a==='wk-dl'){const W=weekly();await saveFile(`resume-semaine-${iso(TODAY)}.txt`,wkText(W),$('#wk-out'))}}
+  else if(t.dataset.mode){e.preventDefault();S.mode=t.dataset.mode;S.photo=null;S.plan=null;render()}
+  else if(t.dataset.htab){S.htab=t.dataset.htab;S.armed=null;render()}
+  else if(t.dataset.tv){S.tview=t.dataset.tv;render()}
+  else if(t.dataset.route){S.selRoute=S.selRoute===t.dataset.route?null:t.dataset.route;render()}
+  else if(t.dataset.pk){setKind(t.dataset.pk)}
+  else if(t.dataset.pnav){shiftPer(+t.dataset.pnav)}
+  else if(t.dataset.pm){S.per={kind:'mois',ref:+t.dataset.pm};render()}
+  else if(t.dataset.deldiag){const id=t.dataset.deldiag;if(S.armed!==id){S.armed=id;render();return}S.armed=null;try{await store.delDiag(id)}catch{}render()}
+  else if(t.dataset.delent){const id=t.dataset.delent;if(S.armed!==id){S.armed=id;render();return}S.armed=null;try{await store.delEnt(id)}catch{}render()}
+  else if(t.dataset.delfuel){const id=t.dataset.delfuel;if(S.armed!==id){S.armed=id;render();return}S.armed=null;try{await store.delFuel(id)}catch{}render()}
+  else if(t.dataset.del){const id=t.dataset.del;if(S.armed!==id){S.armed=id;render();return}S.armed=null;try{await store.del(id)}catch{}render()}
+});
+init();
+}
+</script>
+</html>

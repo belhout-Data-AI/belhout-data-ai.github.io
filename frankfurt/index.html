@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belhout Portfolio Frankfurt</title>
+<meta name="description" content="Mohamed Belhout, Data Engineer (Databricks, PySpark, Delta Lake). Looking for Junior Data Engineer roles in Frankfurt and the Rhine-Main area: projects, data pipelines and AI.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mohamed Belhout · Data Engineer">
+<meta property="og:description" content="Mohamed Belhout, Data Engineer (Databricks, PySpark, Delta Lake). Looking for Junior Data Engineer roles in Frankfurt and the Rhine-Main area: projects, data pipelines and AI.">
+<meta property="og:url" content="https://belhoutmohamedmoetez-ship-it.github.io/frankfurt/">
+<meta property="og:image" content="https://belhoutmohamedmoetez-ship-it.github.io/frankfurt/photo.jpg">
+<link rel="canonical" href="https://belhoutmohamedmoetez-ship-it.github.io/frankfurt/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%231F3BFF'/><text x='16' y='21.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='14' fill='white'>MB</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE éditorial, calme, sûr : un portfolio qu'on lit comme un sommaire de revue
+   IDEA l'index d'un catalogue d'architecture : projets numérotés, filets fins, chaque entrée s'ouvre sur sa planche technique
+   PICTURE les schémas d'architecture tracés au trait, et le notebook Databricks rejoué cellule par cellule
+   COLOUR blanc cassé #FAFAF7, encre #111, gris #6B6B6B, filets #E4E4E0, un seul accent bleu #1F3BFF
+   TYPE Inter Tight pour les titres, Inter pour le texte, JetBrains Mono pour le code
+   LAYOUT nom immense en ouverture ; index des projets pleine largeur ; planche ouverte en grille 12 colonnes ; phone : tout en une colonne */
+:root{color-scheme:light;--bg:#FAFAF7;--ink:#111111;--mute:#6B6B6B;--line:#E4E4E0;--acc:#1F3BFF;--code:#F2F2EE}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;line-height:1.02;margin:0}
+a{color:inherit}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.lbl{font-size:13px;color:var(--mute);font-weight:500}
+[hidden]{display:none!important}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:clamp(16px,3vw,40px)}
+.hrow img{flex:none;width:clamp(84px,15vw,200px);height:auto;aspect-ratio:4/5;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.avail .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font:600 15px Inter,system-ui,sans-serif}
+.btn:hover{background:var(--acc);border-color:var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{color:#fff}
+a.copy{display:inline-flex;align-items:center;text-decoration:none}
+.gh{margin-top:10px}
+
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+header.top b{font:600 16px "Inter Tight",sans-serif;letter-spacing:-.01em}
+header.top nav{display:flex;flex-wrap:wrap;gap:0 22px}
+header.top nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:10px 0}
+header.top nav a:hover{color:var(--ink)}
+
+.open{padding-top:clamp(48px,9vw,120px);padding-bottom:clamp(40px,6vw,72px)}
+.open h1{font-size:clamp(54px,12.5vw,168px);letter-spacing:-.055em;line-height:.9}
+.open h1 span{display:block;color:var(--mute)}
+.openrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(36px,5vw,64px);padding-top:22px;border-top:1px solid var(--ink)}
+.pitch{grid-column:1/8;font-size:clamp(20px,2vw,26px);line-height:1.35;letter-spacing:-.01em}
+.avail{grid-column:9/13;display:grid;gap:14px;align-content:start}
+.avail div{display:grid;gap:2px}
+.avail b{font-weight:500}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
+
+section.blk{padding-top:clamp(56px,8vw,112px)}
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.shead h2{font-size:clamp(34px,4.6vw,60px)}
+.shead span{font:500 15px Inter;color:var(--mute);font-variant-numeric:tabular-nums}
+
+.proj{border-bottom:1px solid var(--line)}
+.row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:3.2em minmax(0,1fr) 9em 7.5em 2em;align-items:center;gap:16px;width:100%;padding:26px 0;cursor:pointer}
+.row:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row .n{font:500 15px Inter;color:var(--mute);font-variant-numeric:tabular-nums}
+.row .t{font:600 clamp(22px,2.6vw,34px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.025em;transition:transform .25s ease,color .25s}
+.row .c,.row .y{font-size:15px;color:var(--mute)}
+.row .y{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .pm{justify-self:end;width:22px;height:22px;position:relative}
+.row .pm::before,.row .pm::after{content:"";position:absolute;left:3px;right:3px;top:10px;height:2px;background:var(--ink);transition:transform .3s ease}
+.row .pm::after{transform:rotate(90deg)}
+.row[aria-expanded=true] .pm::after{transform:rotate(0)}
+.row:hover .t{transform:translateX(8px)}
+.row[aria-expanded=true] .t{color:var(--acc);transform:none}
+.sheet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.sheet>div{overflow:hidden}
+.proj.on .sheet{grid-template-rows:1fr}
+.inner{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 24px;padding:4px 0 44px}
+.side{grid-column:1/5;display:grid;gap:26px;align-content:start}
+.side p{color:#2A2A2A}
+.side h3,.nbh h3{font:600 13px Inter;letter-spacing:0;color:var(--mute);margin-bottom:8px}
+.dec{list-style:none;margin:0;padding:0;counter-reset:d}
+.dec li{counter-increment:d;display:grid;grid-template-columns:1.8em minmax(0,1fr);padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.dec li::before{content:counter(d,decimal-leading-zero);color:var(--mute);font-size:13px;padding-top:3px;font-variant-numeric:tabular-nums}
+.stack{font-size:15px;color:var(--mute)}
+.res{display:flex;flex-wrap:wrap;gap:24px 36px}
+.res div b{display:block;font:600 clamp(34px,3.6vw,48px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.res div span{font-size:14px;color:var(--mute)}
+.dia{grid-column:5/13;position:sticky;top:80px;align-self:start}
+.dscroll{overflow-x:auto;border:1px solid var(--line);background:#fff}
+.dscroll svg{display:block;min-width:700px;width:100%;height:auto}
+.dia figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.nb{grid-column:1/13}
+
+.nbbox{border:1px solid var(--line);background:#fff}
+.nbbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.nbbar .fn{font:500 14px "JetBrains Mono",monospace}
+.nbbar .meta{font-size:13px;color:var(--mute)}
+.run{min-height:40px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:600 14px Inter;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.run:disabled{opacity:.5;cursor:default}
+.run::before{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.cell{display:grid;grid-template-columns:5.2em minmax(0,1fr);border-bottom:1px solid var(--line)}
+.cell:last-child{border-bottom:0}
+.gut{padding:12px 10px;border-right:1px solid var(--line);font:12px "JetBrains Mono",monospace;color:var(--mute);display:grid;gap:4px;align-content:start}
+.gut .st{font-size:11.5px;white-space:nowrap}
+.cell.running .gut{box-shadow:inset 3px 0 0 var(--acc);color:var(--acc)}
+.cell.pending{opacity:.5}
+.src{position:relative}
+.src .lang{position:absolute;right:10px;top:8px;font:11px Inter;color:var(--mute)}
+.src pre{margin:0;padding:12px 70px 12px 14px;background:var(--code);font:13px/1.6 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto;white-space:pre}
+.src.md{padding:12px 14px}
+.src.md h4{margin:0;font:600 18px "Inter Tight",sans-serif;letter-spacing:-.01em}
+.src.md p{font-size:15px;color:var(--mute);margin-top:4px}
+pre .k{color:#7A2FD0}pre .s{color:#0B7A55}pre .c{color:#8A8A85;font-style:italic}
+.out{padding:10px 14px 14px;font:12.5px/1.65 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.out:empty{display:none}
+.out table{border-collapse:collapse;font:12.5px "JetBrains Mono",monospace;white-space:nowrap}
+.out th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--ink);padding:5px 14px 5px 0}
+.out td{padding:5px 14px 5px 0;border-bottom:1px solid var(--line)}
+.out td.r{text-align:right}
+.out .tw{overflow-x:auto}
+.spin{display:inline-block;width:10px;height:10px;border:2px solid var(--acc);border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.nbnote{font-size:13px;color:var(--mute);margin-top:8px}
+
+.path{list-style:none;margin:0;padding:0}
+.path li{display:grid;grid-template-columns:10em minmax(0,1fr) minmax(0,1.2fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.path .d{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.path b{font:600 21px "Inter Tight",sans-serif;letter-spacing:-.02em;display:block}
+.path em{font-style:normal;font-size:15px;color:var(--mute)}
+.path p{font-size:16px;color:#2A2A2A}
+
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:22px}
+.cols h3{font-size:20px;margin-bottom:10px}
+.cols p{font-size:16px;color:#2A2A2A;line-height:1.75}
+.lines{display:grid;gap:0;margin-top:40px}
+.lines div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:24px;padding:16px 0;border-top:1px solid var(--line)}
+
+.contact{padding-top:clamp(64px,9vw,128px);padding-bottom:40px}
+.contact .lbl{display:block;margin-bottom:14px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.mail a.addr{font:600 clamp(26px,5.6vw,76px)/1 "Inter Tight",sans-serif;letter-spacing:-.045em;text-decoration:none;overflow-wrap:anywhere;border-bottom:3px solid var(--ink)}
+.mail a.addr:hover{color:var(--acc);border-color:var(--acc)}
+.copy{min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;font:600 14px Inter;cursor:pointer;color:var(--ink)}
+.crow{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:44px;padding-top:22px;border-top:1px solid var(--ink)}
+.crow img{width:96px;height:120px;object-fit:cover}
+.crow a{color:var(--acc);font-weight:500}
+footer{padding:28px 0 40px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+
+.peek{position:fixed;left:0;top:0;z-index:30;width:360px;pointer-events:none;background:#fff;border:1px solid var(--ink);opacity:0;transition:opacity .2s;box-shadow:0 20px 50px -24px rgba(0,0,0,.35)}
+.peek.show{opacity:1}
+.peek svg{display:block;width:100%;height:auto}
+
+@media(max-width:900px){.dia{position:static}.row{grid-template-columns:3em minmax(0,1fr) 6.5em 2em}.row .c{display:none}.side,.dia,.nb{grid-column:1/-1}.pitch,.avail{grid-column:1/-1}.path li{grid-template-columns:8.5em minmax(0,1fr)}.path p{grid-column:2}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.row{grid-template-columns:2.4em minmax(0,1fr) 1.6em;gap:10px;padding:20px 0}.row .y{display:none}.path li{grid-template-columns:minmax(0,1fr)}.path p{grid-column:auto}.cols{grid-template-columns:minmax(0,1fr)}.lines div{grid-template-columns:minmax(0,1fr);gap:2px}.crow{grid-template-columns:auto minmax(0,1fr)}.crow>div:last-child{grid-column:1/-1}header.top nav{gap:16px}.cell{grid-template-columns:3.6em minmax(0,1fr)}.src pre{padding-right:14px;padding-top:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet,.row .t,.row .pm::before,.row .pm::after,.peek{transition:none}.spin{animation:none}}
+</style>
+<style>
+.langs{display:flex;gap:2px;border:1px solid var(--line);padding:2px}
+.langs button{all:unset;cursor:pointer;font:600 13px Inter;padding:6px 9px;color:var(--mute);min-width:24px;text-align:center}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.langs button:focus-visible{outline:2px solid var(--acc)}
+.hr{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+@media(max-width:600px){header.top b{display:none}header.top .wrap{justify-content:flex-end}.hr{gap:8px;flex-wrap:nowrap}header.top nav{gap:10px}header.top nav a{font-size:13.5px}.langs button{padding:6px 6px}.nsk{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>Mohamed Belhout</b><div class="hr"><nav><a href="#projects" data-i="navP"></a><a href="#ai" data-i="navA"></a><a href="#path" data-i="navE"></a><a href="#skills" class="nsk" data-i="skills"></a><a href="#contact" data-i="navC"></a></nav><div class="langs" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="de">DE</button><button type="button" data-l="fr">FR</button></div></div></div></header>
+
+<main>
+<section class="wrap open">
+<div class="hrow"><h1>Mohamed Belhout<span>Data Engineer.</span></h1><img src="photo.jpg" alt="Mohamed Moetez Belhout" width="200" height="250"></div>
+<div class="openrow">
+<p class="pitch" data-i="pitch"></p>
+<div class="avail">
+<div><span class="lbl" data-i="lLook"></span><b><span class="dot"></span><span data-i="look"></span></b></div>
+<div><span class="lbl" data-i="lLoc"></span><b data-i="loc"></b></div>
+<div><span class="lbl" data-i="lStudy"></span><b>Master’s in Mathematics &amp; Computer Science, Philipps-Universität Marburg</b></div>
+<div><span class="lbl" data-i="lStack"></span><b>Databricks, PySpark, Delta Lake, SQL, AWS S3</b></div>
+<div class="cta"><a class="btn" href="#contact" data-i="contactMe"></a><a class="btn ghost" data-cv hidden target="_blank" rel="noopener" data-i="cvBtn"></a></div>
+</div>
+</div>
+</section>
+
+<section class="wrap blk" id="projects">
+<div class="shead"><h2 data-i="navP"></h2><span data-i="pcount"></span></div>
+<div id="plist"></div>
+</section>
+
+<section class="wrap blk" id="ai"><div id="aiRoot"></div></section>
+<style>
+.aigrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 24px;padding-top:26px}
+.aitext{grid-column:1/6;display:grid;gap:22px;align-content:start}
+.aitext .intro{font-size:clamp(19px,1.7vw,22px);line-height:1.4;letter-spacing:-.01em}
+.caps{list-style:none;margin:0;padding:0;counter-reset:a}
+.caps li{counter-increment:a;display:grid;grid-template-columns:2em minmax(0,1fr);padding:14px 0;border-top:1px solid var(--line)}
+.caps li::before{content:counter(a,decimal-leading-zero);color:var(--mute);font-size:13px;padding-top:4px;font-variant-numeric:tabular-nums}
+.caps b{display:block;font:600 18px "Inter Tight",sans-serif;letter-spacing:-.01em;margin-bottom:4px}
+.caps p{font-size:15.5px;color:#2A2A2A}
+.aidw{grid-column:6/13;align-self:start}
+.aidemo{border:1px solid var(--line);background:#fff}
+.aibar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.aibar b{font:600 15px "Inter Tight",sans-serif}
+.aibar span{font:12px "JetBrains Mono",monospace;color:var(--mute)}
+.aitabs{display:flex;gap:0;border-bottom:1px solid var(--line)}
+.aitabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 8px;font:600 14px Inter;color:var(--mute);border-bottom:2px solid transparent;min-height:24px}
+.aitabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.aitabs button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.aiins{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.aiins button{min-height:36px;padding:0 10px;border:1px solid var(--line);background:var(--bg);font:12.5px "JetBrains Mono",monospace;color:var(--ink);cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aiins button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:#fff}
+.aiins button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.aistep{display:grid;grid-template-columns:7.5em minmax(0,1fr);border-bottom:1px solid var(--line)}
+.aistep:last-of-type{border-bottom:0}
+.aistep>span{padding:12px 10px 12px 14px;font:600 12.5px Inter;color:var(--mute);border-right:1px solid var(--line)}
+.aistep pre{margin:0;padding:12px 14px;font:12.5px/1.6 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code)}
+.aistep .ans{padding:12px 14px;font:600 15px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.aistep .ans.acc{color:var(--acc)}
+.aistep .meta{display:block;font:12px Inter;color:var(--mute);margin-top:4px;font-weight:400}
+.ainote{font-size:13px;color:var(--mute);margin-top:8px}
+@media(max-width:900px){.aitext,.aidw{grid-column:1/-1}}
+@media(max-width:600px){.aistep{grid-template-columns:minmax(0,1fr)}.aistep>span{border-right:0;padding-bottom:0}}
+</style>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const AI={
+fr:{h:"IA & agents",sub:"LLM en production, développement agentique",intro:"J'utilise l'IA là où elle apporte quelque chose de concret : dans les pipelines, pour ce que des règles ne savent pas faire, et au quotidien, avec un agent de code.",
+caps:[["LLM dans un pipeline de production","Dans le pipeline Tribe Silver (projet 03), l'API Claude traduit en anglais les noms de colonnes néerlandais et raccourcit les noms trop longs. Prompt système avec règles strictes et exemples, cache des réponses, repli sur le nom d'origine en cas d'échec."],["Développement agentique avec Claude Code","Claude Code fait partie de mon workflow pour écrire, relire et améliorer le code Python et PySpark. Je garde la revue et la validation finales."],["Garde-fous d'abord","Le déterministe en premier (catalogue de données, règles), le LLM seulement là où les règles ne suffisent pas. Les fragments d'UUID ne sont jamais envoyés au modèle, et chaque réponse est nettoyée pour rester un identifiant valide."]],
+stack:"API Anthropic (Claude) · Prompt engineering · Few-shot · Cache · Claude Code · Développement assisté par IA",
+demo:"Rejouer l'appel LLM",tabs:["Traduire","Raccourcir","Garde-fou"],req:"Requête",raw:"Réponse",clean:"Après nettoyage",calling:"appel en cours…",cache:"servie depuis le cache · 0 appel API",fresh:"1 appel API",skipped:"Ignoré : fragment d'UUID non résolu, jamais envoyé au modèle.",noCall:"aucun appel API",
+note:"Exemples tirés du prompt réel du pipeline ; réponses enregistrées, aucun appel en direct."},
+en:{h:"AI & agents",sub:"LLMs in production, agentic development",intro:"I use AI where it adds something concrete: inside pipelines, for what rules can't handle, and day to day, with a coding agent.",
+caps:[["LLM in a production pipeline","In the Tribe Silver pipeline (project 03), the Claude API translates Dutch column names into English and shortens names that are too long. A system prompt with strict rules and examples, cached responses, and a fallback to the original name on failure."],["Agentic development with Claude Code","Claude Code is part of my workflow for writing, reviewing and improving Python and PySpark code. I keep the final review and validation."],["Guardrails first","Deterministic first (data catalog, rules), the LLM only where rules fall short. UUID fragments are never sent to the model, and every response is sanitised so it stays a valid identifier."]],
+stack:"Anthropic API (Claude) · Prompt engineering · Few-shot · Caching · Claude Code · AI-assisted development",
+demo:"Replay the LLM call",tabs:["Translate","Shorten","Guardrail"],req:"Request",raw:"Response",clean:"Sanitised",calling:"calling…",cache:"served from cache · 0 API calls",fresh:"1 API call",skipped:"Skipped: unresolved UUID fragment, never sent to the model.",noCall:"no API call",
+note:"Examples taken from the pipeline's real prompt; recorded responses, no live call."},
+de:{h:"KI & Agenten",sub:"LLMs in Produktion, agentische Entwicklung",intro:"Ich setze KI dort ein, wo sie konkret etwas bringt: in Pipelines, für das, was Regeln nicht leisten, und im Alltag mit einem Coding-Agenten.",
+caps:[["LLM in einer Produktionspipeline","In der Tribe-Silver-Pipeline (Projekt 03) übersetzt die Claude-API niederländische Spaltennamen ins Englische und kürzt zu lange Namen. Systemprompt mit strikten Regeln und Beispielen, gecachte Antworten und Fallback auf den Originalnamen bei Fehlern."],["Agentische Entwicklung mit Claude Code","Claude Code ist Teil meines Workflows, um Python- und PySpark-Code zu schreiben, zu reviewen und zu verbessern. Review und Freigabe bleiben bei mir."],["Guardrails zuerst","Zuerst deterministisch (Datenkatalog, Regeln), das LLM nur dort, wo Regeln nicht reichen. UUID-Fragmente gehen nie an das Modell, und jede Antwort wird bereinigt, damit sie ein gültiger Bezeichner bleibt."]],
+stack:"Anthropic API (Claude) · Prompt Engineering · Few-Shot · Caching · Claude Code · KI-gestützte Entwicklung",
+demo:"LLM-Aufruf abspielen",tabs:["Übersetzen","Kürzen","Guardrail"],req:"Anfrage",raw:"Antwort",clean:"Bereinigt",calling:"Aufruf läuft…",cache:"aus dem Cache · 0 API-Aufrufe",fresh:"1 API-Aufruf",skipped:"Übersprungen: unaufgelöstes UUID-Fragment, wird nie an das Modell gesendet.",noCall:"kein API-Aufruf",
+note:"Beispiele aus dem echten Prompt der Pipeline; aufgezeichnete Antworten, kein Live-Aufruf."}};
+const SYS={t:`You are a column name translator for a data pipeline.
+1. Translate any Dutch words to English.
+2. Keep English words exactly as-is.
+3. Preserve ALL existing underscores.
+4. Return PascalCase. Return ONLY the result.`,s:`You are a database name shortener.
+1. Keep at most 5 of the most meaningful words.
+2. Preserve snake_case format.
+3. Translate any Dutch words to English.
+4. Never add words. Return ONLY the result.`};
+const EX={t:[["AantalGebruikers","Aantal Gebruikers","NumberOfUsers"],["UitsluitenStandaardFacturatieProces","Uitsluiten Standaard Facturatie Proces","ExcludeStandardBillingProcess"],["SdrMedewerkerOld","Sdr Medewerker Old","SdrEmployeeOld"],["DemoDatum","Demo Datum","DemoDate"],["PurchaseDate","Purchase Date","PurchaseDate"]],
+s:[["activity_sales_opportunity_sdr_lost_reason_context","activity_sales_opportunity_sdr_lost_reason_context","activity_sales_opportunity_lost_reason"],["relationship_person_contact_employee_department_role","relationship_person_contact_employee_department_role","person_contact_employee_department"],["verkoopkans_sdr_verloren_reden_met_context","verkoopkans_sdr_verloren_reden_met_context","sales_opportunity_lost_reason"]],
+g:[["F_Eb_Bf_Eecdfdc_ID"],["ID_F_Eb_Bf_Eecdfdc"]]};
+let tab="t",sel=0,lang="fr",busy=0;const cache=new Set();
+function build(l){lang=AI[l]?l:"fr";const A=AI[lang],root=document.getElementById("aiRoot");if(!root)return;
+root.innerHTML=`<div class="shead"><h2>${esc(A.h)}</h2><span>${esc(A.sub)}</span></div><div class="aigrid"><div class="aitext"><p class="intro">${esc(A.intro)}</p><ol class="caps">${A.caps.map(([b,p])=>`<li><div><b>${esc(b)}</b><p>${esc(p)}</p></div></li>`).join("")}</ol><p class="stack" style="font-size:15px;color:var(--mute)">${esc(A.stack)}</p></div>
+<div class="aidw"><div class="aidemo"><div class="aibar"><b>${esc(A.demo)}</b><span>model: claude-haiku-4-5</span></div><div class="aitabs" role="tablist">${["t","s","g"].map((k,i)=>`<button role="tab" type="button" id="aitab-${k}" aria-controls="aiPanel" data-tab="${k}" aria-selected="${k==tab}" tabindex="${k==tab?0:-1}">${esc(A.tabs[i])}</button>`).join("")}</div><div id="aiPanel" role="tabpanel" aria-labelledby="aitab-${tab}"><div class="aiins" id="aiIns"></div><div id="aiOut"></div></div></div><p class="ainote">${esc(A.note)}</p></div></div><div id="agentCard"></div><div id="carCard"></div>`;
+show(false);window.__renderAgent&&window.__renderAgent(lang);window.__renderCar&&window.__renderCar(lang)}
+function show(animate){const A=AI[lang],ins=document.getElementById("aiIns"),out=document.getElementById("aiOut");if(!ins)return;
+busy++;const list=EX[tab];if(sel>=list.length)sel=0;
+ins.innerHTML=list.map((e,i)=>`<button type="button" data-ex="${i}" aria-pressed="${i==sel}" title="${esc(e[0])}">${esc(e[0])}</button>`).join("");
+const e=list[sel];
+if(tab=="g"){out.innerHTML=`<div class="aistep"><span>is_unresolved_uuid_col()</span><pre>${esc(e[0])}  →  True</pre></div><div class="aistep"><span>${esc(A.raw)}</span><div class="ans">${esc(A.skipped)}<span class="meta">${esc(A.noCall)}</span></div></div>`;return}
+const key=tab+e[0],hit=cache.has(key);
+const reqHTML=`<div class="aistep"><span>${esc(A.req)}</span><pre>system: ${esc(SYS[tab])}\n\nuser: "${esc(e[1])}"</pre></div>`;
+const done=()=>{cache.add(key);out.innerHTML=reqHTML+`<div class="aistep"><span>${esc(A.raw)}</span><div class="ans">"${esc(e[2])}"<span class="meta">${esc(hit?A.cache:A.fresh)}</span></div></div><div class="aistep"><span>${esc(A.clean)}</span><div class="ans acc">${esc(e[2])}</div></div>`};
+if(animate&&!hit&&!still){const my=busy;out.innerHTML=reqHTML+`<div class="aistep"><span>${esc(A.raw)}</span><div class="ans"><span class="spin"></span> <span class="meta" style="display:inline">${esc(A.calling)}</span></div></div>`;setTimeout(()=>{if(my==busy)done()},700)}else done()}
+function pick(t){if(t.dataset.tab==tab)return;tab=t.dataset.tab;sel=0;document.querySelectorAll("#aiRoot [data-tab]").forEach(b=>{b.setAttribute("aria-selected",String(b===t));b.tabIndex=b===t?0:-1});const p=document.getElementById("aiPanel");if(p)p.setAttribute("aria-labelledby",t.id);show(true)}
+document.addEventListener("keydown",ev=>{const t=ev.target.closest&&ev.target.closest("#aiRoot [role=tab]");if(!t)return;const tabs=[...document.querySelectorAll("#aiRoot [role=tab]")],i=tabs.indexOf(t);let j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[ev.key];if(j==null)return;ev.preventDefault();j=(j+tabs.length)%tabs.length;tabs[j].focus();pick(tabs[j])});
+document.addEventListener("click",ev=>{const t=ev.target.closest("[data-tab]");if(t&&t.closest("#aiRoot")){pick(t);return}
+const x=ev.target.closest("[data-ex]");if(x&&x.closest("#aiRoot")){sel=+x.dataset.ex;show(true)}});
+window.__renderAI=build;
+build(document.documentElement.lang);
+}
+</script>
+
+<section class="wrap blk" id="path">
+<div class="shead"><h2 data-i="navE"></h2><span>2020 – 2026</span></div>
+<ol class="path" id="pathList"></ol>
+</section>
+
+<section class="wrap blk" id="skills">
+<div class="shead"><h2 data-i="skills"></h2></div>
+<div class="cols">
+<div><h3>Data Engineering</h3><p>Databricks, PySpark, Delta Lake, AWS S3, ETL/ELT, Lakehouse, Parquet, Talend, SQL, PostgreSQL, Data Warehousing, Data Modelling.</p></div>
+<div><h3>BI &amp; Reporting</h3><p>Power BI, Looker Studio, KPI Reporting, Dashboards, Data Visualization, Excel, Google Sheets. Python, Pandas, NumPy, R, Java.</p></div>
+<div><h3 data-i="prac"></h3><p data-i="pracT"></p></div>
+</div>
+<div class="lines">
+<div><span class="lbl" data-i="lLang"></span><span data-i="langs"></span></div>
+<div><span class="lbl" data-i="lCert"></span><span>Microsoft Azure Fundamentals · DevOps · SDG Certification</span></div>
+</div>
+</section>
+
+<section class="wrap contact" id="contact">
+<span class="lbl" data-i="navC"></span>
+<div class="mail"><a class="addr" href="mailto:belhoutapplications@gmail.com">belhoutapplications@gmail.com</a><button class="copy" type="button" id="copyMail" data-i="copy"></button><a class="copy" data-cv hidden target="_blank" rel="noopener" data-i="cvBtn"></a></div>
+<div class="crow">
+<img src="photo.jpg" alt="" width="96" height="120">
+<div><span class="lbl">LinkedIn</span><br><a href="https://www.linkedin.com/in/moetez-belhout">linkedin.com/in/moetez-belhout</a><p class="gh" data-gh hidden><span class="lbl">GitHub</span><br><a href=""></a></p></div>
+<div><span class="lbl" data-i="phone"></span><br><b style="font-weight:500">+49 174 5483862</b></div>
+</div>
+</section>
+</main>
+<div id="agentView" hidden></div>
+<style>
+.agcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0;margin-top:44px;border:1px solid var(--ink);background:#fff}
+.agcard .th{border-right:1px solid var(--ink);background:var(--bg);display:grid;place-items:center;padding:14px}
+.agcard .th svg{width:100%;height:auto;display:block}
+.agcard .bd{padding:clamp(20px,2.6vw,32px);display:grid;gap:12px;align-content:center}
+.agcard .k{font:600 13px Inter;color:var(--acc)}
+.agcard h3{font-size:clamp(26px,3vw,38px)}
+.agcard p{color:#2A2A2A}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.chips li{font-size:13px;padding:3px 10px;border:1px solid var(--line);white-space:nowrap;background:var(--bg)}
+.vbtn{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;background:var(--ink);color:#fff;text-decoration:none;font:600 15px Inter,system-ui,sans-serif}
+.vbtn:hover{background:var(--acc)}
+.apg{padding-bottom:40px}
+.apg .back{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--ink)}
+.apg h1{font-size:clamp(46px,9vw,120px);letter-spacing:-.05em;line-height:.92;margin-top:28px}
+.apg .subt{font-size:clamp(19px,2vw,25px);line-height:1.35;letter-spacing:-.01em;max-width:40em;margin-top:22px;color:#2A2A2A}
+.meta3{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,.7fr) minmax(0,2fr);gap:18px 24px;margin-top:34px;padding-top:18px;border-top:1px solid var(--ink)}
+.meta3 b{display:block;font-weight:500;margin-top:2px}
+.herofig{margin-top:36px;border:1px solid var(--line);background:#fff;padding:clamp(10px,2vw,24px)}
+.herofig svg{display:block;width:100%;height:auto}
+.asec{padding-top:clamp(56px,7vw,96px)}
+.asec>h2{font-size:clamp(30px,3.8vw,48px);padding-bottom:14px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px}
+.two h3{font-size:22px;margin-bottom:10px}
+.two p{color:#2A2A2A}
+.stepper{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:s}
+.stepper li{counter-increment:s;padding:18px 16px 18px 0;border-top:2px solid var(--ink);position:relative}
+.stepper li::before{content:counter(s,decimal-leading-zero);display:block;font:500 13px Inter;color:var(--mute);margin-bottom:12px}
+.stepper svg{width:30px;height:30px;display:block;margin-bottom:12px;stroke:var(--acc)}
+.stepper b{display:block;font:600 17px "Inter Tight",sans-serif;letter-spacing:-.01em;margin-bottom:6px}
+.stepper p{font-size:14.5px;color:#2A2A2A;line-height:1.5}
+.loopw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.loopw .fig{background:#fff;border:1px solid var(--line);padding:10px}
+.loopw svg{display:block;width:100%;height:auto}
+.ldesc{list-style:none;margin:0;padding:0}
+.ldesc li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px}
+.ldesc b{font-weight:600}
+.flow{stroke-dasharray:3 9;animation:fl 1.6s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-24}}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.2em;align-items:center;gap:12px;font-size:15px}
+.bar .tr{height:22px;background:var(--line);position:relative}
+.bar .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--acc)}
+.bar.gap .tr i{background:#B9B9B4}
+.bar .gl{position:absolute;left:calc(var(--w) + 8px);top:2px;font:600 12px Inter;color:var(--mute);white-space:nowrap}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.illu{font-size:13px;color:var(--mute);margin-top:12px}
+.guards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.guards div{border:1px solid var(--line);background:#fff;padding:18px}
+.guards svg{width:26px;height:26px;stroke:var(--ink);display:block;margin-bottom:10px}
+.guards b{display:block;font:600 16.5px "Inter Tight",sans-serif;margin-bottom:4px}
+.guards p{font-size:14.5px;color:#2A2A2A}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.stats div{padding:20px 18px 20px 0}
+.stats b{display:block;font:600 clamp(44px,5.4vw,76px)/1 "Inter Tight",sans-serif;letter-spacing:-.05em}
+.stats span{display:block;font-size:14.5px;color:#2A2A2A;margin-top:10px;max-width:16em}
+.learn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
+.learn li{padding:14px 0;border-top:1px solid var(--line)}
+.bm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.bm div{padding:20px 18px 20px 0;display:grid;gap:8px;align-content:start}
+.bm b{font:600 clamp(36px,4.2vw,58px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--acc)}
+.bm span{font-size:14.5px;color:#2A2A2A}
+.bm a{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.bm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.bm{grid-template-columns:minmax(0,1fr)}}
+.fade{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.fade.in{opacity:1;transform:none}
+@media(max-width:900px){.agcard{grid-template-columns:minmax(0,1fr)}.agcard .th{border-right:0;border-bottom:1px solid var(--ink)}.stepper{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.loopw,.two{grid-template-columns:minmax(0,1fr)}.guards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meta3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meta3>div:last-child{grid-column:1/-1}}
+@media(max-width:600px){.stepper,.guards,.learn{grid-template-columns:minmax(0,1fr)}.stepper li{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;padding-right:0}.stepper li::before{grid-column:1/-1}.stepper svg{grid-row:2/4}.ldesc li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}.fade{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const I={ /* outline icons, 24x24 */
+up:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6M9.5 13.5 12 11l2.5 2.5"/>',
+target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+scan:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11h5M11 8.5v5"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/>',
+play:'<circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/>',
+check:'<path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+lock:'<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+mail:'<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/><path d="m15.5 15.5 4 4M19.5 15.5l-4 4"/>',
+dup:'<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>',
+skip:'<path d="m5 5 9 7-9 7zM18 5v14"/>',
+shield:'<path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6z"/><path d="M9 10h6M9 13.5h6"/><path d="m4 20 16-16"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+
+const C={
+fr:{k:"Projet · agent IA",title:"Agent IA de recherche d'emploi",tag:"Un agent autonome basé sur Claude qui mène une recherche d'emploi de bout en bout, de l'analyse du CV aux candidatures et au suivi quotidien.",chips:["IA générative","Agents IA","Claude (Anthropic)","Automatisation","Python","Suivi de données"],view:"Voir le projet",back:"← Retour au portfolio",
+sub:"Concevoir un agent IA qui trouve des offres, adapte le CV, postule et suit chaque réponse. Honnêtement, en sécurité, et avec un humain dans la boucle.",
+mRole:"Rôle",role:"Conception et réalisation",mPer:"Période",per:"Nov. – déc. 2026",mStack:"Stack",
+fig:{cv:"CV",agent:"Agent IA",o:["CV adaptés","Candidatures","Tracker et insights"]},
+hProb:"Le problème",prob:"Une recherche d'emploi, c'est refaire les mêmes tâches des dizaines de fois : trouver des offres récentes, vérifier qu'elles correspondent, adapter le CV, remplir encore et encore les mêmes questions, suivre les réponses. C'est lent, répétitif et source d'erreurs : candidatures en double, réponses perdues, réponses incohérentes.",
+hSol:"La solution",sol:"J'ai conçu un agent IA, construit sur Claude, qui gère tout le processus en laissant le candidat aux commandes. Il est packagé en Claude Skill réutilisable et partageable, avec un guide d'installation et des modèles Excel, pour que chacun puisse lancer sa propre recherche.",
+hHow:"Comment ça marche : 6 étapes de démarrage",
+steps:[["up","Déposer le CV","La seule donnée nécessaire pour commencer."],["target","Définir la cible","Type de poste, contrat (stage, alternance, CDI), pays, villes par ordre de préférence."],["scan","Analyse du profil","L'agent lit le CV et en extrait l'expérience, les années par outil, le niveau, les langues et les compétences manquantes."],["list","Questions répondues une fois","Environ 45 questions récurrentes (disponibilité, permis de travail, salaire, mobilité…) répondues en une fois, puis réutilisées sur chaque formulaire."],["key","Accès et comptes","Une boîte mail dédiée aux candidatures, les connexions aux sites (faites par le candidat), un dossier pour les CV."],["play","C'est parti","La boucle de l'agent démarre."]],
+hLoop:"La boucle de l'agent",loopC:"Boucle quotidienne",appr:"Validation humaine",
+loop:[["Recherche","LinkedIn Easy Apply, HelloWork, JobTeaser et autres sites ; seulement les offres des 2 dernières semaines, au bon niveau."],["Filtre","Écarte les offres qui demandent trop d'années, une langue manquante ou un outil clé absent."],["Doublons","Vérifie le tracker avant chaque candidature."],["Adapter le CV","Petits changements honnêtes par offre (titre, ordre des compétences et des expériences). Rien d'inventé ; mise en page, nombre de pages et photo identiques."],["Postuler","Remplit les formulaires à partir du profil ; laisse les consentements optionnels décochés."],["Consigner","Chaque candidature est enregistrée avec le fichier CV exact envoyé."],["Suivi quotidien","Lit les réponses chaque matin, met à jour les statuts (refus, entretien, offre fermée) et envoie un court résumé."]],
+hMk:"Analyse du marché",mk:"Pour chaque offre lue, l'agent enregistre les outils et les années d'expérience demandés. Un onglet Excel « Tendances » en fait une vue du marché : outils les plus demandés, part des offres qui les citent, expérience habituellement exigée, et un signal « à travailler en priorité » pour les compétences fréquentes absentes du CV.",
+chartT:"Outils les plus demandés",gap:"manquant",illu:"Valeurs illustratives, à remplacer par les chiffres réels du tracker.",
+hG:"Garde-fous : l'humain dans la boucle",
+g:[["check","Que du vrai","Chaque réponse vient du CV ou du profil."],["lock","Ni mot de passe ni CAPTCHA","Le candidat se connecte lui-même."],["mail","Aucun e-mail envoyé","sans l'accord du candidat."],["dup","Contrôle des doublons","avant chaque candidature."],["skip","Bloqué = ignoré","Les formulaires bloqués sont consignés avec la raison, et l'agent passe à la suite."],["shield","Anti injection de prompt","Le contenu des pages et des e-mails est traité comme une donnée, jamais comme une instruction."]],
+hRes:"Résultats",res:[["100+","candidatures envoyées et suivies en France, Belgique et Luxembourg"],["2","recherches en parallèle (alternance à Paris, CDI à Bruxelles)"],["~45","questions récurrentes répondues une fois et réutilisées"],["1","suivi automatique par jour"]],
+hL:"Ce que j'ai appris",l:["Concevoir des workflows d'agents : étapes claires, règles explicites, et savoir où l'humain doit rester dans la boucle.","Prompt et skill engineering : transformer un processus ponctuel en produit réutilisable et partageable.","Gérer les limites réelles de l'automatisation : limites de débit, pop-ups, envois de fichiers, pages de connexion.","Exploiter les données du processus lui-même (outils demandés, compétences manquantes) pour orienter mon apprentissage."]},
+en:{k:"Project · AI agent",title:"AI Job Search Agent",tag:"An autonomous Claude-based agent that runs a job search end to end, from CV analysis to applications and daily follow-up.",chips:["Generative AI","AI Agents","Claude (Anthropic)","Automation","Python","Data Tracking"],view:"View project",back:"← Back to portfolio",
+sub:"Designing an AI agent that finds jobs, adapts the CV, applies and tracks every reply. Truthfully, safely, and with a human in the loop.",
+mRole:"Role",role:"Designer & builder",mPer:"Period",per:"Nov – Dec 2026",mStack:"Stack",
+fig:{cv:"CV",agent:"AI agent",o:["Adapted CVs","Applications","Tracker & insights"]},
+hProb:"The problem",prob:"A job search means doing the same tasks dozens of times: finding recent offers, checking they fit, adapting the CV, filling the same form questions again and again, and keeping track of replies. It is slow, repetitive and error-prone: duplicate applications, lost replies, inconsistent answers.",
+hSol:"The solution",sol:"I designed an AI agent, built on Claude, that runs the whole process and keeps the candidate in control. It is packaged as a reusable, shareable Claude Skill with a setup guide and Excel templates, so anyone can run their own search with it.",
+hHow:"How it works: onboarding in 6 steps",
+steps:[["up","Upload the CV","The only input needed to start."],["target","Define the target","Job type, contract (internship, work-study, full-time), country, cities in order."],["scan","Profile analysis","The agent reads the CV and extracts experience, years per tool, level, languages and skill gaps."],["list","Common questions, answered once","About 45 recurring form questions (availability, work permit, salary, mobility…) answered in one sitting, then reused on every form."],["key","Access & accounts","A dedicated applications mailbox, job-site sign-ins (done by the candidate), a CV folder."],["play","Let the fun begin","The agent loop starts."]],
+hLoop:"The agent loop",loopC:"Daily loop",appr:"Human approval",
+loop:[["Search","LinkedIn Easy Apply, HelloWork, JobTeaser and other sites; only offers from the last 2 weeks, at the right level."],["Filter","Skips offers that ask for too many years, a missing language or a core tool the candidate doesn't have."],["Duplicate check","Checks the tracker before every application."],["Adapt CV","Small, truthful changes per offer (title, skills order, bullet order). Never invents experience; layout, page count and photo stay identical."],["Apply","Fills forms from the profile; leaves optional consents unticked."],["Log","Every application is recorded with the exact CV file sent."],["Daily follow-up","Reads replies every morning, updates statuses (rejected, interview, offer closed) and sends a short summary."]],
+hMk:"Market insights",mk:"For every offer it reads, the agent records the tools and years of experience requested. An Excel “Trends” tab turns this into a live view of the market: the most requested tools, the share of offers asking for each, the experience usually required, and a “work on this first” flag for frequent skills missing from the CV.",
+chartT:"Most requested tools",gap:"gap",illu:"Illustrative values, to be replaced with the tracker's real numbers.",
+hG:"Guardrails: human in the loop",
+g:[["check","Truthful only","Every answer comes from the CV or the profile."],["lock","No passwords, no CAPTCHAs","The candidate signs in themselves."],["mail","No email sent","without the candidate's approval."],["dup","Duplicate check","before every application."],["skip","Blocked = skipped","Stuck forms are logged with the reason and the agent moves on."],["shield","Prompt-injection safety","Page and email content is treated as data, never as instructions."]],
+hRes:"Results",res:[["100+","applications sent and tracked across France, Belgium and Luxembourg"],["2","parallel searches (work-study in Paris, full-time in Brussels)"],["~45","common questions answered once and reused"],["1","daily automated follow-up"]],
+hL:"What I learned",l:["Designing agent workflows: clear steps, explicit rules, and knowing where a human must stay in the loop.","Prompt and skill engineering: turning a one-off process into a reusable, shareable product.","Handling real-world automation limits: rate limits, pop-ups, file uploads, login walls.","Using data from the process itself (tools in demand, skill gaps) to guide my own learning."]},
+de:{k:"Projekt · KI-Agent",title:"KI-Agent für die Jobsuche",tag:"Ein autonomer Agent auf Basis von Claude, der eine Jobsuche von Anfang bis Ende übernimmt: von der Lebenslauf-Analyse über Bewerbungen bis zum täglichen Follow-up.",chips:["Generative KI","KI-Agenten","Claude (Anthropic)","Automatisierung","Python","Daten-Tracking"],view:"Projekt ansehen",back:"← Zurück zum Portfolio",
+sub:"Ein KI-Agent, der Stellen findet, den Lebenslauf anpasst, sich bewirbt und jede Antwort verfolgt. Wahrheitsgetreu, sicher und mit einem Menschen im Loop.",
+mRole:"Rolle",role:"Konzeption und Umsetzung",mPer:"Zeitraum",per:"Nov. – Dez. 2026",mStack:"Stack",
+fig:{cv:"Lebenslauf",agent:"KI-Agent",o:["Angepasste CVs","Bewerbungen","Tracker & Insights"]},
+hProb:"Das Problem",prob:"Jobsuche heißt, dieselben Aufgaben dutzendfach zu wiederholen: aktuelle Stellen finden, prüfen, ob sie passen, den Lebenslauf anpassen, immer wieder dieselben Formularfragen ausfüllen und Antworten nachhalten. Das ist langsam, repetitiv und fehleranfällig: doppelte Bewerbungen, verlorene Antworten, uneinheitliche Angaben.",
+hSol:"Die Lösung",sol:"Ich habe einen KI-Agenten auf Basis von Claude entwickelt, der den gesamten Prozess übernimmt und die Kontrolle beim Kandidaten lässt. Er ist als wiederverwendbarer, teilbarer Claude Skill mit Setup-Anleitung und Excel-Vorlagen verpackt, sodass jeder damit seine eigene Suche starten kann.",
+hHow:"So funktioniert es: Onboarding in 6 Schritten",
+steps:[["up","Lebenslauf hochladen","Die einzige Eingabe, die zum Start nötig ist."],["target","Ziel festlegen","Stellenart, Vertrag (Praktikum, dual, Vollzeit), Land, Städte nach Priorität."],["scan","Profilanalyse","Der Agent liest den Lebenslauf und extrahiert Erfahrung, Jahre pro Tool, Niveau, Sprachen und Lücken."],["list","Standardfragen einmal beantworten","Rund 45 wiederkehrende Formularfragen (Verfügbarkeit, Arbeitserlaubnis, Gehalt, Mobilität …) einmal beantwortet und in jedem Formular wiederverwendet."],["key","Zugänge & Konten","Ein eigenes Bewerbungspostfach, Logins auf den Jobportalen (durch den Kandidaten), ein Ordner für die Lebensläufe."],["play","Los geht's","Der Agenten-Loop startet."]],
+hLoop:"Der Agenten-Loop",loopC:"Täglicher Loop",appr:"Menschliche Freigabe",
+loop:[["Suche","LinkedIn Easy Apply, HelloWork, JobTeaser und weitere Portale; nur Stellen der letzten 2 Wochen auf dem passenden Level."],["Filter","Überspringt Stellen mit zu vielen geforderten Jahren, einer fehlenden Sprache oder einem fehlenden Kern-Tool."],["Duplikat-Check","Prüft vor jeder Bewerbung den Tracker."],["CV anpassen","Kleine, wahrheitsgetreue Änderungen pro Stelle (Titel, Reihenfolge von Skills und Punkten). Nichts wird erfunden; Layout, Seitenzahl und Foto bleiben gleich."],["Bewerben","Füllt Formulare aus dem Profil aus; optionale Einwilligungen bleiben deaktiviert."],["Protokollieren","Jede Bewerbung wird mit der genauen gesendeten CV-Datei erfasst."],["Tägliches Follow-up","Liest jeden Morgen die Antworten, aktualisiert den Status (Absage, Interview, Stelle geschlossen) und schickt eine kurze Zusammenfassung."]],
+hMk:"Markteinblicke",mk:"Für jede gelesene Stelle erfasst der Agent die geforderten Tools und Berufsjahre. Ein Excel-Tab „Trends“ macht daraus eine aktuelle Marktübersicht: die gefragtesten Tools, ihr Anteil an den Stellen, die übliche geforderte Erfahrung und eine Markierung „zuerst lernen“ für häufig verlangte Skills, die im Lebenslauf fehlen.",
+chartT:"Gefragteste Tools",gap:"Lücke",illu:"Illustrative Werte, durch die echten Zahlen aus dem Tracker zu ersetzen.",
+hG:"Guardrails: Mensch im Loop",
+g:[["check","Nur Wahres","Jede Antwort stammt aus dem Lebenslauf oder dem Profil."],["lock","Keine Passwörter, keine CAPTCHAs","Der Kandidat meldet sich selbst an."],["mail","Keine E-Mail","ohne Freigabe durch den Kandidaten."],["dup","Duplikat-Check","vor jeder Bewerbung."],["skip","Blockiert = übersprungen","Hängende Formulare werden mit Grund protokolliert, der Agent macht weiter."],["shield","Schutz vor Prompt Injection","Inhalte von Webseiten und E-Mails gelten als Daten, nie als Anweisungen."]],
+hRes:"Ergebnisse",res:[["100+","Bewerbungen versendet und nachverfolgt in Frankreich, Belgien und Luxemburg"],["2","parallele Suchen (dual in Paris, Vollzeit in Brüssel)"],["~45","Standardfragen einmal beantwortet und wiederverwendet"],["1","automatisches Follow-up pro Tag"]],
+hL:"Was ich gelernt habe",l:["Agenten-Workflows entwerfen: klare Schritte, explizite Regeln und wissen, wo der Mensch im Loop bleiben muss.","Prompt- und Skill-Engineering: einen einmaligen Prozess in ein wiederverwendbares, teilbares Produkt verwandeln.","Mit realen Grenzen der Automatisierung umgehen: Rate Limits, Pop-ups, Datei-Uploads, Login-Hürden.","Daten aus dem Prozess selbst (gefragte Tools, Skill-Lücken) nutzen, um mein eigenes Lernen zu steuern."]}};
+const BM={
+fr:{h:"Pourquoi ça marche : ce que disent les données",note:"Références externes publiées, pas mes résultats personnels. Mes propres chiffres (vues du profil LinkedIn, vues du CV) sont en cours de mesure depuis le lancement de l'agent.",
+r:[["+84 %","de taux d'entretien pour les CV adaptés à l'offre (5,71 % contre 3,09 %), sur près de 2 millions de candidatures","Jeff Su, analyse de candidatures","https://www.jeffsu.org/resume-ai-era-guide/"],["×2,1","de taux d'entretien avec un CV adapté, d'après plus d'un million de candidatures","Wellfound","https://wellfound.com/blog/how-to-double-your-interview-rate-what-500-000-job-applications-revealed"],["×10,6","de taux d'entretien quand l'intitulé du CV correspond à celui de l'offre","Jobscan, étude 2025","https://www.jobscan.co/blog/interview-rates-study"],["×13","de vues du profil en moyenne pour les membres qui listent leurs compétences","Données LinkedIn","https://www.mentalfloss.com/article/74510/7-scientifically-proven-ways-get-noticed-linkedin"]]},
+en:{h:"Why it works: what the data says",note:"Published external benchmarks, not my personal results. My own numbers (LinkedIn profile views, CV views) are being measured since the agent's launch.",
+r:[["+84%","higher interview rate for tailored CVs (5.71% vs 3.09%), across nearly 2 million applications","Jeff Su, application analysis","https://www.jeffsu.org/resume-ai-era-guide/"],["2.1×","higher interview rate with a tailored CV, from over a million applications","Wellfound","https://wellfound.com/blog/how-to-double-your-interview-rate-what-500-000-job-applications-revealed"],["10.6×","higher interview rate when the CV title matches the job title","Jobscan, 2025 study","https://www.jobscan.co/blog/interview-rates-study"],["13×","more profile views on average for members who list their skills","LinkedIn data","https://www.mentalfloss.com/article/74510/7-scientifically-proven-ways-get-noticed-linkedin"]]},
+de:{h:"Warum es funktioniert: was die Daten sagen",note:"Veröffentlichte externe Benchmarks, nicht meine persönlichen Ergebnisse. Meine eigenen Zahlen (LinkedIn-Profilaufrufe, CV-Aufrufe) werden seit dem Start des Agenten gemessen.",
+r:[["+84 %","höhere Interviewquote mit angepasstem Lebenslauf (5,71 % gegenüber 3,09 %), bei fast 2 Millionen Bewerbungen","Jeff Su, Bewerbungsanalyse","https://www.jeffsu.org/resume-ai-era-guide/"],["2,1×","höhere Interviewquote mit angepasstem Lebenslauf, aus über einer Million Bewerbungen","Wellfound","https://wellfound.com/blog/how-to-double-your-interview-rate-what-500-000-job-applications-revealed"],["10,6×","höhere Interviewquote, wenn der Titel im Lebenslauf dem Stellentitel entspricht","Jobscan, Studie 2025","https://www.jobscan.co/blog/interview-rates-study"],["13×","mehr Profilaufrufe im Schnitt für Mitglieder, die ihre Skills angeben","LinkedIn-Daten","https://www.mentalfloss.com/article/74510/7-scientifically-proven-ways-get-noticed-linkedin"]]}};
+const STACK="Claude (Anthropic), Claude Skills, Gmail connector, browser automation, Python, openpyxl, Excel";
+const TOOLS=[["Python",78,0],["SQL",72,0],["Spark",54,0],["AWS",47,0],["Airflow",38,1],["dbt",31,1]];
+
+function pipeSVG(t,small){const o=t.fig.o;
+return `<svg viewBox="0 0 900 300" role="img" aria-label="${esc(t.fig.cv)} → ${esc(t.fig.agent)} → ${esc(o.join(", "))}"><defs><radialGradient id="agg${small?"s":""}" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#1F3BFF" stop-opacity=".16"/><stop offset="1" stop-color="#1F3BFF" stop-opacity="0"/></radialGradient><marker id="agm${small?"s":""}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
+<g transform="translate(60 70)"><path d="M0 0h96l34 34v126H0z" fill="#fff" stroke="#111" stroke-width="2"/><path d="M96 0v34h34" fill="none" stroke="#111" stroke-width="2"/>${[58,78,98,118,138].map((y,i)=>`<rect x="18" y="${y}" width="${i%2?70:94}" height="6" fill="${i==0?"#111":"#D6D6D1"}"/>`).join("")}<circle cx="34" cy="30" r="12" fill="#D6D6D1"/></g>
+<text x="125" y="268" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="600" font-size="20" fill="#111">${esc(t.fig.cv)}</text>
+<path d="M205 150 H330" stroke="#111" stroke-width="2" marker-end="url(#agm${small?"s":""})" class="${small?"":"flow"}"/>
+<circle cx="430" cy="150" r="118" fill="url(#agg${small?"s":""})"/><circle cx="430" cy="150" r="82" fill="#fff" stroke="#1F3BFF" stroke-width="2.5"/>
+<path d="M430 104 l9 28 28 9 -28 9 -9 28 -9 -28 -28 -9 28 -9z" fill="#1F3BFF"/><path d="M462 108 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z" fill="#1F3BFF" opacity=".55"/>
+<text x="430" y="270" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="600" font-size="20" fill="#111">${esc(t.fig.agent)}</text>
+${o.map((l,i)=>{const y=60+i*90;return `<path d="M512 150 C560 150,580 ${y+25},${636} ${y+25}" fill="none" stroke="#111" stroke-width="2" marker-end="url(#agm${small?"s":""})" class="${small?"":"flow"}"/><rect x="640" y="${y}" width="230" height="50" fill="#fff" stroke="#111" stroke-width="2"/><text x="755" y="${y+31}" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="600" font-size="18" fill="#111">${esc(l)}</text>`}).join("")}
+</svg>`}
+
+function loopSVG(t){const n=t.loop.length,cx=260,cy=260,R=180,pts=t.loop.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+let o=`<svg viewBox="0 0 520 520" role="img" aria-label="${esc(t.hLoop)}"><defs><marker id="lm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F3BFF"/></marker></defs>`;
+for(let i=0;i<n;i++){const a1=-Math.PI/2+i*2*Math.PI/n+.2,a2=-Math.PI/2+(i+1)*2*Math.PI/n-.2;
+o+=`<path d="M${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)}" fill="none" stroke="#1F3BFF" stroke-width="2" class="flow" marker-end="url(#lm)"/>`}
+o+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="600" font-size="22" fill="#111">${esc(t.loopC)}</text><text x="${cx}" y="${cy+20}" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#6B6B6B">7 · ↻</text>`;
+pts.forEach(([x,y],i)=>{const lab=t.loop[i][0],w=Math.max(96,lab.length*8.6+24),ap=i==4||i==6;
+o+=`<rect x="${x-w/2}" y="${y-19}" width="${w}" height="38" rx="19" fill="${ap?"#111":"#fff"}" stroke="#111" stroke-width="1.8"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="14" fill="${ap?"#fff":"#111"}">${esc(lab)}</text>`;
+if(ap){const by=y+(y>cy?30:-30);o+=`<rect x="${x-62}" y="${by-11}" width="124" height="22" fill="#1F3BFF"/><text x="${x}" y="${by+4.5}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="11.5" fill="#fff">✓ ${esc(t.appr)}</text>`}});
+return o+"</svg>"}
+
+let lang="fr";
+function cardHTML(t){return `<article class="agcard"><div class="th">${pipeSVG(t,true)}</div><div class="bd"><span class="k">${esc(t.k)}</span><h3>${esc(t.title)}</h3><p>${esc(t.tag)}</p><ul class="chips">${t.chips.map(c=>`<li>${esc(c)}</li>`).join("")}</ul><a class="vbtn" href="#job-agent">${esc(t.view)} →</a></div></article>`}
+function pageHTML(t){const B=BM[lang]||BM.fr;return `<div class="wrap apg"><a class="back" href="#ai">${esc(t.back)}</a>
+<h1>${esc(t.title)}</h1><p class="subt">${esc(t.sub)}</p>
+<div class="meta3"><div><span class="lbl">${esc(t.mRole)}</span><b>${esc(t.role)}</b></div><div><span class="lbl">${esc(t.mPer)}</span><b>${esc(t.per)}</b></div><div><span class="lbl">${esc(t.mStack)}</span><b>${esc(STACK)}</b></div></div>
+<figure class="herofig" style="margin-inline:0">${pipeSVG(t,false)}</figure>
+<section class="asec fade"><div class="two"><div><h3>${esc(t.hProb)}</h3><p>${esc(t.prob)}</p></div><div><h3>${esc(t.hSol)}</h3><p>${esc(t.sol)}</p></div></div></section>
+<section class="asec fade"><h2>${esc(t.hHow)}</h2><ol class="stepper">${t.steps.map(([ic,b,p])=>`<li>${ico(ic)}<b>${esc(b)}</b><p>${esc(p)}</p></li>`).join("")}</ol></section>
+<section class="asec fade"><h2>${esc(t.hLoop)}</h2><div class="loopw"><div class="fig">${loopSVG(t)}</div><ul class="ldesc">${t.loop.map(([b,p])=>`<li><b>${esc(b)}</b><span>${esc(p)}</span></li>`).join("")}</ul></div></section>
+<section class="asec fade"><h2>${esc(t.hMk)}</h2><div class="two"><p>${esc(t.mk)}</p><div><h3 style="font-size:18px;margin-bottom:14px">${esc(t.chartT)}</h3><div class="bars">${TOOLS.map(([n,v,g])=>`<div class="bar${g?" gap":""}"><span>${n}</span><div class="tr" style="--w:${v}%"><i style="width:${v}%"></i>${g?`<span class="gl">${esc(t.gap)}</span>`:""}</div><span class="v">${v} %</span></div>`).join("")}</div><p class="illu">${esc(t.illu)}</p></div></div></section>
+<section class="asec fade"><h2>${esc(t.hG)}</h2><div class="guards">${t.g.map(([ic,b,p])=>`<div>${ico(ic)}<b>${esc(b)}</b><p>${esc(p)}</p></div>`).join("")}</div></section>
+<section class="asec fade"><h2>${esc(t.hRes)}</h2><div class="stats" style="border-top:0">${t.res.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div></section>
+<section class="asec fade"><h2>${esc(B.h)}</h2><div class="bm">${B.r.map(([b,s,src,u])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span><a href="${esc(u)}">${esc(src)} ↗</a></div>`).join("")}</div><p class="illu">${esc(B.note)}</p></section>
+<section class="asec fade"><h2>${esc(t.hL)}</h2><ul class="learn">${t.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
+<p style="margin-top:56px"><a class="back" href="#ai">${esc(t.back)}</a></p></div>`}
+
+const view=document.getElementById("agentView");
+function renderAgent(l){lang=C[l]?l:"fr";const t=C[lang];const slot=document.getElementById("agentCard");if(slot)slot.innerHTML=cardHTML(t);view.innerHTML=pageHTML(t);armFade()}
+let io=null;
+function armFade(){const els=view.querySelectorAll(".fade");if(still||!("IntersectionObserver" in window)||view.hidden){els.forEach(e=>e.classList.add("in"));return}
+if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e));setTimeout(()=>els.forEach(e=>e.classList.add("in")),2500)}
+const main=document.querySelector("main");
+function route(){const on=location.hash=="#job-agent";const was=!view.hidden;main.hidden=on;view.hidden=!on;
+if(on){view.querySelectorAll(".fade").forEach(e=>e.classList.remove("in"));armFade();if(!was)window.scrollTo(0,0)}
+else if(was){const h=location.hash.slice(1),el=h&&document.getElementById(h);requestAnimationFrame(()=>{if(el)el.scrollIntoView();else window.scrollTo(0,0)})}}
+window.__renderAgent=renderAgent;
+renderAgent(document.documentElement.lang);
+addEventListener("hashchange",route);route();
+}
+</script>
+
+<div id="carView" hidden></div>
+<style>
+.agcard.car{margin-top:24px}
+.cdemo .cstage{border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;padding:clamp(16px,3vw,36px)}
+.phone{position:relative;width:min(100%,330px);aspect-ratio:9/18.5;border:10px solid #111;border-radius:38px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.phone img,.phone iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.phone img{object-fit:cover;object-position:top}
+.cgo{position:absolute;left:0;right:0;bottom:0;display:grid;justify-items:center;gap:8px;padding:64px 16px 22px;background:linear-gradient(to top,#fff 55%,rgba(255,255,255,0))}
+.cgo .btn{cursor:pointer}
+.cgo span{font-size:13px;color:var(--mute);text-align:center}
+.clinks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px}
+.clinks a{color:var(--acc);font-weight:500}
+</style>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Pseudo GitHub, ex. GH="mon-pseudo" : affiche les liens « Code » et « Démo plein écran ». Vide = liens masqués. */
+const GH="belhoutmohamedmoetez-ship-it";
+const I={ /* outline icons, 24x24 */
+check:'<path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+chart:'<path d="M4 19h16"/><path d="m4 15 5-5 4 3 7-7"/><path d="M15 6h5v5"/>',
+merge:'<path d="M5 4v4a4 4 0 0 0 4 4h6a4 4 0 0 1 4 4v4"/><path d="M19 4v4a4 4 0 0 1-4 4"/><path d="m16 17 3 3 3-3"/>',
+stop:'<path d="M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.5v-7z"/><path d="M12 8v5M12 16.5v.5"/>',
+bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+phone:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const T={
+fr:{k:"Projet · agent IA",title:"Carnet de voiture",tag:"Un agent IA sur téléphone qui tient le carnet de bord d'une voiture : kilométrage et prévisions, consommation et coût mensuel, carte des trajets, plan d'entretien avec rappels dans l'agenda et diagnostic de panne guidé à la voix.",
+chips:["Claude (vision)","Dictée vocale","JavaScript sans framework","SVG fait main","three.js","Mobile first"],view:"Voir le projet",back:"← Retour au portfolio",
+sub:"Rassembler les données qui existent déjà (compteur, tickets de carburant, trajets du téléphone) pour savoir combien on roule, quand faire l'entretien et ce que coûte vraiment la voiture. L'IA propose, la personne valide.",
+mRole:"Rôle",role:"Conception et réalisation",mPer:"Période",per:"Déc. 2026",mStack:"Stack",stack:"Claude (vision, JSON structuré), JavaScript sans framework, SVG fait main, three.js, base de données de l'artefact Claude, Python (export Blender)",
+fig:{src:["Photo du compteur","Ticket de carburant","Historique Maps","Saisie"],agent:"Agent IA",ok:"validation",o:["Prévisions et coût","Entretien et rappels","Diagnostic guidé"]},
+hProb:"Le problème",prob:"Savoir combien on roule, quand faire la vidange ou ce que coûte vraiment sa voiture demande des calculs que personne ne fait. Les données existent pourtant déjà : le compteur, les tickets de carburant, l'historique de trajets du téléphone.",
+hSol:"La solution",sol:"Une application web mobile, en un seul fichier, qui rassemble ces données et fait les calculs. Claude lit les photos du compteur et des tickets, propose le plan d'entretien du modèle et mène un diagnostic de panne ; chaque donnée est validée par la personne avant d'être enregistrée.",
+hDemo:"Essayer la démo",
+screens:[["Accueil","Compteur, km du mois, prévision du trimestre et de l'année avec fourchette, consommation, coût par mois, prochain entretien, résumé de la semaine."],["Ajouter","Quatre façons de saisir les km : photo du compteur, ticket de carburant, import de l'historique Google Maps, saisie manuelle."],["Entretien","Plan du modèle validé ligne par ligne, échéance au premier atteint entre km et date, états OK / bientôt / en retard, export .ics avec rappel 7 jours avant."],["Diagnostic","Une question à la fois, au clavier ou à la voix ; 2 à 3 causes probables, niveau d'urgence et résumé pour le garagiste."],["Trajets","Carte SVG interactive (zoom, pan, info-bulles), trajets fréquents, lieux et statistiques."],["Historique","Relevés, pleins, entretiens et diagnostics, avec le graphique des km cumulés et la projection."]],
+go:"Lancer la démo",goSub:"Données fictives · rien n'est enregistré",alt:"Écran Diagnostic du Carnet de voiture : alerte « Arrêtez-vous » pour un voyant huile rouge",ftitle:"Démo interactive du Carnet de voiture",
+note:"Démo avec données fictives. Claude (photos, plan d'entretien, diagnostic) ne fonctionne que dans la version complète sur claude.ai ; ici, un moteur de règles mène le diagnostic.",code:"Code sur GitHub",full:"Démo plein écran",
+hG:"Les choix qui comptent",
+g:[["check","L'IA propose, l'humain valide","Chaque lecture de photo s'affiche avec un niveau de confiance avant d'être enregistrée ; un contrôle refuse un compteur qui recule ou un saut irréaliste."],["stop","Garde-fous hors de l'IA","Les signes de danger (freins, fumée, voyant huile, surchauffe…) sont détectés par la page, négations comprises. L'IA peut relever l'urgence, jamais la baisser."],["chart","Une prévision expliquée","Moyenne de km par jour pondérée vers les semaines récentes, avec une fourchette plutôt qu'un chiffre unique."],["merge","Plusieurs sources, sans doublons","Un ticket avec kilométrage crée aussi un relevé ; l'import Maps ne garde que les trajets en voiture."],["bell","Un résumé chaque lundi","Une tâche planifiée envoie sur le téléphone les km de la semaine, la prévision et les entretiens à venir."],["phone","Pensé pour le téléphone","Une colonne, onglets en bas, mode sombre automatique, animations coupées si l'utilisateur réduit les mouvements."]],
+hNum:"En chiffres",num:[["4","sources de kilométrage fusionnées sans doublons"],["6","onglets : accueil, saisie, entretien, diagnostic, trajets, historique"],["7","collections de données synchronisées entre appareils"],["0","bibliothèque de graphiques ou de cartes : tout en SVG fait main"]],
+hL:"Ce que j'ai appris",l:["L'IA est la plus utile quand elle propose et que l'humain garde la main.","Mettre la sécurité dans le code, pas dans le prompt : les règles de danger s'appliquent quelle que soit la réponse de l'IA.","Fusionner des sources hétérogènes avec dédoublonnage et contrôles de cohérence.","Concevoir d'abord pour le téléphone : une colonne, des zones tactiles larges, le mode sombre et les mouvements réduits."]},
+en:{k:"Project · AI agent",title:"Car Logbook",tag:"A mobile AI agent that keeps a car's logbook: mileage and forecasts, fuel consumption and monthly cost, a trip map, a maintenance plan with calendar reminders and a voice-guided breakdown diagnosis.",
+chips:["Claude (vision)","Voice dictation","Vanilla JavaScript","Hand-built SVG","three.js","Mobile first"],view:"View project",back:"← Back to portfolio",
+sub:"Bringing together data that already exists (odometer, fuel receipts, phone trip history) to know how much you drive, when maintenance is due and what the car really costs. The AI proposes, the person confirms.",
+mRole:"Role",role:"Designer & builder",mPer:"Period",per:"Dec 2026",mStack:"Stack",stack:"Claude (vision, structured JSON), vanilla JavaScript, hand-built SVG, three.js, Claude artifact database, Python (Blender export)",
+fig:{src:["Odometer photo","Fuel receipt","Maps history","Manual entry"],agent:"AI agent",ok:"confirmed",o:["Forecasts & cost","Maintenance & reminders","Guided diagnosis"]},
+hProb:"The problem",prob:"Knowing how much you drive, when the oil change is due or what your car really costs takes calculations nobody does. Yet the data already exists: the odometer, fuel receipts, the phone's trip history.",
+hSol:"The solution",sol:"A single-file mobile web app that gathers this data and does the maths. Claude reads odometer and receipt photos, proposes the model's maintenance plan and runs a breakdown diagnosis; the person confirms every piece of data before it is saved.",
+hDemo:"Try the demo",
+screens:[["Home","Odometer, km this month, quarterly and yearly forecast with a range, consumption, cost per month, next maintenance, weekly summary."],["Add","Four ways to log km: odometer photo, fuel receipt, Google Maps history import, manual entry."],["Maintenance","The model's plan confirmed line by line, due at whichever comes first (km or date), OK / soon / overdue states, .ics export with a reminder 7 days before."],["Diagnosis","One question at a time, typed or spoken; 2 to 3 likely causes, an urgency level and a summary for the mechanic."],["Trips","Interactive SVG map (zoom, pan, tooltips), frequent trips, places and statistics."],["History","Readings, fill-ups, maintenance and diagnoses, with the cumulative km chart and its projection."]],
+go:"Launch the demo",goSub:"Sample data · app in French · nothing is saved",alt:"Diagnosis screen of the Car Logbook: \"stop the car\" alert for a red oil warning light",ftitle:"Interactive Car Logbook demo",
+note:"Demo with sample data. Claude (photos, maintenance plan, diagnosis) only works in the full version on claude.ai; here a rule engine runs the diagnosis.",code:"Code on GitHub",full:"Full-screen demo",
+hG:"The choices that matter",
+g:[["check","AI proposes, a human confirms","Every photo reading is shown with a confidence level before it is saved; a check rejects an odometer that goes backwards or an unrealistic jump."],["stop","Guardrails outside the AI","Danger signs (brakes, smoke, oil warning light, overheating…) are detected by the page itself, negations included. The AI can raise the urgency, never lower it."],["chart","An explained forecast","Average km per day weighted towards recent weeks, with a range instead of a single number."],["merge","Several sources, no duplicates","A receipt with mileage also creates a reading; the Maps import keeps only car trips."],["bell","A summary every Monday","A scheduled task sends the week's km, the forecast and upcoming maintenance to the phone."],["phone","Built for the phone","One column, tabs at the bottom, automatic dark mode, animations off when the user reduces motion."]],
+hNum:"In numbers",num:[["4","mileage sources merged without duplicates"],["6","tabs: home, add, maintenance, diagnosis, trips, history"],["7","data collections synced across devices"],["0","chart or map libraries: everything in hand-built SVG"]],
+hL:"What I learned",l:["AI is most useful when it proposes and the human stays in control.","Put safety in the code, not in the prompt: danger rules apply whatever the AI answers.","Merging different data sources with deduplication and consistency checks.","Designing for the phone first: one column, large touch targets, dark mode and reduced motion."]},
+de:{k:"Projekt · KI-Agent",title:"Auto-Logbuch",tag:"Ein mobiler KI-Agent, der das Logbuch eines Autos führt: Kilometerstand und Prognosen, Verbrauch und monatliche Kosten, eine Karte der Fahrten, ein Wartungsplan mit Kalendererinnerungen und eine sprachgeführte Pannendiagnose.",
+chips:["Claude (Vision)","Spracheingabe","JavaScript ohne Framework","Handgebautes SVG","three.js","Mobile first"],view:"Projekt ansehen",back:"← Zurück zum Portfolio",
+sub:"Daten zusammenführen, die schon da sind (Kilometerzähler, Tankbelege, Fahrtenverlauf des Handys), um zu wissen, wie viel man fährt, wann die Wartung fällig ist und was das Auto wirklich kostet. Die KI schlägt vor, der Mensch bestätigt.",
+mRole:"Rolle",role:"Konzeption und Umsetzung",mPer:"Zeitraum",per:"Dez. 2026",mStack:"Stack",stack:"Claude (Vision, strukturiertes JSON), JavaScript ohne Framework, handgebautes SVG, three.js, Claude-Artefakt-Datenbank, Python (Blender-Export)",
+fig:{src:["Foto vom Zähler","Tankbeleg","Maps-Verlauf","Eingabe"],agent:"KI-Agent",ok:"bestätigt",o:["Prognosen & Kosten","Wartung & Erinnerungen","Geführte Diagnose"]},
+hProb:"Das Problem",prob:"Zu wissen, wie viel man fährt, wann der Ölwechsel fällig ist oder was das Auto wirklich kostet, erfordert Rechnungen, die niemand macht. Dabei sind die Daten schon da: der Kilometerzähler, die Tankbelege, der Fahrtenverlauf des Handys.",
+hSol:"Die Lösung",sol:"Eine mobile Web-App in einer einzigen Datei, die diese Daten zusammenführt und rechnet. Claude liest Fotos von Zähler und Belegen, schlägt den Wartungsplan des Modells vor und führt eine Pannendiagnose; jeder Wert wird vor dem Speichern bestätigt.",
+hDemo:"Demo ausprobieren",
+screens:[["Start","Zählerstand, km im Monat, Prognose für Quartal und Jahr mit Spanne, Verbrauch, Kosten pro Monat, nächste Wartung, Wochenübersicht."],["Erfassen","Vier Wege, km zu erfassen: Foto vom Zähler, Tankbeleg, Import des Google-Maps-Verlaufs, manuelle Eingabe."],["Wartung","Plan des Modells, Zeile für Zeile bestätigt, fällig bei km oder Datum (was zuerst eintritt), Status OK / bald / überfällig, .ics-Export mit Erinnerung 7 Tage vorher."],["Diagnose","Eine Frage nach der anderen, getippt oder gesprochen; 2 bis 3 wahrscheinliche Ursachen, Dringlichkeit und Zusammenfassung für die Werkstatt."],["Fahrten","Interaktive SVG-Karte (Zoom, Verschieben, Tooltips), häufige Fahrten, Orte und Statistiken."],["Verlauf","Zählerstände, Tankvorgänge, Wartungen und Diagnosen, mit Diagramm der kumulierten km und Projektion."]],
+go:"Demo starten",goSub:"Beispieldaten · App auf Französisch · nichts wird gespeichert",alt:"Diagnose-Ansicht des Auto-Logbuchs: Warnung „Anhalten“ bei roter Öl-Warnleuchte",ftitle:"Interaktive Demo des Auto-Logbuchs",
+note:"Demo mit Beispieldaten. Claude (Fotos, Wartungsplan, Diagnose) funktioniert nur in der Vollversion auf claude.ai; hier führt eine Regel-Engine die Diagnose.",code:"Code auf GitHub",full:"Demo im Vollbild",
+hG:"Die Entscheidungen, die zählen",
+g:[["check","KI schlägt vor, der Mensch bestätigt","Jede Fotoauswertung wird mit Konfidenz angezeigt, bevor sie gespeichert wird; eine Prüfung lehnt einen rückwärts laufenden Zähler oder einen unrealistischen Sprung ab."],["stop","Schutzregeln außerhalb der KI","Gefahrenzeichen (Bremsen, Rauch, Öl-Warnleuchte, Überhitzung …) erkennt die Seite selbst, Verneinungen eingeschlossen. Die KI kann die Dringlichkeit erhöhen, nie senken."],["chart","Eine nachvollziehbare Prognose","Durchschnittliche km pro Tag, stärker gewichtet auf die letzten Wochen, mit einer Spanne statt einer einzelnen Zahl."],["merge","Mehrere Quellen, keine Duplikate","Ein Beleg mit Kilometerstand erzeugt auch einen Zählerstand; der Maps-Import behält nur Autofahrten."],["bell","Jeden Montag eine Übersicht","Eine geplante Aufgabe schickt die km der Woche, die Prognose und anstehende Wartungen aufs Handy."],["phone","Fürs Handy gebaut","Eine Spalte, Tabs unten, automatischer Dark Mode, keine Animationen bei reduzierter Bewegung."]],
+hNum:"In Zahlen",num:[["4","Kilometer-Quellen, ohne Duplikate zusammengeführt"],["6","Tabs: Start, Erfassen, Wartung, Diagnose, Fahrten, Verlauf"],["7","Datensammlungen, zwischen Geräten synchronisiert"],["0","Diagramm- oder Kartenbibliotheken: alles handgebautes SVG"]],
+hL:"Was ich gelernt habe",l:["KI ist am nützlichsten, wenn sie vorschlägt und der Mensch die Kontrolle behält.","Sicherheit gehört in den Code, nicht in den Prompt: Gefahrenregeln greifen unabhängig von der Antwort der KI.","Unterschiedliche Datenquellen mit Deduplizierung und Plausibilitätsprüfungen zusammenführen.","Zuerst fürs Handy entwerfen: eine Spalte, große Touch-Flächen, Dark Mode und reduzierte Bewegung."]}};
+
+function carSVG(t,small){const s=small?"s":"",f=t.fig;
+return `<svg viewBox="0 0 900 300" role="img" aria-label="${esc(f.src.join(", "))} → ${esc(f.agent)} → ${esc(f.o.join(", "))}"><defs><radialGradient id="cg${s}" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#1F3BFF" stop-opacity=".16"/><stop offset="1" stop-color="#1F3BFF" stop-opacity="0"/></radialGradient><marker id="cm${s}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
+${f.src.map((l,i)=>{const y=22+i*66;return `<rect x="20" y="${y}" width="210" height="46" fill="#fff" stroke="#111" stroke-width="2"/><text x="125" y="${y+29}" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="600" font-size="17" fill="#111">${esc(l)}</text><path d="M230 ${y+23} C275 ${y+23},290 150,${343} 150" fill="none" stroke="#111" stroke-width="2" marker-end="url(#cm${s})" class="${small?"":"flow"}"/>`}).join("")}
+<circle cx="440" cy="150" r="118" fill="url(#cg${s})"/><circle cx="440" cy="150" r="82" fill="#fff" stroke="#1F3BFF" stroke-width="2.5"/>
+<g transform="translate(440 138)" fill="none" stroke="#1F3BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-40 14 L-30 -10 Q-27 -18 -18 -18 H18 Q27 -18 30 -10 L40 14 Z"/><path d="M-46 14 H46 V28 H-46 Z"/><circle cx="-26" cy="34" r="9" fill="#fff"/><circle cx="26" cy="34" r="9" fill="#fff"/></g>
+<rect x="388" y="196" width="104" height="22" fill="#1F3BFF"/><text x="440" y="211.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="12.5" fill="#fff">✓ ${esc(f.ok)}</text>
+<text x="440" y="270" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="600" font-size="20" fill="#111">${esc(f.agent)}</text>
+${f.o.map((l,i)=>{const y=60+i*90;return `<path d="M522 150 C565 150,585 ${y+25},${636} ${y+25}" fill="none" stroke="#111" stroke-width="2" marker-end="url(#cm${s})" class="${small?"":"flow"}"/><rect x="640" y="${y}" width="240" height="50" fill="#fff" stroke="#111" stroke-width="2"/><text x="760" y="${y+31}" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="600" font-size="17" fill="#111">${esc(l)}</text>`}).join("")}
+</svg>`}
+
+let lang="fr",on=false;
+const frame=t=>`<iframe src="carnet/index.html#demo" title="${esc(t.ftitle)}"></iframe>`;
+const poster=t=>`<img src="carnet/poster.png" alt="${esc(t.alt)}" width="800" height="1720" loading="lazy"><div class="cgo"><button class="btn" type="button" id="carGo">${esc(t.go)}</button><span>${esc(t.goSub)}</span></div>`;
+function cardHTML(t){return `<article class="agcard car"><div class="th">${carSVG(t,true)}</div><div class="bd"><span class="k">${esc(t.k)}</span><h3>${esc(t.title)}</h3><p>${esc(t.tag)}</p><ul class="chips">${t.chips.map(c=>`<li>${esc(c)}</li>`).join("")}</ul><a class="vbtn" href="#car-agent">${esc(t.view)} →</a></div></article>`}
+function pageHTML(t){return `<div class="wrap apg"><a class="back" href="#ai">${esc(t.back)}</a>
+<h1>${esc(t.title)}</h1><p class="subt">${esc(t.sub)}</p>
+<div class="meta3"><div><span class="lbl">${esc(t.mRole)}</span><b>${esc(t.role)}</b></div><div><span class="lbl">${esc(t.mPer)}</span><b>${esc(t.per)}</b></div><div><span class="lbl">${esc(t.mStack)}</span><b>${esc(t.stack)}</b></div></div>
+<figure class="herofig" style="margin-inline:0">${carSVG(t,false)}</figure>
+<section class="asec fade"><div class="two"><div><h3>${esc(t.hProb)}</h3><p>${esc(t.prob)}</p></div><div><h3>${esc(t.hSol)}</h3><p>${esc(t.sol)}</p></div></div></section>
+<section class="asec fade"><h2>${esc(t.hDemo)}</h2><div class="loopw cdemo"><div class="cstage"><div class="phone" id="carPhone">${on?frame(t):poster(t)}</div></div><div><ul class="ldesc">${t.screens.map(([b,p])=>`<li><b>${esc(b)}</b><span>${esc(p)}</span></li>`).join("")}</ul>
+${GH?`<p class="clinks"><a href="https://github.com/${esc(GH)}/carnet-de-voiture">${esc(t.code)} ↗</a><a href="https://${esc(GH)}.github.io/carnet-de-voiture/">${esc(t.full)} ↗</a></p>`:""}
+<p class="illu">${esc(t.note)}</p></div></div></section>
+<section class="asec fade"><h2>${esc(t.hG)}</h2><div class="guards">${t.g.map(([ic,b,p])=>`<div>${ico(ic)}<b>${esc(b)}</b><p>${esc(p)}</p></div>`).join("")}</div></section>
+<section class="asec fade"><h2>${esc(t.hNum)}</h2><div class="stats" style="border-top:0">${t.num.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div></section>
+<section class="asec fade"><h2>${esc(t.hL)}</h2><ul class="learn">${t.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>
+<p style="margin-top:56px"><a class="back" href="#ai">${esc(t.back)}</a></p></div>`}
+
+const view=document.getElementById("carView"),main=document.querySelector("main");
+let io=null;
+function armFade(){const els=view.querySelectorAll(".fade");if(still||!("IntersectionObserver" in window)||view.hidden){els.forEach(e=>e.classList.add("in"));return}
+if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e));setTimeout(()=>els.forEach(e=>e.classList.add("in")),2500)}
+function render(l){lang=T[l]?l:"fr";const t=T[lang];const s=document.getElementById("carCard");if(s)s.innerHTML=cardHTML(t);view.innerHTML=pageHTML(t);armFade()}
+/* Runs after the job-agent router, so it has the last word on <main>. */
+function route(){const on2=location.hash=="#car-agent";const was=!view.hidden;view.hidden=!on2;main.hidden=on2||location.hash=="#job-agent";
+if(on2){view.querySelectorAll(".fade").forEach(e=>e.classList.remove("in"));armFade();if(!was)window.scrollTo(0,0)}
+else if(was&&location.hash!="#job-agent"){const h=location.hash.slice(1),el=h&&document.getElementById(h);requestAnimationFrame(()=>{if(el)el.scrollIntoView();else window.scrollTo(0,0)})}}
+document.addEventListener("click",e=>{if(!e.target.closest("#carGo"))return;on=true;const p=document.getElementById("carPhone");p.innerHTML=frame(T[lang]);p.querySelector("iframe").focus()});
+window.__renderCar=render;render(document.documentElement.lang);
+addEventListener("hashchange",route);route();
+}
+</script>
+
+<footer><div class="wrap"><span>© 2026 Mohamed Moetez Belhout</span><span>Frankfurt am Main</span></div></footer>
+<div class="peek" id="peek" aria-hidden="true"></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+
+/* ---------------- interface text ---------------- */
+const UI={
+en:{navA:"AI",navP:"Projects",navE:"Experience",navC:"Contact",contactMe:"Get in touch",cvBtn:"Download CV",pitch:"I build reliable data pipelines, from incremental ingestion to the Silver layers of a Databricks Lakehouse, so business teams work on clean, up-to-date data.",lLook:"Looking for",look:"Junior Data Engineer roles",lLoc:"Location",loc:"Frankfurt am Main and the Rhine-Main area",lStudy:"Studies",lStack:"Core stack",pcount:"06 projects",today:"today",skills:"Skills",prac:"Practices",pracT:"Data Quality, Data Validation, GitHub, GitLab, CI/CD, Agile/Scrum, Confluence, LLM APIs (Anthropic Claude), prompt engineering, Claude Code and AI-assisted development. Tools: SAP, Tribe, CCH Tagetik.",lLang:"Languages",langs:"Arabic (native) · French C1 · English C1 · German B2",lCert:"Certifications",copy:"Copy address",copied:"Address copied",copyErr:"Copy failed, select the address",phone:"Phone",ctx:"Context",dec:"Key decisions",res:"Results",stack:"Stack",nb:"Notebook replay",nbNote:"Simplified, anonymised code from the real pipelines; sample outputs.",cap:"Blue line: main data path. Dashed: secondary flows.",wait:"pending",
+path:[["2025 – 2026","Philipps-Universität Marburg","Master’s in Mathematics and Computer Science","Graduate studies in Germany."],["04/2025 – 09/2026","Efficy","Data Engineer · Brussels","CRM migration to AWS S3 and a Databricks Lakehouse: four Bronze and Silver pipelines (projects 01 to 04)."],["01/2024 – 05/2024","JoyDash","Freelance · Data Warehousing, BI & ML","Talend ETL into a PostgreSQL data warehouse, predictive models and Power BI dashboards (project 06)."],["09/2023 – 08/2024","Valeo","Business Analyst (Work-Study Program)","Production reporting and KPI tracking in Looker Studio (project 05)."],["2020 – 2025","ESPRIT","Engineering Degree in Computer Science","Business Intelligence specialization."]]},
+de:{navA:"KI",navP:"Projekte",navE:"Werdegang",navC:"Kontakt",contactMe:"Kontakt aufnehmen",cvBtn:"Lebenslauf herunterladen",pitch:"Ich baue zuverlässige Datenpipelines, von der inkrementellen Ingestion bis zu den Silver-Schichten eines Databricks-Lakehouse, damit Fachbereiche mit sauberen und aktuellen Daten arbeiten.",lLook:"Gesucht",look:"Junior-Data-Engineer-Positionen",lLoc:"Standort",loc:"Frankfurt am Main und Rhein-Main-Gebiet",lStudy:"Studium",lStack:"Kern-Stack",pcount:"06 Projekte",today:"heute",skills:"Kenntnisse",prac:"Arbeitsweise",pracT:"Data Quality, Datenvalidierung, GitHub, GitLab, CI/CD, Agile/Scrum, Confluence, LLM-APIs (Anthropic Claude), Prompt Engineering, Claude Code und KI-gestützte Entwicklung. Tools: SAP, Tribe, CCH Tagetik.",lLang:"Sprachen",langs:"Arabisch (Muttersprache) · Französisch C1 · Englisch C1 · Deutsch B2",lCert:"Zertifikate",copy:"Adresse kopieren",copied:"Adresse kopiert",copyErr:"Kopieren nicht möglich, bitte Adresse markieren",phone:"Telefon",ctx:"Kontext",dec:"Zentrale Entscheidungen",res:"Ergebnisse",stack:"Stack",nb:"Notebook-Replay",nbNote:"Vereinfachter, anonymisierter Code aus den echten Pipelines; Beispielausgaben.",cap:"Blaue Linie: Hauptdatenpfad. Gestrichelt: Nebenflüsse.",wait:"wartet",
+path:[["2025 – 2026","Philipps-Universität Marburg","Master Mathematik und Informatik","Masterstudium in Deutschland."],["04/2025 – 09/2026","Efficy","Data Engineer · Brüssel","CRM-Migration nach AWS S3 und Databricks-Lakehouse: vier Bronze- und Silver-Pipelines (Projekte 01 bis 04)."],["01/2024 – 05/2024","JoyDash","Freelance · Data Warehousing, BI & ML","Talend-ETL in ein PostgreSQL-Data-Warehouse, Prognosemodelle und Power-BI-Dashboards (Projekt 06)."],["09/2023 – 08/2024","Valeo","Business Analyst, Werkstudent","Produktionsreporting und KPI-Tracking mit Looker Studio (Projekt 05)."],["2020 – 2025","ESPRIT","Ingenieurdiplom Informatik","Schwerpunkt Business Intelligence."]]},
+fr:{navA:"IA",navP:"Projets",navE:"Parcours",navC:"Contact",contactMe:"Me contacter",cvBtn:"Télécharger le CV",pitch:"Je conçois des pipelines de données fiables, de l'ingestion incrémentale jusqu'aux couches Silver d'un Lakehouse Databricks, pour que les équipes métier travaillent sur des données propres et à jour.",lLook:"Recherche",look:"Postes de Data Engineer junior",lLoc:"Lieu",loc:"Francfort et région Rhin-Main",lStudy:"Études",lStack:"Stack principale",pcount:"06 projets",today:"aujourd'hui",skills:"Compétences",prac:"Pratiques",pracT:"Data Quality, Data Validation, GitHub, GitLab, CI/CD, Agile/Scrum, Confluence, API LLM (Anthropic Claude), prompt engineering, Claude Code et développement assisté par IA. Outils : SAP, Tribe, CCH Tagetik.",lLang:"Langues",langs:"Arabe (langue maternelle) · Français C1 · Anglais C1 · Allemand B2",lCert:"Certifications",copy:"Copier l'adresse",copied:"Adresse copiée",copyErr:"Copie impossible, sélectionnez l'adresse",phone:"Téléphone",ctx:"Contexte",dec:"Décisions clés",res:"Résultats",stack:"Stack",nb:"Relecture du notebook",nbNote:"Code simplifié et anonymisé à partir des pipelines réels ; sorties d'exemple.",cap:"Trait bleu : chemin principal des données. Pointillés : flux secondaires.",wait:"en attente",
+path:[["2025 – 2026","Philipps-Universität Marburg","Master en mathématiques et informatique","Master en Allemagne."],["04/2025 – 09/2026","Efficy","Data Engineer · Bruxelles","Migration CRM vers AWS S3 et Lakehouse Databricks : quatre pipelines Bronze et Silver (projets 01 à 04)."],["01/2024 – 05/2024","JoyDash","Freelance · Data Warehousing, BI & ML","ETL Talend vers un Data Warehouse PostgreSQL, modèles prédictifs et dashboards Power BI (projet 06)."],["09/2023 – 08/2024","Valeo","Business Analyst en alternance","Reporting de production et suivi des KPI sous Looker Studio (projet 05)."],["2020 – 2025","ESPRIT","Diplôme d'ingénieur en informatique","Spécialité Business Intelligence."]]}
+};
+
+/* ---------------- projects ---------------- */
+const P=[
+{id:"rds-bronze",co:"Efficy",y:"2026",stack:"PySpark · Delta Lake · Unity Catalog · SQL Server",
+t:{en:"RDS to Bronze ingestion with Delta versioning",de:"RDS-zu-Bronze-Ingestion mit Delta-Versionierung",fr:"Ingestion RDS vers Bronze avec versioning Delta"},
+ctx:{en:"The Tribe CRM runs on SQL Server (RDS). Every table had to be copied into the Bronze layer each night without full reloads, absorbing schema changes and keeping a queryable history.",de:"Das Tribe-CRM läuft auf SQL Server (RDS). Alle Tabellen sollten jede Nacht ohne Vollladung in die Bronze-Schicht kopiert werden, inklusive Schemaänderungen und abfragbarer Historie.",fr:"Le CRM Tribe tourne sur SQL Server (RDS). Il fallait copier chaque nuit toutes ses tables dans la couche Bronze sans tout recharger, en absorbant les changements de schéma et en gardant un historique consultable."},
+dec:{en:["A strategy is picked automatically per table: full copy, schema evolution or incremental MERGE.","Window-function deduplication on LastMutationDate before the MERGE, so each ID has exactly one version.","Loose coupling with Silver: an “updated” flag in the tracking file instead of a full reprocess."],de:["Pro Tabelle wird automatisch eine Strategie gewählt: Vollkopie, Schema-Evolution oder inkrementeller MERGE.","Deduplizierung per Window-Funktion auf LastMutationDate vor dem MERGE, damit jede ID genau eine Version hat.","Lose Kopplung zum Silver-Layer: ein Status „updated“ in der Tracking-Datei statt kompletter Neuverarbeitung."],fr:["Une stratégie choisie automatiquement par table : copie complète, évolution de schéma ou MERGE incrémental.","Dédoublonnage par fonction de fenêtre sur LastMutationDate avant le MERGE, pour une seule version par ID.","Couplage léger avec le Silver : un statut « updated » dans le fichier de suivi, plutôt qu'un retraitement complet."]},
+res:[],
+dia:{rows:3,nodes:[["s","Tribe CRM","SQL Server · RDS",0,1,1],["d","Detection","per table",1,1,1],["c","Full copy","new table",2,0],["e","Schema evolution","overwriteSchema",2,1],["m","MERGE","on LastMutationDate",2,2,1],["b","Bronze","versioned Delta",3,1,1],["f","Flag “updated”","triggers Silver",4,1,1]],
+edges:[["s","d",1],["d","c"],["d","e"],["d","m",1],["c","b"],["e","b"],["m","b",1],["b","f",1]]},
+nb:{file:"rds_to_bronze.py",cells:[
+{t:"md",h:"RDS → Bronze · incremental sync",p:"Copies each source table to Bronze with the right strategy, versions the load and flags changed tables for Silver."},
+{t:"py",ms:600,src:`SOURCE  = "crm_source.dbo"
+TARGET  = "bronze.crm"
+EXCLUDE = ["sysdiagrams", "__MigrationHistory", "dtproperties"]
+VERSION = datetime.now().strftime("%Y%m%d_%H%M%S")`,out:`Source      : crm_source.dbo
+Destination : bronze.crm
+Version Tag : 20261114_020004`},
+{t:"py",ms:900,src:`tables = [r.tableName for r in spark.sql(f"SHOW TABLES IN {SOURCE}").collect()]
+to_copy = [t for t in tables if t not in EXCLUDE]
+print(f"Total: {len(tables)} | excluded: {len(tables) - len(to_copy)} | to copy: {len(to_copy)}")`,out:`Total: 9 | excluded: 3 | to copy: 6`},
+{t:"py",ms:2600,src:`# Keep the latest version of each ID, then MERGE
+w = Window.partitionBy("ID").orderBy(F.col("LastMutationDate").desc_nulls_last())
+latest = df.withColumn("rn", F.row_number().over(w)).filter("rn = 1").drop("rn")
+
+(DeltaTable.forName(spark, dest).alias("dest")
+   .merge(latest.alias("src"), "dest.ID = src.ID")
+   .whenMatchedUpdate(condition="src.LastMutationDate <> dest.LastMutationDate", set=cols)
+   .whenNotMatchedInsert(values=cols)
+   .execute())`,out:`[1/6] Company        ✓ MERGED          +12 inserted  ~48 updated
+[2/6] Contact        ✓ MERGED          +31 inserted  ~102 updated
+[3/6] Opportunity    ↳ New columns: ['LeadScoring'] — full overwrite
+                     ✓ SCHEMA-EVOLVED  +3,412 inserted
+[4/6] Activity       ✓ MERGED          +220 inserted  ~15 updated
+[5/6] Project        ⚠ SKIPPED (no LastMutationDate)
+[6/6] Invoice        ✓ COPIED          +1,137 inserted`},
+{t:"py",ms:700,src:`display(results_df.orderBy("status", "table"))`,tbl:{h:["table","status","rows_inserted","rows_updated"],r:[["Activity","✓ MERGED","220","15"],["Company","✓ MERGED","12","48"],["Contact","✓ MERGED","31","102"],["Invoice","✓ COPIED","1137","0"],["Opportunity","✓ SCHEMA-EVOLVED","3412","0"],["Project","⚠ SKIPPED","0","0"]],num:[2,3]}},
+{t:"py",ms:600,src:`update_tracking_excel_status(results, TRACKING_PATH)`,out:`Tables with row-level changes : 5
+✓ 4 row(s) set to 'updated' in Summary sheet
+ℹ 1 newly copied table(s) not yet in Excel (silver pipeline will pick them up as new)`}]}},
+
+{id:"odoo-delta",co:"Efficy",y:"2026",stack:"Python · XML-RPC · PySpark · Delta Lake",
+t:{en:"Odoo to Delta Lake: upsert and soft delete",de:"Odoo nach Delta Lake: Upsert und Soft Delete",fr:"Odoo vers Delta Lake : upsert et soft delete"},
+ctx:{en:"Finance and sales data live in the Odoo ERP. The pipeline extracts them daily through the XML-RPC API, applies new and changed records, and flags deletions without ever erasing history.",de:"Finanz- und Vertriebsdaten liegen im ERP Odoo. Die Pipeline extrahiert sie täglich über die XML-RPC-API, übernimmt neue und geänderte Datensätze und markiert Löschungen, ohne die Historie je zu löschen.",fr:"Les données financières et commerciales vivent dans l'ERP Odoo. Le pipeline les extrait chaque jour par l'API XML-RPC, applique les nouveautés et les modifications, et marque les suppressions sans jamais effacer l'historique."},
+dec:{en:["Incremental on write_date for large tables, full loads for reference data.","Soft delete via anti-join: IDs that disappear from Odoo are flagged is_deleted, nothing is physically removed.","Schema reconciliation before every MERGE to absorb fields added or removed in Odoo."],de:["Inkrementell über write_date für große Tabellen, Vollladung für Stammdaten.","Soft Delete per Anti-Join: aus Odoo verschwundene IDs werden als is_deleted markiert, nichts wird physisch gelöscht.","Schemaabgleich vor jedem MERGE, um in Odoo hinzugefügte oder entfernte Felder abzufangen."],fr:["Incrémental sur write_date pour les tables volumineuses, chargement complet pour les référentiels.","Soft delete par anti-join : les IDs disparus d'Odoo sont marqués is_deleted, rien n'est physiquement supprimé.","Réconciliation du schéma avant chaque MERGE pour absorber les champs ajoutés ou retirés côté Odoo."]},
+res:[["11",{en:"Odoo models synced",de:"synchronisierte Odoo-Modelle",fr:"modèles Odoo synchronisés"}],[{en:"Daily",de:"Täglich",fr:"Quotidien"},{en:"run frequency",de:"Ausführung",fr:"fréquence d'exécution"}]],
+dia:{rows:3,nodes:[["o","Odoo","XML-RPC API",0,1,1],["a","Access check","per model",1,1,1],["x","search_read","write_date ≥ last_sync",2,0,1],["f","Flatten & type","many2one → _id/_name",3,0,1],["r","Reconcile","target schema",4,0,1],["i","Active IDs","full search",2,2],["d","Soft delete","anti-join",3,2],["t","odoo.prod","MERGE upsert",5,1,1]],
+edges:[["o","a",1],["a","x",1],["x","f",1],["f","r",1],["r","t",1],["a","i"],["i","d"],["d","t"]]},
+nb:{file:"odoo_to_delta.py",cells:[
+{t:"md",h:"Odoo → Delta · daily",p:"New records inserted, changed ones updated via write_date, deleted ones flagged is_deleted."},
+{t:"py",ms:700,src:`last_sync = (now - timedelta(days=1)).strftime("%Y-%m-%d %H:%M:%S")
+TABLES = {
+    "res.partner":       {"mode": "incremental"},
+    "account.move":      {"mode": "incremental", "domain": [["state", "!=", "draft"]]},
+    "account.move.line": {"mode": "incremental"},
+    "account.account":   {"mode": "full"},
+    # … 7 more models
+}`,out:`Connected to Odoo — UID: 42`},
+{t:"py",ms:1000,src:`# Deletions: IDs active in Delta but gone from Odoo
+gone = (spark.table(target).filter("is_deleted = false").select("id")
+          .join(odoo_ids_df, on="id", how="left_anti"))
+(DeltaTable.forName(spark, target).alias("t")
+   .merge(gone.alias("s"), "t.id = s.id")
+   .whenMatchedUpdate(set={"is_deleted": F.lit(True),
+                           "deleted_at": F.current_timestamp()})
+   .execute())`,out:``},
+{t:"py",ms:2400,src:`for model, config in TABLES.items():
+    extract_and_load(model, config["fields"], config["mode"], config.get("domain"))`,out:`--- res.partner ---
+  Odoo active IDs: 4812 | Changed records: 37
+  Soft deleted: 3 records
+  Upserted 37 records [insert/update]
+--- account.move ---
+  Odoo active IDs: 18230 | Changed records: 126
+  No deletions detected
+  Schema reconcile — adding nulls for: ['narration']
+  Upserted 126 records [insert/update]
+--- account.account ---
+  Odoo active IDs: 512 | Changed records: 512
+  Upserted 512 records [insert/update]
+--- sale.order ---
+  SKIPPED — no access to 'sale.order'`},
+{t:"py",ms:800,src:`display(final_counts)`,tbl:{h:["table","total","active","deleted","last run"],r:[["res_partner","4 851","4 812","39","2026-11-14 02:31"],["account_move","18 244","18 230","14","2026-11-14 02:33"],["account_account","512","512","0","2026-11-14 02:34"]],num:[1,2,3]}}]}},
+
+{id:"tribe-silver",co:"Efficy",y:"2026",stack:"PySpark · Delta Lake · S3 Parquet · Claude API",
+t:{en:"Tribe Silver: data catalog and LLM-assisted renaming",de:"Tribe Silver: Datenkatalog und LLM-gestützte Umbenennung",fr:"Tribe Silver : catalogue de données et renommage par LLM"},
+ctx:{en:"Tribe's Bronze tables are named by UUID, with fields in Dutch. This pipeline makes them readable and usable: labels joined in, names in English, data cleaned and keys hashed.",de:"Die Bronze-Tabellen von Tribe sind nach UUIDs benannt, die Felder auf Niederländisch. Diese Pipeline macht sie les- und nutzbar: Labels angejoint, Namen auf Englisch, Daten bereinigt, Schlüssel gehasht.",fr:"Les tables Bronze du CRM Tribe sont nommées par UUID, avec des champs en néerlandais. Ce pipeline les rend lisibles et exploitables : libellés joints, noms en anglais, données nettoyées et clés hachées."},
+dec:{en:["The data catalog is the source of truth for renaming UUID tables and columns, with manual overrides.","The LLM only translates and shortens names (max 5 words), with caching and fallback to the original name.","Spark lineage is cut with temp views so dozens of joins still run on serverless."],de:["Der Datenkatalog ist die Single Source of Truth für die Umbenennung von UUID-Tabellen und -Spalten, ergänzt um manuelle Overrides.","Das LLM übersetzt und kürzt nur Namen (max. 5 Wörter), mit Cache und Fallback auf den Originalnamen.","Der Spark-Lineage wird über Temp Views gekappt, damit auch Dutzende Joins serverless laufen."],fr:["Le catalogue de données est la source de vérité pour renommer tables et colonnes UUID, avec des overrides manuels.","Le LLM se limite à traduire et raccourcir les noms (5 mots max), avec cache et repli sur le nom d'origine.","Lignage Spark coupé par vues temporaires pour tenir en serverless malgré des dizaines de joins."]},
+res:[],
+dia:{rows:3,nodes:[["b","Bronze Tribe","new or updated tables",0,1,1],["cat","Catalog","mapping file",1,0],["j","Join","dropdown lists",1,1,1],["r","Rename","UUID → names",2,1,1],["l","LLM","NL → EN",3,0],["n","Clean","dates · amounts · countries",3,1,1],["h","Hash PKs","MD5 → 38 digits",4,1,1],["o","Silver","Delta + S3 Parquet",5,1,1],["k","Tracking","6-sheet Excel",5,2]],
+edges:[["b","j",1],["cat","j"],["cat","r"],["j","r",1],["r","l"],["l","n"],["r","n",1],["n","h",1],["h","o",1],["o","k"]]},
+nb:{file:"tribe_silver.py",cells:[
+{t:"md",h:"Tribe · Bronze → Silver",p:"Dropdown joins, catalog-based renaming, name translation, cleaning and key hashing."},
+{t:"py",ms:900,src:`table_uuid_mapping, field_list = build_uuid_mapping(df_catalog)
+dropdown_catalog = {row.Field_Name: row.Data_Type for row in one_to_one_rows}`,out:`  Built 214 table UUID mappings
+  Built 1,386 field mappings
+✅ Dropdown catalog: 97 entries (keyed by field_name)`},
+{t:"py",ms:1400,src:`dd = dd.select(F.col("ID").alias("_join_id"), F.col("_Name").alias(name_col))
+df = df.join(dd, F.col(id_col) == dd["_join_id"], "left").drop("_join_id")`,out:`  [2] JOINs: 4 done | 11 no-catalog | 0 missing | 0 no-_Name`},
+{t:"py",ms:1800,src:`new_name = translate_and_resume(conventional)   # LLM + cache
+df = df.withColumnRenamed(old_col, new_col)`,out:`  [3] 'Entity_9c746d6f…_F_2e68b646…' -> 'SalesOpportunity_F_LostReason'
+  'VerkoopkansSdrLostReden'  -> 'SalesOpportunitySdrLostReason'
+  'FactuurMethode'           -> 'InvoiceMethod'
+  'MarketingActieFase'       -> 'MarketingActionPhase'
+  [4] 23 col(s) renamed`},
+{t:"py",ms:1500,src:`FORMATS = ["yyyy-MM-dd HH:mm:ss.SSS", "yyyy-MM-dd HH:mm:ss",
+           "yyyy-MM-dd", "dd/MM/yyyy", "dd-MM-yyyy"]
+parsed = F.coalesce(*[F.try_to_timestamp(norm, F.lit(f)) for f in FORMATS])
+df, pk_cols = apply_pk_hashing(df)`,out:`  [5] 3,904 rows after dedup
+       dates=['CreatedOn', 'CloseDate'] | currency=['Amount'] | countries=['Country'] | pk_hashed=['ID', 'ID_Company']`},
+{t:"py",ms:900,src:`df.write.format("delta").mode("overwrite").saveAsTable(silver_table)`,out:`  [6a] S3 saved   (4.2s)
+  [6b] Delta saved (3.1s)
+  ✅  SalesOpportunity_F_LostReason  [SUCCESS]`}]}},
+
+{id:"maxo-silver",co:"Efficy",y:"2025",stack:"PySpark · Spark SQL · Delta Lake",
+t:{en:"MAXO Silver: virtual fields from SQL Server to Spark SQL",de:"MAXO Silver: virtuelle Felder von SQL Server nach Spark SQL",fr:"MAXO Silver : champs virtuels SQL Server vers Spark SQL"},
+ctx:{en:"In the MAXO application some fields don't exist in the database: they are computed at display time by SQL Server formulas. To get them into Silver, the pipeline reads those formulas from system tables and replays them in Spark SQL.",de:"In der MAXO-Anwendung existieren manche Felder nicht in der Datenbank, sondern werden zur Anzeige per SQL-Server-Formel berechnet. Um sie in Silver verfügbar zu machen, liest die Pipeline diese Formeln aus den Systemtabellen und führt sie in Spark SQL aus.",fr:"Dans l'application MAXO, certains champs n'existent pas en base : ils sont calculés à l'affichage par des formules SQL Server. Pour les retrouver en Silver, le pipeline lit ces formules dans les tables système et les rejoue en Spark SQL."},
+dec:{en:["Computed fields are read back from application metadata, not re-coded by hand.","Rule-based SQL Server → Spark SQL conversion: brackets, GETDATE(), TOP(n).","Preview mode: writes stay disabled until results are validated."],de:["Berechnete Felder werden aus den Metadaten der Anwendung gelesen, nicht von Hand nachgebaut.","Regelbasierte Konvertierung SQL Server → Spark SQL: eckige Klammern, GETDATE(), TOP(n).","Preview-Modus: Schreibzugriffe bleiben deaktiviert, bis die Ergebnisse validiert sind."],fr:["Les champs calculés sont relus depuis les métadonnées de l'application, pas recodés à la main.","Conversion SQL Server → Spark SQL par règles : crochets, GETDATE(), TOP(n).","Mode aperçu : l'écriture reste désactivée tant que les résultats ne sont pas validés."]},
+res:[],
+dia:{rows:3,nodes:[["b","Bronze MAXO","tables, no views",0,1,1],["n","Names","U_ prefix removed",1,1,1],["s","System tables","SysField · SysInlineSql",1,2],["v","Virtual fields","SQL Server → Spark SQL",2,1,1],["c","Normalise","dates · amounts · countries",3,1,1],["h","Hash *Key","hashed keys",4,1,1],["o","Silver MAXO","Delta + tracking",5,1,1]],
+edges:[["b","n",1],["n","v",1],["s","v"],["v","c",1],["c","h",1],["h","o",1]]},
+nb:{file:"maxo_pipeline.py",cells:[
+{t:"md",h:"MAXO · Bronze → Silver",p:"Clean names, virtual fields recomputed from metadata, normalisation and key hashing."},
+{t:"sql",ms:900,src:`SELECT *
+FROM SysField
+INNER JOIN SysInlineSql ON sfldLookupAssociate = ssqlName
+WHERE sfldktable = :table_key
+ORDER BY sfldname`,out:`  [VF] 3 virtual field(s) found for 'U_Contract' (stblKey=118)`},
+{t:"py",ms:1500,src:`sql = formula.split("//Oracle")[0].replace("SQLServer :", "").strip()
+sql = re.sub(r"\\[(\\w+)\\]", r"\\1", sql)                          # [Table] -> Table
+sql = re.sub(r"\\bGETDATE\\s*\\(\\s*\\)", "CURRENT_TIMESTAMP()", sql, flags=re.I)
+value = spark.sql(sql.replace("<#PARAM>", f"'{field_key}'")).first()[0]
+df = df.withColumn(field_name, F.lit(value))`,out:`       ✅ 'ActiveLines' = 14
+       ✅ 'DaysToRenewal' = 63
+       ⚠  'LastInvoiceRef' FAILED: [UNRESOLVED_ROUTINE] dbo.fnLastRef`},
+{t:"py",ms:1200,src:`df, date_cols     = clean_dates(df)
+df, currency_cols = clean_currency(df)
+df, country_cols  = clean_countries(df)
+df, pk_cols       = apply_pk_hashing(df)`,out:`  [3] 2,318 rows after dedup
+       dates=none | currency=['AmountExclVat'] | countries=['Country'] | pk_hashed=['ContractKey', 'CompanyKey']`},
+{t:"py",ms:600,src:`save_status = "PREVIEW_ONLY"   # Silver write enabled after validation`,out:`  ❌  U_Contract -> Contract  [PREVIEW_ONLY]`}]}},
+
+{id:"valeo-kpi",co:"Valeo",y:"2023 – 2024",stack:"Looker Studio · Google Sheets",
+t:{en:"Production KPI reporting",de:"KPI-Reporting für die Produktion",fr:"Reporting KPI de production"},
+ctx:{en:"In automotive production, every scrapped part and every kilo of material has a direct cost. The goal: reliable KPIs defined with the teams, and dashboards they actually use.",de:"In der Automobilproduktion hat jedes Ausschussteil und jedes Kilo Material direkte Kosten. Ziel: verlässliche, mit den Teams definierte KPIs und Dashboards, die wirklich genutzt werden.",fr:"En production automobile, chaque rebut et chaque kilo de matière a un coût direct. L'objectif : des indicateurs fiables, définis avec les équipes, et des dashboards qu'elles consultent vraiment."},
+dec:{en:["KPIs defined with production and engineering before any dashboard was built.","Automated collection in Google Sheets to make the source reliable and remove double entry.","Datasets prepared and checked before the dashboard, so the gaps shown are real gaps."],de:["KPIs gemeinsam mit Produktion und Engineering definiert, bevor Dashboards entstanden.","Automatisierte Erfassung in Google Sheets für eine verlässliche Quelle ohne Doppeleingaben.","Datensätze vor dem Dashboard aufbereitet und geprüft, damit angezeigte Abweichungen echte Abweichungen sind."],fr:["Indicateurs définis avec la production et l'ingénierie avant de construire les tableaux de bord.","Collecte automatisée dans Google Sheets pour fiabiliser la source et supprimer les saisies en double.","Datasets préparés et contrôlés avant le dashboard, pour que les écarts affichés soient de vrais écarts."]},
+res:[["3",{en:"KPIs tracked: scrap, material, labour",de:"KPIs: Ausschuss, Material, Personal",fr:"KPI suivis : rebut, matière, main-d'œuvre"}]],
+dia:{rows:2,nodes:[["p","Production","shop-floor data",0,0,1],["g","Google Sheets","automated collection",1,0,1],["q","KPI datasets","quality checks",2,0,1],["l","Looker Studio","dashboards",3,0,1],["u","Teams","production · engineering",4,0,1],["a","Analysis","trends · anomalies",3,1]],
+edges:[["p","g",1],["g","q",1],["q","l",1],["l","u",1],["q","a"],["a","u"]]}},
+
+{id:"joydash-dwh",co:"JoyDash",y:"2024",stack:"Talend · PostgreSQL · SQL · Python · R · Power BI",
+t:{en:"PostgreSQL data warehouse and predictive models",de:"PostgreSQL-Data-Warehouse und Prognosemodelle",fr:"Data Warehouse PostgreSQL et modèles prédictifs"},
+ctx:{en:"Freelance engagement: build the whole data chain, from raw sources to dashboards and predictive models, with clean, reusable datasets.",de:"Freelance-Projekt: die gesamte Datenkette aufbauen, von den Rohquellen bis zu Dashboards und Prognosemodellen, mit sauberen, wiederverwendbaren Datensätzen.",fr:"Mission freelance : construire toute la chaîne de données, des sources brutes jusqu'aux tableaux de bord et aux modèles prédictifs, avec des datasets propres et réutilisables."},
+dec:{en:["Quality checks before loading: nothing enters the warehouse unvalidated.","Warehouse structured as reusable datasets shared by reporting, analytics and ML.","Power BI exposes KPIs and model outputs, so the business reads both in one place."],de:["Qualitätsprüfungen vor dem Laden: nichts gelangt ungeprüft ins Warehouse.","Warehouse als wiederverwendbare Datensätze für Reporting, Analytics und ML strukturiert.","Power BI zeigt KPIs und Modellergebnisse an einem Ort für den Fachbereich."],fr:["Contrôles qualité avant chargement : rien n'entre dans l'entrepôt sans avoir été validé.","Entrepôt structuré en datasets réutilisables, communs au reporting, à l'analytics et au Machine Learning.","Power BI expose les KPI et aussi les sorties des modèles, pour que le métier les lise au même endroit."]},
+res:[],
+dia:{rows:2,nodes:[["s","Sources","raw data",0,0,1],["t","Talend","ETL · cleaning",1,0,1],["q","Data Quality","checks",2,0,1],["w","PostgreSQL","data warehouse",3,0,1],["b","Power BI","KPIs · trends",4,0,1],["e","EDA · features","Python · Pandas · R",4,1],["m","Models","predictive",5,1]],
+edges:[["s","t",1],["t","q",1],["q","w",1],["w","b",1],["w","e"],["e","m"],["m","b"]]}}
+];
+
+let L="en";
+try{const s=localStorage.getItem("ffm-lang");if(UI[s])L=s}catch(e){}
+const T=k=>UI[L][k];
+const tr=v=>typeof v=="object"?v[L]:v;
+
+/* ---------------- diagram ---------------- */
+function diagram(d,compact){
+const cols=Math.max(...d.nodes.map(n=>n[3]))+1,W=1000,NW=Math.min(158,(W-40)/cols-22),NH=56,GY=104,H=d.rows*GY+24;
+const gx=(W-40)/cols,pos={};
+d.nodes.forEach(n=>{pos[n[0]]=[20+gx*n[3]+gx/2,12+GY*n[4]+GY/2]});
+const main=new Set(d.nodes.filter(n=>n[5]).map(n=>n[0]));
+const sfx=compact?"c":"";
+let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Architecture"><defs>${[["b","#1F3BFF"],["k","#111"]].map(([k,c])=>`<marker id="ar${k}${sfx}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}</defs>`;
+d.edges.forEach(([a,b,m])=>{const [x1,y1]=pos[a],[x2,y2]=pos[b];let p;
+if(Math.abs(x1-x2)<1){const s=y2>y1?1:-1;p=`M${x1} ${y1+s*NH/2} L${x2} ${y2-s*(NH/2+2)}`}
+else{const sx=x1+(x2>x1?NW/2:-NW/2),ex=x2-(x2>x1?NW/2+2:-NW/2-2),mx=(sx+ex)/2;p=`M${sx} ${y1} C${mx} ${y1},${mx} ${y2},${ex} ${y2}`}
+o+=`<path d="${p}" fill="none" stroke="${m?"#1F3BFF":"#111"}" stroke-width="${m?2.2:1.2}" ${m?"":'stroke-dasharray="4 4"'} marker-end="url(#ar${m?"b":"k"}${sfx})"/>`});
+d.nodes.forEach(([id,l,s,c,r])=>{const [x,y]=pos[id],m=main.has(id);
+o+=`<rect x="${x-NW/2}" y="${y-NH/2}" width="${NW}" height="${NH}" fill="#fff" stroke="${m?"#1F3BFF":"#111"}" stroke-width="${m?2:1.2}"/>`;
+o+=`<text x="${x}" y="${y-3}" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="600" font-size="15" fill="#111">${esc(l)}</text>`;
+if(!compact)o+=`<text x="${x}" y="${y+16}" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#6B6B6B">${esc(s)}</text>`});
+return o+"</svg>"}
+
+/* ---------------- syntax colouring ---------------- */
+const KW=/\b(def|return|for|in|if|else|import|from|as|not|and|or|True|False|None|SELECT|FROM|INNER|JOIN|ON|WHERE|ORDER|BY)\b/g;
+function hl(src){return src.split("\n").map(line=>{const m=line.match(/(^|\s)#\s/);const i=m?m.index+m[1].length:-1;const code=i>=0?line.slice(0,i):line,com=i>=0?line.slice(i):"";
+return code.split(/("[^"]*"|'[^']*')/).map((t,k)=>k%2?`<span class="s">${esc(t)}</span>`:esc(t).replace(KW,'<span class="k">$1</span>')).join("")+(com?`<span class="c">${esc(com)}</span>`:"")}).join("\n")}
+
+/* ---------------- notebook ---------------- */
+function tableHTML(t){return `<div class="tw"><table><thead><tr>${t.h.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map((v,i)=>`<td class="${t.num&&t.num.includes(i)?"r":""}">${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+function nbHTML(nb,pi){let n=0;return `<div class="nbh"><h3>${esc(T("nb"))}</h3></div><div class="nbbox"><div class="nbbar"><span><span class="fn">${esc(nb.file)}</span> <span class="meta">· Python · Serverless</span></span><button class="run" type="button" data-run="${pi}">Run all</button></div>${nb.cells.map((c,ci)=>{
+if(c.t=="md")return `<div class="cell" data-c="${ci}"><div class="gut"><span>md</span></div><div class="src md"><h4>${esc(c.h)}</h4><p>${esc(c.p)}</p></div></div>`;
+n++;return `<div class="cell" data-c="${ci}"><div class="gut"><span>Cmd ${n}</span><span class="st">✓ ${(c.ms/1000).toFixed(1)} s</span></div><div><div class="src"><span class="lang">${c.t=="sql"?"SQL":"Python"}</span><pre>${hl(c.src)}</pre></div><div class="out">${c.tbl?tableHTML(c.tbl):esc(c.out||"")}</div></div></div>`}).join("")}</div><p class="nbnote">${esc(T("nbNote"))}</p>`}
+async function runNb(pi,btn){const nb=P[pi].nb,box=btn.closest(".nbbox");btn.disabled=true;
+const cells=[...box.querySelectorAll(".cell")];
+cells.forEach((el,ci)=>{const c=nb.cells[ci];if(c.t=="md")return;el.classList.add("pending");el.querySelector(".out").innerHTML="";el.querySelector(".st").textContent=T("wait")});
+for(let ci=0;ci<cells.length;ci++){const c=nb.cells[ci],el=cells[ci];if(c.t=="md")continue;
+if(!el.isConnected)break;
+el.classList.remove("pending");el.classList.add("running");const st=el.querySelector(".st"),out=el.querySelector(".out");st.innerHTML='<span class="spin"></span>';
+const t0=performance.now();
+if(c.tbl){await sleep(c.ms);out.innerHTML=tableHTML(c.tbl)}
+else{const lines=(c.out||"").split("\n").filter((l,i,a)=>a.length>1||l);const step=c.ms/Math.max(1,lines.length);for(const l of lines){await sleep(step);out.textContent+=(out.textContent?"\n":"")+l}if(!lines.length)await sleep(c.ms)}
+el.classList.remove("running");st.textContent=`✓ ${(still?c.ms/1000:(performance.now()-t0)/1000).toFixed(1)} s`}
+btn.disabled=false}
+
+/* ---------------- render ---------------- */
+const list=document.getElementById("plist");
+const toggle=(art,open)=>{art.classList.toggle("on",open);art.querySelector(".row").setAttribute("aria-expanded",String(open));art.querySelector(".sheet").inert=!open};
+function render(){
+document.documentElement.lang=L;
+document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=T(el.dataset.i)});
+document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l==L)));
+document.getElementById("pathList").innerHTML=T("path").map(([d,o,r,p])=>`<li><span class="d">${esc(d)}</span><div><b>${esc(o)}</b><em>${esc(r)}</em></div><p>${esc(p)}</p></li>`).join("");
+const open=new Set([...list.querySelectorAll(".proj.on")].map(a=>a.id));
+list.innerHTML=P.map((p,i)=>`<article class="proj" id="${p.id}"><button class="row" type="button" aria-expanded="false" aria-controls="sh-${p.id}" data-n="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t">${esc(tr(p.t))}</span><span class="c">${esc(p.co)}</span><span class="y">${esc(p.y)}</span><span class="pm" aria-hidden="true"></span></button>
+<div class="sheet" id="sh-${p.id}" role="region" aria-label="${esc(tr(p.t))}"><div><div class="inner">
+<div class="side"><div><h3>${esc(T("ctx"))}</h3><p>${esc(tr(p.ctx))}</p></div><div><h3>${esc(T("dec"))}</h3><ol class="dec">${tr(p.dec).map(d=>`<li>${esc(d)}</li>`).join("")}</ol></div>${p.res.length?`<div><h3>${esc(T("res"))}</h3><div class="res">${p.res.map(([b,s])=>`<div><b>${esc(tr(b))}</b><span>${esc(tr(s))}</span></div>`).join("")}</div></div>`:""}<div><h3>${esc(T("stack"))}</h3><p class="stack">${esc(p.stack)}</p></div></div>
+<figure class="dia" style="margin:0"><div class="dscroll">${diagram(p.dia)}</div><figcaption>${esc(T("cap"))}</figcaption></figure>
+${p.nb?`<div class="nb">${nbHTML(p.nb,i)}</div>`:""}
+</div></div></div></article>`).join("");
+list.querySelectorAll(".proj").forEach(a=>toggle(a,open.has(a.id)));
+window.__renderAI&&window.__renderAI(L);
+}
+render();
+
+/* ---------------- liens CV et GitHub ----------------
+   À compléter : tant qu'une valeur est vide, le lien correspondant reste masqué.
+   ex. cv:"cv-mohamed-belhout.pdf" (fichier posé à côté d'index.html), github:"https://github.com/…" */
+const LINKS={cv:"",github:"https://github.com/belhoutmohamedmoetez-ship-it"};
+document.querySelectorAll("[data-cv]").forEach(a=>{if(LINKS.cv){a.href=LINKS.cv;a.hidden=false}});
+document.querySelectorAll("[data-gh]").forEach(p=>{if(LINKS.github){const a=p.querySelector("a");a.href=LINKS.github;a.textContent=LINKS.github.replace(/^https?:\/\/(www\.)?/,"");p.hidden=false}});
+
+document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b||b.dataset.l==L)return;L=b.dataset.l;try{localStorage.setItem("ffm-lang",L)}catch(err){}render()});
+
+list.addEventListener("click",e=>{const r=e.target.closest(".row");if(r){const a=r.closest(".proj");toggle(a,!a.classList.contains("on"));hidePeek();return}
+const b=e.target.closest("[data-run]");if(b&&!b.disabled)runNb(+b.dataset.run,b)});
+
+/* ---------------- hover preview ---------------- */
+const peek=document.getElementById("peek");
+function hidePeek(){peek.classList.remove("show")}
+if(fine){let cur=-1;
+list.addEventListener("mousemove",e=>{const r=e.target.closest(".row");if(!r||r.closest(".proj").classList.contains("on")){hidePeek();cur=-1;return}
+const i=+r.dataset.n;if(i!==cur){peek.innerHTML=diagram(P[i].dia,true);cur=i}
+const x=Math.min(e.clientX+28,innerWidth-380),y=Math.min(e.clientY+20,innerHeight-peek.offsetHeight-12);
+peek.style.transform=`translate(${x}px,${y}px)`;peek.classList.add("show")});
+list.addEventListener("mouseleave",()=>{hidePeek();cur=-1})}
+
+/* ---------------- deep link ---------------- */
+const openHash=()=>{const h=location.hash.slice(1),a=h&&document.getElementById(h);if(a&&a.classList.contains("proj")){toggle(a,true);a.scrollIntoView()}};
+addEventListener("hashchange",openHash);openHash();
+
+/* ---------------- copy e-mail ---------------- */
+const cb=document.getElementById("copyMail");
+cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("belhoutapplications@gmail.com");cb.textContent=T("copied")}catch(err){cb.textContent=T("copyErr")}setTimeout(()=>{cb.textContent=T("copy")},2000)});
+}
+</script>
+</body>
+</html>
