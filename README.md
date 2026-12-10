@@ -2,7 +2,7 @@
 
 Data Engineer : pipelines de données, Lakehouse Databricks et agents IA.
 
-- **Paris** (français) : https://belhout-data-ai.github.io/paris/
+- **Paris** (français · English) : https://belhout-data-ai.github.io/paris/
 - **Frankfurt** (English · Deutsch · français) : https://belhout-data-ai.github.io/frankfurt/
 
 Sites statiques en HTML, CSS et JavaScript sans framework, un seul fichier par version.

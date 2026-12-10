@@ -162,26 +162,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 @media(max-width:600px){body{font-size:16px}.row{grid-template-columns:2.4em minmax(0,1fr) 1.6em;gap:10px;padding:20px 0}.row .y{display:none}.path li{grid-template-columns:minmax(0,1fr)}.path p{grid-column:auto}.cols{grid-template-columns:minmax(0,1fr)}.lines div{grid-template-columns:minmax(0,1fr);gap:2px}.crow{grid-template-columns:auto minmax(0,1fr)}.crow>div:last-child{grid-column:1/-1}header.top nav{gap:16px}.cell{grid-template-columns:3.6em minmax(0,1fr)}.src pre{padding-right:14px;padding-top:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet,.row .t,.row .pm::before,.row .pm::after,.peek{transition:none}.spin{animation:none}}
 </style>
+<style>
+.langs{display:flex;gap:2px;border:1px solid var(--line);padding:2px}
+.langs button{all:unset;cursor:pointer;font:600 13px Inter;padding:6px 9px;color:var(--mute);min-width:24px;text-align:center}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.langs button:focus-visible{outline:2px solid var(--acc)}
+.hr{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+@media(max-width:600px){header.top b{display:none}header.top .wrap{justify-content:flex-end}.hr{gap:8px;flex-wrap:nowrap}header.top nav{gap:10px}header.top nav a{font-size:13.5px}.langs button{padding:6px 6px}.nsk{display:none}}
+</style>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>Mohamed Belhout</b><nav><a href="#projets">Projets</a><a href="#ai">IA</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav></div></header>
+<header class="top"><div class="wrap"><b>Mohamed Belhout</b><div class="hr"><nav><a href="#projets" data-i="navP"></a><a href="#ai" data-i="navA"></a><a href="#parcours" data-i="navE"></a><a href="#competences" class="nsk" data-i="skills"></a><a href="#contact" data-i="navC"></a></nav><div class="langs" role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div></div></div></header>
 
 <main>
 <section class="wrap open">
-<div class="hrow"><h1>Mohamed Belhout<span>Data Engineer.</span></h1><div class="p3d"><div class="p3d-in"><div class="p3d-bg"></div><img class="p3d-me" src="photo-3d.webp" alt="Portrait de Mohamed Moetez Belhout" width="640" height="800"></div></div></div>
+<div class="hrow"><h1>Mohamed Belhout<span>Data Engineer.</span></h1><div class="p3d"><div class="p3d-in"><div class="p3d-bg"></div><img class="p3d-me" src="photo-3d.webp" alt="Mohamed Moetez Belhout" width="640" height="800"></div></div></div>
 <div class="openrow">
-<p class="pitch">Je conçois des pipelines de données fiables, de l'ingestion incrémentale jusqu'aux couches Silver d'un Lakehouse Databricks, pour que les équipes métier travaillent sur des données propres et à jour.</p>
+<p class="pitch" data-i="pitch"></p>
 <div class="avail">
-<div><span class="lbl">Disponibilité</span><b><span class="dot"></span>Alternance à Paris, 2026 – 2027</b></div>
-<div><span class="lbl">Rythme</span><b>1 semaine à l'EFREI, 2 semaines en entreprise</b></div>
-<div><span class="lbl">Stack principale</span><b>Databricks, PySpark, Delta Lake, SQL, AWS S3</b></div>
-<div class="cta"><a class="btn" href="#contact">Me contacter</a><a class="btn ghost" data-cv hidden target="_blank" rel="noopener">Télécharger le CV</a></div>
+<div><span class="lbl" data-i="lAvail"></span><b><span class="dot"></span><span data-i="avail"></span></b></div>
+<div><span class="lbl" data-i="lRhythm"></span><b data-i="rhythm"></b></div>
+<div><span class="lbl" data-i="lStack"></span><b>Databricks, PySpark, Delta Lake, SQL, AWS S3</b></div>
+<div class="cta"><a class="btn" href="#contact" data-i="contactMe"></a><a class="btn ghost" data-cv hidden target="_blank" rel="noopener" data-i="cvBtn"></a></div>
 </div>
 </div>
 </section>
 
 <section class="wrap blk" id="projets">
-<div class="shead"><h2>Projets</h2><span id="pcount"></span></div>
+<div class="shead"><h2 data-i="navP"></h2><span data-i="pcount"></span></div>
 <div id="plist"></div>
 </section>
 
@@ -275,36 +283,30 @@ build(document.documentElement.lang);
 </script>
 
 <section class="wrap blk" id="parcours">
-<div class="shead"><h2>Parcours</h2><span>2020 – 2027</span></div>
-<ol class="path">
-<li><span class="d">2026 – 2027</span><div><b>EFREI Paris</b><em>Mastère Spécialisé® Data and Generative AI Engineering</em></div><p>Formation en alternance.</p></li>
-<li><span class="d">04/2025 – 09/2026</span><div><b>Efficy</b><em>Data Engineer · Bruxelles</em></div><p>Migration CRM vers AWS S3 et Lakehouse Databricks : quatre pipelines Bronze et Silver (projets 01 à 04).</p></li>
-<li><span class="d">01/2024 – 05/2024</span><div><b>JoyDash</b><em>Freelance · Data Warehousing, BI &amp; ML</em></div><p>ETL Talend vers un Data Warehouse PostgreSQL, modèles prédictifs et dashboards Power BI (projet 06).</p></li>
-<li><span class="d">09/2023 – 08/2024</span><div><b>Valeo</b><em>Business Analyst en alternance</em></div><p>Reporting de production et suivi des KPI sous Looker Studio (projet 05).</p></li>
-<li><span class="d">2020 – 2025</span><div><b>ESPRIT</b><em>Diplôme d'ingénieur en informatique</em></div><p>Spécialité Business Intelligence.</p></li>
-</ol>
+<div class="shead"><h2 data-i="navE"></h2><span>2020 – 2027</span></div>
+<ol class="path" id="pathList"></ol>
 </section>
 
 <section class="wrap blk" id="competences">
-<div class="shead"><h2>Compétences</h2></div>
+<div class="shead"><h2 data-i="skills"></h2></div>
 <div class="cols">
-<div><h3>Data Engineering</h3><p>Databricks, PySpark, Delta Lake, AWS S3, pipelines ETL/ELT, Lakehouse, Parquet, Talend, SQL, PostgreSQL, Data Warehousing, Data Modelling.</p></div>
-<div><h3>BI &amp; Reporting</h3><p>Power BI, Looker Studio, reporting KPI, développement de dashboards, Data Visualization, Excel, Google Sheets. Python, Pandas, NumPy, R, Java.</p></div>
-<div><h3>Pratiques</h3><p>Data Quality, Data Validation, GitHub, GitLab, CI/CD, Agile/Scrum, Confluence, API LLM (Anthropic Claude), prompt engineering, Claude Code et développement assisté par IA. Outils : SAP, Tribe, CCH Tagetik.</p></div>
+<div><h3>Data Engineering</h3><p data-i="deT"></p></div>
+<div><h3>BI &amp; Reporting</h3><p data-i="biT"></p></div>
+<div><h3 data-i="prac"></h3><p data-i="pracT"></p></div>
 </div>
 <div class="lines">
-<div><span class="lbl">Langues</span><span>Arabe (langue maternelle) · Français C1 · Anglais C1 · Allemand B1</span></div>
-<div><span class="lbl">Certifications</span><span>Microsoft Azure Fundamentals · DevOps · SDG Certification</span></div>
+<div><span class="lbl" data-i="lLang"></span><span data-i="langs"></span></div>
+<div><span class="lbl" data-i="lCert"></span><span>Microsoft Azure Fundamentals · DevOps · SDG Certification</span></div>
 </div>
 </section>
 
 <section class="wrap contact" id="contact">
-<span class="lbl">Contact</span>
-<div class="mail"><a class="addr" href="mailto:belhoutapplications@gmail.com">belhoutapplications@gmail.com</a><button class="copy" type="button" id="copyMail">Copier l'adresse</button><a class="copy" data-cv hidden target="_blank" rel="noopener">Télécharger le CV</a></div>
+<span class="lbl" data-i="navC"></span>
+<div class="mail"><a class="addr" href="mailto:belhoutapplications@gmail.com">belhoutapplications@gmail.com</a><button class="copy" type="button" id="copyMail" data-i="copy"></button><a class="copy" data-cv hidden target="_blank" rel="noopener" data-i="cvBtn"></a></div>
 <div class="crow">
 <img src="photo.jpg" alt="" width="96" height="120">
 <div><span class="lbl">LinkedIn</span><br><a href="https://www.linkedin.com/in/moetez-belhout">linkedin.com/in/moetez-belhout</a><p class="gh" data-gh hidden><span class="lbl">GitHub</span><br><a href=""></a></p></div>
-<div><span class="lbl">Téléphone</span><br><b style="font-weight:500">+49 174 5483862</b></div>
+<div><span class="lbl" data-i="phone"></span><br><b style="font-weight:500">+49 174 5483862</b></div>
 </div>
 </section>
 </main>
@@ -636,188 +638,112 @@ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
 const sleep=ms=>new Promise(r=>setTimeout(r,still?0:ms));
 
-/* ---------------- données des projets ---------------- */
+/* ---------------- interface text ---------------- */
+const UI={
+fr:{"navA":"IA","navP":"Projets","navE":"Parcours","navC":"Contact","contactMe":"Me contacter","cvBtn":"Télécharger le CV","pitch":"Je conçois des pipelines de données fiables, de l'ingestion incrémentale jusqu'aux couches Silver d'un Lakehouse Databricks, pour que les équipes métier travaillent sur des données propres et à jour.","lStack":"Stack principale","pcount":"06 projets","today":"aujourd'hui","skills":"Compétences","prac":"Pratiques","pracT":"Data Quality, Data Validation, GitHub, GitLab, CI/CD, Agile/Scrum, Confluence, API LLM (Anthropic Claude), prompt engineering, Claude Code et développement assisté par IA. Outils : SAP, Tribe, CCH Tagetik.","lLang":"Langues","langs":"Arabe (langue maternelle) · Français C1 · Anglais C1 · Allemand B1","lCert":"Certifications","copy":"Copier l'adresse","copied":"Adresse copiée","copyErr":"Copie impossible, sélectionnez l'adresse","phone":"Téléphone","ctx":"Contexte","dec":"Décisions clés","res":"Résultats","stack":"Stack","nb":"Relecture du notebook","nbNote":"Code simplifié et anonymisé à partir des pipelines réels ; sorties d'exemple.","cap":"Trait bleu : chemin principal des données. Pointillés : flux secondaires.","wait":"en attente","path":[["2026 – 2027","EFREI Paris","Mastère Spécialisé® Data and Generative AI Engineering","Formation en alternance."],["04/2025 – 09/2026","Efficy","Data Engineer · Bruxelles","Migration CRM vers AWS S3 et Lakehouse Databricks : quatre pipelines Bronze et Silver (projets 01 à 04)."],["01/2024 – 05/2024","JoyDash","Freelance · Data Warehousing, BI & ML","ETL Talend vers un Data Warehouse PostgreSQL, modèles prédictifs et dashboards Power BI (projet 06)."],["09/2023 – 08/2024","Valeo","Business Analyst en alternance","Reporting de production et suivi des KPI sous Looker Studio (projet 05)."],["2020 – 2025","ESPRIT","Diplôme d'ingénieur en informatique","Spécialité Business Intelligence."]],"lAvail":"Disponibilité","avail":"Alternance à Paris, 2026 – 2027","lRhythm":"Rythme","rhythm":"1 semaine à l'EFREI, 2 semaines en entreprise","deT":"Databricks, PySpark, Delta Lake, AWS S3, pipelines ETL/ELT, Lakehouse, Parquet, Talend, SQL, PostgreSQL, Data Warehousing, Data Modelling.","biT":"Power BI, Looker Studio, reporting KPI, développement de dashboards, Data Visualization, Excel, Google Sheets. Python, Pandas, NumPy, R, Java."},
+en:{"navA":"AI","navP":"Projects","navE":"Experience","navC":"Contact","contactMe":"Get in touch","cvBtn":"Download CV","pitch":"I build reliable data pipelines, from incremental ingestion to the Silver layers of a Databricks Lakehouse, so business teams work on clean, up-to-date data.","lStack":"Core stack","pcount":"06 projects","today":"today","skills":"Skills","prac":"Practices","pracT":"Data Quality, Data Validation, GitHub, GitLab, CI/CD, Agile/Scrum, Confluence, LLM APIs (Anthropic Claude), prompt engineering, Claude Code and AI-assisted development. Tools: SAP, Tribe, CCH Tagetik.","lLang":"Languages","langs":"Arabic (native) · French C1 · English C1 · German B1","lCert":"Certifications","copy":"Copy address","copied":"Address copied","copyErr":"Copy failed, select the address","phone":"Phone","ctx":"Context","dec":"Key decisions","res":"Results","stack":"Stack","nb":"Notebook replay","nbNote":"Simplified, anonymised code from the real pipelines; sample outputs.","cap":"Blue line: main data path. Dashed: secondary flows.","wait":"pending","path":[["2026 – 2027","EFREI Paris","Mastère Spécialisé® in Data and Generative AI Engineering","Work-study programme."],["04/2025 – 09/2026","Efficy","Data Engineer · Brussels","CRM migration to AWS S3 and a Databricks Lakehouse: four Bronze and Silver pipelines (projects 01 to 04)."],["01/2024 – 05/2024","JoyDash","Freelance · Data Warehousing, BI & ML","Talend ETL into a PostgreSQL data warehouse, predictive models and Power BI dashboards (project 06)."],["09/2023 – 08/2024","Valeo","Business Analyst (Work-Study Program)","Production reporting and KPI tracking in Looker Studio (project 05)."],["2020 – 2025","ESPRIT","Engineering Degree in Computer Science","Business Intelligence specialization."]],"lAvail":"Availability","avail":"Work-study in Paris, 2026 – 2027","lRhythm":"Schedule","rhythm":"1 week at EFREI, 2 weeks at the company","deT":"Databricks, PySpark, Delta Lake, AWS S3, ETL/ELT, Lakehouse, Parquet, Talend, SQL, PostgreSQL, Data Warehousing, Data Modelling.","biT":"Power BI, Looker Studio, KPI Reporting, Dashboards, Data Visualization, Excel, Google Sheets. Python, Pandas, NumPy, R, Java."}
+};
+
+/* ---------------- projects ---------------- */
 const P=[
-{id:"rds-bronze",t:"Ingestion RDS vers Bronze avec versioning Delta",co:"Efficy",y:"2026",stack:"PySpark · Delta Lake · Unity Catalog · SQL Server",
-ctx:"Le CRM Tribe tourne sur SQL Server (RDS). Il fallait copier chaque nuit toutes ses tables dans la couche Bronze sans tout recharger, en absorbant les changements de schéma et en gardant un historique consultable.",
-dec:["Une stratégie choisie automatiquement par table : copie complète, évolution de schéma ou MERGE incrémental.","Dédoublonnage par fonction de fenêtre sur LastMutationDate avant le MERGE, pour une seule version par ID.","Couplage léger avec le Silver : un statut « updated » dans le fichier de suivi, plutôt qu'un retraitement complet."],
+{id:"rds-bronze",
+co:"Efficy",
+y:"2026",
+stack:"PySpark · Delta Lake · Unity Catalog · SQL Server",
+t:{"fr":"Ingestion RDS vers Bronze avec versioning Delta","en":"RDS to Bronze ingestion with Delta versioning"},
+ctx:{"fr":"Le CRM Tribe tourne sur SQL Server (RDS). Il fallait copier chaque nuit toutes ses tables dans la couche Bronze sans tout recharger, en absorbant les changements de schéma et en gardant un historique consultable.","en":"The Tribe CRM runs on SQL Server (RDS). Every table had to be copied into the Bronze layer each night without full reloads, absorbing schema changes and keeping a queryable history."},
+dec:{"fr":["Une stratégie choisie automatiquement par table : copie complète, évolution de schéma ou MERGE incrémental.","Dédoublonnage par fonction de fenêtre sur LastMutationDate avant le MERGE, pour une seule version par ID.","Couplage léger avec le Silver : un statut « updated » dans le fichier de suivi, plutôt qu'un retraitement complet."],"en":["A strategy is picked automatically per table: full copy, schema evolution or incremental MERGE.","Window-function deduplication on LastMutationDate before the MERGE, so each ID has exactly one version.","Loose coupling with Silver: an “updated” flag in the tracking file instead of a full reprocess."]},
 res:[],
-dia:{rows:3,nodes:[["s","Tribe CRM","SQL Server · RDS",0,1,1],["d","Détection","par table",1,1,1],["c","Copie complète","nouvelle table",2,0],["e","Évolution de schéma","overwriteSchema",2,1],["m","MERGE","sur LastMutationDate",2,2,1],["b","Bronze","Delta versionné",3,1,1],["f","Statut « updated »","déclenche le Silver",4,1,1]],
-edges:[["s","d",1],["d","c"],["d","e"],["d","m",1],["c","b"],["e","b"],["m","b",1],["b","f",1]]},
-nb:{file:"rds_to_bronze.py",cells:[
-{t:"md",h:"RDS → Bronze · synchronisation incrémentale",p:"Copie chaque table source vers Bronze avec la stratégie adaptée, versionne le chargement et signale les tables modifiées au Silver."},
-{t:"py",ms:600,src:`SOURCE  = "crm_source.dbo"
-TARGET  = "bronze.crm"
-EXCLUDE = ["sysdiagrams", "__MigrationHistory", "dtproperties"]
-VERSION = datetime.now().strftime("%Y%m%d_%H%M%S")`,out:`Source      : crm_source.dbo
-Destination : bronze.crm
-Version Tag : 20261114_020004`},
-{t:"py",ms:900,src:`tables = [r.tableName for r in spark.sql(f"SHOW TABLES IN {SOURCE}").collect()]
-to_copy = [t for t in tables if t not in EXCLUDE]
-print(f"Total : {len(tables)} | exclues : {len(tables) - len(to_copy)} | à copier : {len(to_copy)}")`,out:`Total : 9 | exclues : 3 | à copier : 6`},
-{t:"py",ms:2600,src:`# Garder la dernière version de chaque ID, puis MERGE
-w = Window.partitionBy("ID").orderBy(F.col("LastMutationDate").desc_nulls_last())
-latest = df.withColumn("rn", F.row_number().over(w)).filter("rn = 1").drop("rn")
-
-(DeltaTable.forName(spark, dest).alias("dest")
-   .merge(latest.alias("src"), "dest.ID = src.ID")
-   .whenMatchedUpdate(condition="src.LastMutationDate <> dest.LastMutationDate", set=cols)
-   .whenNotMatchedInsert(values=cols)
-   .execute())`,out:`[1/6] Company        ✓ MERGED          +12 inserted  ~48 updated
-[2/6] Contact        ✓ MERGED          +31 inserted  ~102 updated
-[3/6] Opportunity    ↳ New columns: ['LeadScoring'] — full overwrite
-                     ✓ SCHEMA-EVOLVED  +3,412 inserted
-[4/6] Activity       ✓ MERGED          +220 inserted  ~15 updated
-[5/6] Project        ⚠ SKIPPED (no LastMutationDate)
-[6/6] Invoice        ✓ COPIED          +1,137 inserted`},
-{t:"py",ms:700,src:`display(results_df.orderBy("status", "table"))`,tbl:{h:["table","status","rows_inserted","rows_updated"],r:[["Activity","✓ MERGED","220","15"],["Company","✓ MERGED","12","48"],["Contact","✓ MERGED","31","102"],["Invoice","✓ COPIED","1137","0"],["Opportunity","✓ SCHEMA-EVOLVED","3412","0"],["Project","⚠ SKIPPED","0","0"]],num:[2,3]}},
-{t:"py",ms:600,src:`update_tracking_excel_status(results, TRACKING_PATH)`,out:`Tables with row-level changes : 5
-✓ 4 row(s) set to 'updated' in Summary sheet
-ℹ 1 newly copied table(s) not yet in Excel (silver pipeline will pick them up as new)`}]}},
-
-{id:"odoo-delta",t:"Odoo vers Delta Lake : upsert et soft delete",co:"Efficy",y:"2026",stack:"Python · XML-RPC · PySpark · Delta Lake",
-ctx:"Les données financières et commerciales vivent dans l'ERP Odoo. Le pipeline les extrait chaque jour par l'API XML-RPC, applique les nouveautés et les modifications, et marque les suppressions sans jamais effacer l'historique.",
-dec:["Incrémental sur write_date pour les tables volumineuses, chargement complet pour les référentiels.","Soft delete par anti-join : les IDs disparus d'Odoo sont marqués is_deleted, rien n'est physiquement supprimé.","Réconciliation du schéma avant chaque MERGE pour absorber les champs ajoutés ou retirés côté Odoo."],
-res:[["11","modèles Odoo synchronisés"],["Quotidien","fréquence d'exécution"]],
-dia:{rows:3,nodes:[["o","Odoo","API XML-RPC",0,1,1],["a","Contrôle d'accès","par modèle",1,1,1],["x","search_read","write_date ≥ last_sync",2,0,1],["f","Aplatir et typer","many2one → _id / _name",3,0,1],["r","Réconciliation","schéma cible",4,0,1],["i","IDs actifs","search complet",2,2],["d","Soft delete","anti-join",3,2],["t","odoo.prod","MERGE upsert",5,1,1]],
-edges:[["o","a",1],["a","x",1],["x","f",1],["f","r",1],["r","t",1],["a","i"],["i","d"],["d","t"]]},
-nb:{file:"odoo_to_delta.py",cells:[
-{t:"md",h:"Odoo → Delta · quotidien",p:"Nouveaux enregistrements insérés, modifiés mis à jour via write_date, supprimés marqués is_deleted."},
-{t:"py",ms:700,src:`last_sync = (now - timedelta(days=1)).strftime("%Y-%m-%d %H:%M:%S")
-TABLES = {
-    "res.partner":       {"mode": "incremental"},
-    "account.move":      {"mode": "incremental", "domain": [["state", "!=", "draft"]]},
-    "account.move.line": {"mode": "incremental"},
-    "account.account":   {"mode": "full"},
-    # … 7 autres modèles
-}`,out:`Connected to Odoo — UID: 42`},
-{t:"py",ms:1000,src:`# Suppressions : IDs actifs en base mais absents d'Odoo
-gone = (spark.table(target).filter("is_deleted = false").select("id")
-          .join(odoo_ids_df, on="id", how="left_anti"))
-(DeltaTable.forName(spark, target).alias("t")
-   .merge(gone.alias("s"), "t.id = s.id")
-   .whenMatchedUpdate(set={"is_deleted": F.lit(True),
-                           "deleted_at": F.current_timestamp()})
-   .execute())`,out:``},
-{t:"py",ms:2400,src:`for model, config in TABLES.items():
-    extract_and_load(model, config["fields"], config["mode"], config.get("domain"))`,out:`--- res.partner ---
-  Odoo active IDs: 4812 | Changed records: 37
-  Soft deleted: 3 records
-  Upserted 37 records [insert/update]
---- account.move ---
-  Odoo active IDs: 18230 | Changed records: 126
-  No deletions detected
-  Schema reconcile — adding nulls for: ['narration']
-  Upserted 126 records [insert/update]
---- account.account ---
-  Odoo active IDs: 512 | Changed records: 512
-  Upserted 512 records [insert/update]
---- sale.order ---
-  SKIPPED — no access to 'sale.order'`},
-{t:"py",ms:800,src:`display(final_counts)`,tbl:{h:["table","total","active","deleted","last run"],r:[["res_partner","4 851","4 812","39","2026-11-14 02:31"],["account_move","18 244","18 230","14","2026-11-14 02:33"],["account_account","512","512","0","2026-11-14 02:34"]],num:[1,2,3]}}]}},
-
-{id:"tribe-silver",t:"Tribe Silver : catalogue de données et renommage par LLM",co:"Efficy",y:"2026",stack:"PySpark · Delta Lake · S3 Parquet · API Claude",
-ctx:"Les tables Bronze du CRM Tribe sont nommées par UUID, avec des champs en néerlandais. Ce pipeline les rend lisibles et exploitables : libellés joints, noms en anglais, données nettoyées et clés hachées.",
-dec:["Le catalogue de données est la source de vérité pour renommer tables et colonnes UUID, avec des overrides manuels.","Le LLM se limite à traduire et raccourcir les noms (5 mots max), avec cache et repli sur le nom d'origine.","Lignage Spark coupé par vues temporaires pour tenir en serverless malgré des dizaines de joins."],
+dia:{"fr":{"rows":3,"nodes":[["s","Tribe CRM","SQL Server · RDS",0,1,1],["d","Détection","par table",1,1,1],["c","Copie complète","nouvelle table",2,0],["e","Évolution de schéma","overwriteSchema",2,1],["m","MERGE","sur LastMutationDate",2,2,1],["b","Bronze","Delta versionné",3,1,1],["f","Statut « updated »","déclenche le Silver",4,1,1]],"edges":[["s","d",1],["d","c"],["d","e"],["d","m",1],["c","b"],["e","b"],["m","b",1],["b","f",1]]},"en":{"rows":3,"nodes":[["s","Tribe CRM","SQL Server · RDS",0,1,1],["d","Detection","per table",1,1,1],["c","Full copy","new table",2,0],["e","Schema evolution","overwriteSchema",2,1],["m","MERGE","on LastMutationDate",2,2,1],["b","Bronze","versioned Delta",3,1,1],["f","Flag “updated”","triggers Silver",4,1,1]],"edges":[["s","d",1],["d","c"],["d","e"],["d","m",1],["c","b"],["e","b"],["m","b",1],["b","f",1]]}},
+nb:{"fr":{"file":"rds_to_bronze.py","cells":[{"t":"md","h":"RDS → Bronze · synchronisation incrémentale","p":"Copie chaque table source vers Bronze avec la stratégie adaptée, versionne le chargement et signale les tables modifiées au Silver."},{"t":"py","ms":600,"src":"SOURCE  = \"crm_source.dbo\"\nTARGET  = \"bronze.crm\"\nEXCLUDE = [\"sysdiagrams\", \"__MigrationHistory\", \"dtproperties\"]\nVERSION = datetime.now().strftime(\"%Y%m%d_%H%M%S\")","out":"Source      : crm_source.dbo\nDestination : bronze.crm\nVersion Tag : 20261114_020004"},{"t":"py","ms":900,"src":"tables = [r.tableName for r in spark.sql(f\"SHOW TABLES IN {SOURCE}\").collect()]\nto_copy = [t for t in tables if t not in EXCLUDE]\nprint(f\"Total : {len(tables)} | exclues : {len(tables) - len(to_copy)} | à copier : {len(to_copy)}\")","out":"Total : 9 | exclues : 3 | à copier : 6"},{"t":"py","ms":2600,"src":"# Garder la dernière version de chaque ID, puis MERGE\nw = Window.partitionBy(\"ID\").orderBy(F.col(\"LastMutationDate\").desc_nulls_last())\nlatest = df.withColumn(\"rn\", F.row_number().over(w)).filter(\"rn = 1\").drop(\"rn\")\n\n(DeltaTable.forName(spark, dest).alias(\"dest\")\n   .merge(latest.alias(\"src\"), \"dest.ID = src.ID\")\n   .whenMatchedUpdate(condition=\"src.LastMutationDate <> dest.LastMutationDate\", set=cols)\n   .whenNotMatchedInsert(values=cols)\n   .execute())","out":"[1/6] Company        ✓ MERGED          +12 inserted  ~48 updated\n[2/6] Contact        ✓ MERGED          +31 inserted  ~102 updated\n[3/6] Opportunity    ↳ New columns: ['LeadScoring'] — full overwrite\n                     ✓ SCHEMA-EVOLVED  +3,412 inserted\n[4/6] Activity       ✓ MERGED          +220 inserted  ~15 updated\n[5/6] Project        ⚠ SKIPPED (no LastMutationDate)\n[6/6] Invoice        ✓ COPIED          +1,137 inserted"},{"t":"py","ms":700,"src":"display(results_df.orderBy(\"status\", \"table\"))","tbl":{"h":["table","status","rows_inserted","rows_updated"],"r":[["Activity","✓ MERGED","220","15"],["Company","✓ MERGED","12","48"],["Contact","✓ MERGED","31","102"],["Invoice","✓ COPIED","1137","0"],["Opportunity","✓ SCHEMA-EVOLVED","3412","0"],["Project","⚠ SKIPPED","0","0"]],"num":[2,3]}},{"t":"py","ms":600,"src":"update_tracking_excel_status(results, TRACKING_PATH)","out":"Tables with row-level changes : 5\n✓ 4 row(s) set to 'updated' in Summary sheet\nℹ 1 newly copied table(s) not yet in Excel (silver pipeline will pick them up as new)"}]},"en":{"file":"rds_to_bronze.py","cells":[{"t":"md","h":"RDS → Bronze · incremental sync","p":"Copies each source table to Bronze with the right strategy, versions the load and flags changed tables for Silver."},{"t":"py","ms":600,"src":"SOURCE  = \"crm_source.dbo\"\nTARGET  = \"bronze.crm\"\nEXCLUDE = [\"sysdiagrams\", \"__MigrationHistory\", \"dtproperties\"]\nVERSION = datetime.now().strftime(\"%Y%m%d_%H%M%S\")","out":"Source      : crm_source.dbo\nDestination : bronze.crm\nVersion Tag : 20261114_020004"},{"t":"py","ms":900,"src":"tables = [r.tableName for r in spark.sql(f\"SHOW TABLES IN {SOURCE}\").collect()]\nto_copy = [t for t in tables if t not in EXCLUDE]\nprint(f\"Total: {len(tables)} | excluded: {len(tables) - len(to_copy)} | to copy: {len(to_copy)}\")","out":"Total: 9 | excluded: 3 | to copy: 6"},{"t":"py","ms":2600,"src":"# Keep the latest version of each ID, then MERGE\nw = Window.partitionBy(\"ID\").orderBy(F.col(\"LastMutationDate\").desc_nulls_last())\nlatest = df.withColumn(\"rn\", F.row_number().over(w)).filter(\"rn = 1\").drop(\"rn\")\n\n(DeltaTable.forName(spark, dest).alias(\"dest\")\n   .merge(latest.alias(\"src\"), \"dest.ID = src.ID\")\n   .whenMatchedUpdate(condition=\"src.LastMutationDate <> dest.LastMutationDate\", set=cols)\n   .whenNotMatchedInsert(values=cols)\n   .execute())","out":"[1/6] Company        ✓ MERGED          +12 inserted  ~48 updated\n[2/6] Contact        ✓ MERGED          +31 inserted  ~102 updated\n[3/6] Opportunity    ↳ New columns: ['LeadScoring'] — full overwrite\n                     ✓ SCHEMA-EVOLVED  +3,412 inserted\n[4/6] Activity       ✓ MERGED          +220 inserted  ~15 updated\n[5/6] Project        ⚠ SKIPPED (no LastMutationDate)\n[6/6] Invoice        ✓ COPIED          +1,137 inserted"},{"t":"py","ms":700,"src":"display(results_df.orderBy(\"status\", \"table\"))","tbl":{"h":["table","status","rows_inserted","rows_updated"],"r":[["Activity","✓ MERGED","220","15"],["Company","✓ MERGED","12","48"],["Contact","✓ MERGED","31","102"],["Invoice","✓ COPIED","1137","0"],["Opportunity","✓ SCHEMA-EVOLVED","3412","0"],["Project","⚠ SKIPPED","0","0"]],"num":[2,3]}},{"t":"py","ms":600,"src":"update_tracking_excel_status(results, TRACKING_PATH)","out":"Tables with row-level changes : 5\n✓ 4 row(s) set to 'updated' in Summary sheet\nℹ 1 newly copied table(s) not yet in Excel (silver pipeline will pick them up as new)"}]}}},
+{id:"odoo-delta",
+co:"Efficy",
+y:"2026",
+stack:"Python · XML-RPC · PySpark · Delta Lake",
+t:{"fr":"Odoo vers Delta Lake : upsert et soft delete","en":"Odoo to Delta Lake: upsert and soft delete"},
+ctx:{"fr":"Les données financières et commerciales vivent dans l'ERP Odoo. Le pipeline les extrait chaque jour par l'API XML-RPC, applique les nouveautés et les modifications, et marque les suppressions sans jamais effacer l'historique.","en":"Finance and sales data live in the Odoo ERP. The pipeline extracts them daily through the XML-RPC API, applies new and changed records, and flags deletions without ever erasing history."},
+dec:{"fr":["Incrémental sur write_date pour les tables volumineuses, chargement complet pour les référentiels.","Soft delete par anti-join : les IDs disparus d'Odoo sont marqués is_deleted, rien n'est physiquement supprimé.","Réconciliation du schéma avant chaque MERGE pour absorber les champs ajoutés ou retirés côté Odoo."],"en":["Incremental on write_date for large tables, full loads for reference data.","Soft delete via anti-join: IDs that disappear from Odoo are flagged is_deleted, nothing is physically removed.","Schema reconciliation before every MERGE to absorb fields added or removed in Odoo."]},
+res:[["11",{"fr":"modèles Odoo synchronisés","en":"Odoo models synced"}],[{"fr":"Quotidien","en":"Daily"},{"fr":"fréquence d'exécution","en":"run frequency"}]],
+dia:{"fr":{"rows":3,"nodes":[["o","Odoo","API XML-RPC",0,1,1],["a","Contrôle d'accès","par modèle",1,1,1],["x","search_read","write_date ≥ last_sync",2,0,1],["f","Aplatir et typer","many2one → _id / _name",3,0,1],["r","Réconciliation","schéma cible",4,0,1],["i","IDs actifs","search complet",2,2],["d","Soft delete","anti-join",3,2],["t","odoo.prod","MERGE upsert",5,1,1]],"edges":[["o","a",1],["a","x",1],["x","f",1],["f","r",1],["r","t",1],["a","i"],["i","d"],["d","t"]]},"en":{"rows":3,"nodes":[["o","Odoo","XML-RPC API",0,1,1],["a","Access check","per model",1,1,1],["x","search_read","write_date ≥ last_sync",2,0,1],["f","Flatten & type","many2one → _id/_name",3,0,1],["r","Reconcile","target schema",4,0,1],["i","Active IDs","full search",2,2],["d","Soft delete","anti-join",3,2],["t","odoo.prod","MERGE upsert",5,1,1]],"edges":[["o","a",1],["a","x",1],["x","f",1],["f","r",1],["r","t",1],["a","i"],["i","d"],["d","t"]]}},
+nb:{"fr":{"file":"odoo_to_delta.py","cells":[{"t":"md","h":"Odoo → Delta · quotidien","p":"Nouveaux enregistrements insérés, modifiés mis à jour via write_date, supprimés marqués is_deleted."},{"t":"py","ms":700,"src":"last_sync = (now - timedelta(days=1)).strftime(\"%Y-%m-%d %H:%M:%S\")\nTABLES = {\n    \"res.partner\":       {\"mode\": \"incremental\"},\n    \"account.move\":      {\"mode\": \"incremental\", \"domain\": [[\"state\", \"!=\", \"draft\"]]},\n    \"account.move.line\": {\"mode\": \"incremental\"},\n    \"account.account\":   {\"mode\": \"full\"},\n    # … 7 autres modèles\n}","out":"Connected to Odoo — UID: 42"},{"t":"py","ms":1000,"src":"# Suppressions : IDs actifs en base mais absents d'Odoo\ngone = (spark.table(target).filter(\"is_deleted = false\").select(\"id\")\n          .join(odoo_ids_df, on=\"id\", how=\"left_anti\"))\n(DeltaTable.forName(spark, target).alias(\"t\")\n   .merge(gone.alias(\"s\"), \"t.id = s.id\")\n   .whenMatchedUpdate(set={\"is_deleted\": F.lit(True),\n                           \"deleted_at\": F.current_timestamp()})\n   .execute())","out":""},{"t":"py","ms":2400,"src":"for model, config in TABLES.items():\n    extract_and_load(model, config[\"fields\"], config[\"mode\"], config.get(\"domain\"))","out":"--- res.partner ---\n  Odoo active IDs: 4812 | Changed records: 37\n  Soft deleted: 3 records\n  Upserted 37 records [insert/update]\n--- account.move ---\n  Odoo active IDs: 18230 | Changed records: 126\n  No deletions detected\n  Schema reconcile — adding nulls for: ['narration']\n  Upserted 126 records [insert/update]\n--- account.account ---\n  Odoo active IDs: 512 | Changed records: 512\n  Upserted 512 records [insert/update]\n--- sale.order ---\n  SKIPPED — no access to 'sale.order'"},{"t":"py","ms":800,"src":"display(final_counts)","tbl":{"h":["table","total","active","deleted","last run"],"r":[["res_partner","4 851","4 812","39","2026-11-14 02:31"],["account_move","18 244","18 230","14","2026-11-14 02:33"],["account_account","512","512","0","2026-11-14 02:34"]],"num":[1,2,3]}}]},"en":{"file":"odoo_to_delta.py","cells":[{"t":"md","h":"Odoo → Delta · daily","p":"New records inserted, changed ones updated via write_date, deleted ones flagged is_deleted."},{"t":"py","ms":700,"src":"last_sync = (now - timedelta(days=1)).strftime(\"%Y-%m-%d %H:%M:%S\")\nTABLES = {\n    \"res.partner\":       {\"mode\": \"incremental\"},\n    \"account.move\":      {\"mode\": \"incremental\", \"domain\": [[\"state\", \"!=\", \"draft\"]]},\n    \"account.move.line\": {\"mode\": \"incremental\"},\n    \"account.account\":   {\"mode\": \"full\"},\n    # … 7 more models\n}","out":"Connected to Odoo — UID: 42"},{"t":"py","ms":1000,"src":"# Deletions: IDs active in Delta but gone from Odoo\ngone = (spark.table(target).filter(\"is_deleted = false\").select(\"id\")\n          .join(odoo_ids_df, on=\"id\", how=\"left_anti\"))\n(DeltaTable.forName(spark, target).alias(\"t\")\n   .merge(gone.alias(\"s\"), \"t.id = s.id\")\n   .whenMatchedUpdate(set={\"is_deleted\": F.lit(True),\n                           \"deleted_at\": F.current_timestamp()})\n   .execute())","out":""},{"t":"py","ms":2400,"src":"for model, config in TABLES.items():\n    extract_and_load(model, config[\"fields\"], config[\"mode\"], config.get(\"domain\"))","out":"--- res.partner ---\n  Odoo active IDs: 4812 | Changed records: 37\n  Soft deleted: 3 records\n  Upserted 37 records [insert/update]\n--- account.move ---\n  Odoo active IDs: 18230 | Changed records: 126\n  No deletions detected\n  Schema reconcile — adding nulls for: ['narration']\n  Upserted 126 records [insert/update]\n--- account.account ---\n  Odoo active IDs: 512 | Changed records: 512\n  Upserted 512 records [insert/update]\n--- sale.order ---\n  SKIPPED — no access to 'sale.order'"},{"t":"py","ms":800,"src":"display(final_counts)","tbl":{"h":["table","total","active","deleted","last run"],"r":[["res_partner","4 851","4 812","39","2026-11-14 02:31"],["account_move","18 244","18 230","14","2026-11-14 02:33"],["account_account","512","512","0","2026-11-14 02:34"]],"num":[1,2,3]}}]}}},
+{id:"tribe-silver",
+co:"Efficy",
+y:"2026",
+stack:{"fr":"PySpark · Delta Lake · S3 Parquet · API Claude","en":"PySpark · Delta Lake · S3 Parquet · Claude API"},
+t:{"fr":"Tribe Silver : catalogue de données et renommage par LLM","en":"Tribe Silver: data catalog and LLM-assisted renaming"},
+ctx:{"fr":"Les tables Bronze du CRM Tribe sont nommées par UUID, avec des champs en néerlandais. Ce pipeline les rend lisibles et exploitables : libellés joints, noms en anglais, données nettoyées et clés hachées.","en":"Tribe's Bronze tables are named by UUID, with fields in Dutch. This pipeline makes them readable and usable: labels joined in, names in English, data cleaned and keys hashed."},
+dec:{"fr":["Le catalogue de données est la source de vérité pour renommer tables et colonnes UUID, avec des overrides manuels.","Le LLM se limite à traduire et raccourcir les noms (5 mots max), avec cache et repli sur le nom d'origine.","Lignage Spark coupé par vues temporaires pour tenir en serverless malgré des dizaines de joins."],"en":["The data catalog is the source of truth for renaming UUID tables and columns, with manual overrides.","The LLM only translates and shortens names (max 5 words), with caching and fallback to the original name.","Spark lineage is cut with temp views so dozens of joins still run on serverless."]},
 res:[],
-dia:{rows:3,nodes:[["b","Bronze Tribe","tables nouvelles ou updated",0,1,1],["cat","Catalogue","Excel de mapping",1,0],["j","Join","listes déroulantes",1,1,1],["r","Renommage","UUID → noms",2,1,1],["l","LLM","traduction NL → EN",3,0],["n","Nettoyage","dates · montants · pays",3,1,1],["h","Hash des PK","MD5 → 38 chiffres",4,1,1],["o","Silver","Delta + Parquet S3",5,1,1],["k","Suivi","Excel 6 onglets",5,2]],
-edges:[["b","j",1],["cat","j"],["cat","r"],["j","r",1],["r","l"],["l","n"],["r","n",1],["n","h",1],["h","o",1],["o","k"]]},
-nb:{file:"tribe_silver.py",cells:[
-{t:"md",h:"Tribe · Bronze → Silver",p:"Joins de listes déroulantes, renommage depuis le catalogue, traduction des noms, nettoyage et hachage des clés."},
-{t:"py",ms:900,src:`table_uuid_mapping, field_list = build_uuid_mapping(df_catalog)
-dropdown_catalog = {row.Field_Name: row.Data_Type for row in one_to_one_rows}`,out:`  Built 214 table UUID mappings
-  Built 1,386 field mappings
-✅ Dropdown catalog: 97 entries (keyed by field_name)`},
-{t:"py",ms:1400,src:`dd = dd.select(F.col("ID").alias("_join_id"), F.col("_Name").alias(name_col))
-df = df.join(dd, F.col(id_col) == dd["_join_id"], "left").drop("_join_id")`,out:`  [2] JOINs: 4 done | 11 no-catalog | 0 missing | 0 no-_Name`},
-{t:"py",ms:1800,src:`new_name = translate_and_resume(conventional)   # LLM + cache
-df = df.withColumnRenamed(old_col, new_col)`,out:`  [3] 'Entity_9c746d6f…_F_2e68b646…' -> 'SalesOpportunity_F_LostReason'
-  'VerkoopkansSdrLostReden'  -> 'SalesOpportunitySdrLostReason'
-  'FactuurMethode'           -> 'InvoiceMethod'
-  'MarketingActieFase'       -> 'MarketingActionPhase'
-  [4] 23 col(s) renamed`},
-{t:"py",ms:1500,src:`FORMATS = ["yyyy-MM-dd HH:mm:ss.SSS", "yyyy-MM-dd HH:mm:ss",
-           "yyyy-MM-dd", "dd/MM/yyyy", "dd-MM-yyyy"]
-parsed = F.coalesce(*[F.try_to_timestamp(norm, F.lit(f)) for f in FORMATS])
-df, pk_cols = apply_pk_hashing(df)`,out:`  [5] 3,904 rows after dedup
-       dates=['CreatedOn', 'CloseDate'] | currency=['Amount'] | countries=['Country'] | pk_hashed=['ID', 'ID_Company']`},
-{t:"py",ms:900,src:`df.write.format("delta").mode("overwrite").saveAsTable(silver_table)`,out:`  [6a] S3 saved   (4.2s)
-  [6b] Delta saved (3.1s)
-  ✅  SalesOpportunity_F_LostReason  [SUCCESS]`}]}},
-
-{id:"maxo-silver",t:"MAXO Silver : champs virtuels SQL Server vers Spark SQL",co:"Efficy",y:"2025",stack:"PySpark · Spark SQL · Delta Lake",
-ctx:"Dans l'application MAXO, certains champs n'existent pas en base : ils sont calculés à l'affichage par des formules SQL Server. Pour les retrouver en Silver, le pipeline lit ces formules dans les tables système et les rejoue en Spark SQL.",
-dec:["Les champs calculés sont relus depuis les métadonnées de l'application, pas recodés à la main.","Conversion SQL Server → Spark SQL par règles : crochets, GETDATE(), TOP(n).","Mode aperçu : l'écriture reste désactivée tant que les résultats ne sont pas validés."],
+dia:{"fr":{"rows":3,"nodes":[["b","Bronze Tribe","tables nouvelles ou updated",0,1,1],["cat","Catalogue","Excel de mapping",1,0],["j","Join","listes déroulantes",1,1,1],["r","Renommage","UUID → noms",2,1,1],["l","LLM","traduction NL → EN",3,0],["n","Nettoyage","dates · montants · pays",3,1,1],["h","Hash des PK","MD5 → 38 chiffres",4,1,1],["o","Silver","Delta + Parquet S3",5,1,1],["k","Suivi","Excel 6 onglets",5,2]],"edges":[["b","j",1],["cat","j"],["cat","r"],["j","r",1],["r","l"],["l","n"],["r","n",1],["n","h",1],["h","o",1],["o","k"]]},"en":{"rows":3,"nodes":[["b","Bronze Tribe","new or updated tables",0,1,1],["cat","Catalog","mapping file",1,0],["j","Join","dropdown lists",1,1,1],["r","Rename","UUID → names",2,1,1],["l","LLM","NL → EN",3,0],["n","Clean","dates · amounts · countries",3,1,1],["h","Hash PKs","MD5 → 38 digits",4,1,1],["o","Silver","Delta + S3 Parquet",5,1,1],["k","Tracking","6-sheet Excel",5,2]],"edges":[["b","j",1],["cat","j"],["cat","r"],["j","r",1],["r","l"],["l","n"],["r","n",1],["n","h",1],["h","o",1],["o","k"]]}},
+nb:{"fr":{"file":"tribe_silver.py","cells":[{"t":"md","h":"Tribe · Bronze → Silver","p":"Joins de listes déroulantes, renommage depuis le catalogue, traduction des noms, nettoyage et hachage des clés."},{"t":"py","ms":900,"src":"table_uuid_mapping, field_list = build_uuid_mapping(df_catalog)\ndropdown_catalog = {row.Field_Name: row.Data_Type for row in one_to_one_rows}","out":"  Built 214 table UUID mappings\n  Built 1,386 field mappings\n✅ Dropdown catalog: 97 entries (keyed by field_name)"},{"t":"py","ms":1400,"src":"dd = dd.select(F.col(\"ID\").alias(\"_join_id\"), F.col(\"_Name\").alias(name_col))\ndf = df.join(dd, F.col(id_col) == dd[\"_join_id\"], \"left\").drop(\"_join_id\")","out":"  [2] JOINs: 4 done | 11 no-catalog | 0 missing | 0 no-_Name"},{"t":"py","ms":1800,"src":"new_name = translate_and_resume(conventional)   # LLM + cache\ndf = df.withColumnRenamed(old_col, new_col)","out":"  [3] 'Entity_9c746d6f…_F_2e68b646…' -> 'SalesOpportunity_F_LostReason'\n  'VerkoopkansSdrLostReden'  -> 'SalesOpportunitySdrLostReason'\n  'FactuurMethode'           -> 'InvoiceMethod'\n  'MarketingActieFase'       -> 'MarketingActionPhase'\n  [4] 23 col(s) renamed"},{"t":"py","ms":1500,"src":"FORMATS = [\"yyyy-MM-dd HH:mm:ss.SSS\", \"yyyy-MM-dd HH:mm:ss\",\n           \"yyyy-MM-dd\", \"dd/MM/yyyy\", \"dd-MM-yyyy\"]\nparsed = F.coalesce(*[F.try_to_timestamp(norm, F.lit(f)) for f in FORMATS])\ndf, pk_cols = apply_pk_hashing(df)","out":"  [5] 3,904 rows after dedup\n       dates=['CreatedOn', 'CloseDate'] | currency=['Amount'] | countries=['Country'] | pk_hashed=['ID', 'ID_Company']"},{"t":"py","ms":900,"src":"df.write.format(\"delta\").mode(\"overwrite\").saveAsTable(silver_table)","out":"  [6a] S3 saved   (4.2s)\n  [6b] Delta saved (3.1s)\n  ✅  SalesOpportunity_F_LostReason  [SUCCESS]"}]},"en":{"file":"tribe_silver.py","cells":[{"t":"md","h":"Tribe · Bronze → Silver","p":"Dropdown joins, catalog-based renaming, name translation, cleaning and key hashing."},{"t":"py","ms":900,"src":"table_uuid_mapping, field_list = build_uuid_mapping(df_catalog)\ndropdown_catalog = {row.Field_Name: row.Data_Type for row in one_to_one_rows}","out":"  Built 214 table UUID mappings\n  Built 1,386 field mappings\n✅ Dropdown catalog: 97 entries (keyed by field_name)"},{"t":"py","ms":1400,"src":"dd = dd.select(F.col(\"ID\").alias(\"_join_id\"), F.col(\"_Name\").alias(name_col))\ndf = df.join(dd, F.col(id_col) == dd[\"_join_id\"], \"left\").drop(\"_join_id\")","out":"  [2] JOINs: 4 done | 11 no-catalog | 0 missing | 0 no-_Name"},{"t":"py","ms":1800,"src":"new_name = translate_and_resume(conventional)   # LLM + cache\ndf = df.withColumnRenamed(old_col, new_col)","out":"  [3] 'Entity_9c746d6f…_F_2e68b646…' -> 'SalesOpportunity_F_LostReason'\n  'VerkoopkansSdrLostReden'  -> 'SalesOpportunitySdrLostReason'\n  'FactuurMethode'           -> 'InvoiceMethod'\n  'MarketingActieFase'       -> 'MarketingActionPhase'\n  [4] 23 col(s) renamed"},{"t":"py","ms":1500,"src":"FORMATS = [\"yyyy-MM-dd HH:mm:ss.SSS\", \"yyyy-MM-dd HH:mm:ss\",\n           \"yyyy-MM-dd\", \"dd/MM/yyyy\", \"dd-MM-yyyy\"]\nparsed = F.coalesce(*[F.try_to_timestamp(norm, F.lit(f)) for f in FORMATS])\ndf, pk_cols = apply_pk_hashing(df)","out":"  [5] 3,904 rows after dedup\n       dates=['CreatedOn', 'CloseDate'] | currency=['Amount'] | countries=['Country'] | pk_hashed=['ID', 'ID_Company']"},{"t":"py","ms":900,"src":"df.write.format(\"delta\").mode(\"overwrite\").saveAsTable(silver_table)","out":"  [6a] S3 saved   (4.2s)\n  [6b] Delta saved (3.1s)\n  ✅  SalesOpportunity_F_LostReason  [SUCCESS]"}]}}},
+{id:"maxo-silver",
+co:"Efficy",
+y:"2025",
+stack:"PySpark · Spark SQL · Delta Lake",
+t:{"fr":"MAXO Silver : champs virtuels SQL Server vers Spark SQL","en":"MAXO Silver: virtual fields from SQL Server to Spark SQL"},
+ctx:{"fr":"Dans l'application MAXO, certains champs n'existent pas en base : ils sont calculés à l'affichage par des formules SQL Server. Pour les retrouver en Silver, le pipeline lit ces formules dans les tables système et les rejoue en Spark SQL.","en":"In the MAXO application some fields don't exist in the database: they are computed at display time by SQL Server formulas. To get them into Silver, the pipeline reads those formulas from system tables and replays them in Spark SQL."},
+dec:{"fr":["Les champs calculés sont relus depuis les métadonnées de l'application, pas recodés à la main.","Conversion SQL Server → Spark SQL par règles : crochets, GETDATE(), TOP(n).","Mode aperçu : l'écriture reste désactivée tant que les résultats ne sont pas validés."],"en":["Computed fields are read back from application metadata, not re-coded by hand.","Rule-based SQL Server → Spark SQL conversion: brackets, GETDATE(), TOP(n).","Preview mode: writes stay disabled until results are validated."]},
 res:[],
-dia:{rows:3,nodes:[["b","Bronze MAXO","tables, sans vues",0,1,1],["n","Noms","préfixe U_ retiré",1,1,1],["s","Tables système","SysField · SysInlineSql",1,2],["v","Champs virtuels","SQL Server → Spark SQL",2,1,1],["c","Normalisation","dates · montants · pays",3,1,1],["h","Hash des *Key","clés hachées",4,1,1],["o","Silver MAXO","Delta + suivi",5,1,1]],
-edges:[["b","n",1],["n","v",1],["s","v"],["v","c",1],["c","h",1],["h","o",1]]},
-nb:{file:"maxo_pipeline.py",cells:[
-{t:"md",h:"MAXO · Bronze → Silver",p:"Noms nettoyés, champs virtuels recalculés depuis les métadonnées, normalisation et hachage des clés."},
-{t:"sql",ms:900,src:`SELECT *
-FROM SysField
-INNER JOIN SysInlineSql ON sfldLookupAssociate = ssqlName
-WHERE sfldktable = :table_key
-ORDER BY sfldname`,out:`  [VF] 3 virtual field(s) found for 'U_Contract' (stblKey=118)`},
-{t:"py",ms:1500,src:`sql = formula.split("//Oracle")[0].replace("SQLServer :", "").strip()
-sql = re.sub(r"\\[(\\w+)\\]", r"\\1", sql)                          # [Table] -> Table
-sql = re.sub(r"\\bGETDATE\\s*\\(\\s*\\)", "CURRENT_TIMESTAMP()", sql, flags=re.I)
-value = spark.sql(sql.replace("<#PARAM>", f"'{field_key}'")).first()[0]
-df = df.withColumn(field_name, F.lit(value))`,out:`       ✅ 'ActiveLines' = 14
-       ✅ 'DaysToRenewal' = 63
-       ⚠  'LastInvoiceRef' FAILED: [UNRESOLVED_ROUTINE] dbo.fnLastRef`},
-{t:"py",ms:1200,src:`df, date_cols     = clean_dates(df)
-df, currency_cols = clean_currency(df)
-df, country_cols  = clean_countries(df)
-df, pk_cols       = apply_pk_hashing(df)`,out:`  [3] 2,318 rows after dedup
-       dates=none | currency=['AmountExclVat'] | countries=['Country'] | pk_hashed=['ContractKey', 'CompanyKey']`},
-{t:"py",ms:600,src:`save_status = "PREVIEW_ONLY"   # écriture Silver activée après validation`,out:`  ❌  U_Contract -> Contract  [PREVIEW_ONLY]`}]}},
-
-{id:"valeo-kpi",t:"Reporting KPI de production",co:"Valeo",y:"2023 – 2024",stack:"Looker Studio · Google Sheets",
-ctx:"En production automobile, chaque rebut et chaque kilo de matière a un coût direct. L'objectif : des indicateurs fiables, définis avec les équipes, et des dashboards qu'elles consultent vraiment.",
-dec:["Indicateurs définis avec la production et l'ingénierie avant de construire les tableaux de bord.","Collecte automatisée dans Google Sheets pour fiabiliser la source et supprimer les saisies en double.","Datasets préparés et contrôlés avant le dashboard, pour que les écarts affichés soient de vrais écarts."],
-res:[["3","KPI suivis : rebut, matière, main-d'œuvre"]],
-dia:{rows:2,nodes:[["p","Production","données d'atelier",0,0,1],["g","Google Sheets","collecte automatisée",1,0,1],["q","Datasets KPI","contrôles qualité",2,0,1],["l","Looker Studio","dashboards",3,0,1],["u","Équipes","production · ingénierie",4,0,1],["a","Analyse","tendances · anomalies",3,1]],
-edges:[["p","g",1],["g","q",1],["q","l",1],["l","u",1],["q","a"],["a","u"]]}},
-
-{id:"joydash-dwh",t:"Data Warehouse PostgreSQL et modèles prédictifs",co:"JoyDash",y:"2024",stack:"Talend · PostgreSQL · SQL · Python · R · Power BI",
-ctx:"Mission freelance : construire toute la chaîne de données, des sources brutes jusqu'aux tableaux de bord et aux modèles prédictifs, avec des datasets propres et réutilisables.",
-dec:["Contrôles qualité avant chargement : rien n'entre dans l'entrepôt sans avoir été validé.","Entrepôt structuré en datasets réutilisables, communs au reporting, à l'analytics et au Machine Learning.","Power BI expose les KPI et aussi les sorties des modèles, pour que le métier les lise au même endroit."],
+dia:{"fr":{"rows":3,"nodes":[["b","Bronze MAXO","tables, sans vues",0,1,1],["n","Noms","préfixe U_ retiré",1,1,1],["s","Tables système","SysField · SysInlineSql",1,2],["v","Champs virtuels","SQL Server → Spark SQL",2,1,1],["c","Normalisation","dates · montants · pays",3,1,1],["h","Hash des *Key","clés hachées",4,1,1],["o","Silver MAXO","Delta + suivi",5,1,1]],"edges":[["b","n",1],["n","v",1],["s","v"],["v","c",1],["c","h",1],["h","o",1]]},"en":{"rows":3,"nodes":[["b","Bronze MAXO","tables, no views",0,1,1],["n","Names","U_ prefix removed",1,1,1],["s","System tables","SysField · SysInlineSql",1,2],["v","Virtual fields","SQL Server → Spark SQL",2,1,1],["c","Normalise","dates · amounts · countries",3,1,1],["h","Hash *Key","hashed keys",4,1,1],["o","Silver MAXO","Delta + tracking",5,1,1]],"edges":[["b","n",1],["n","v",1],["s","v"],["v","c",1],["c","h",1],["h","o",1]]}},
+nb:{"fr":{"file":"maxo_pipeline.py","cells":[{"t":"md","h":"MAXO · Bronze → Silver","p":"Noms nettoyés, champs virtuels recalculés depuis les métadonnées, normalisation et hachage des clés."},{"t":"sql","ms":900,"src":"SELECT *\nFROM SysField\nINNER JOIN SysInlineSql ON sfldLookupAssociate = ssqlName\nWHERE sfldktable = :table_key\nORDER BY sfldname","out":"  [VF] 3 virtual field(s) found for 'U_Contract' (stblKey=118)"},{"t":"py","ms":1500,"src":"sql = formula.split(\"//Oracle\")[0].replace(\"SQLServer :\", \"\").strip()\nsql = re.sub(r\"\\[(\\w+)\\]\", r\"\\1\", sql)                          # [Table] -> Table\nsql = re.sub(r\"\\bGETDATE\\s*\\(\\s*\\)\", \"CURRENT_TIMESTAMP()\", sql, flags=re.I)\nvalue = spark.sql(sql.replace(\"<#PARAM>\", f\"'{field_key}'\")).first()[0]\ndf = df.withColumn(field_name, F.lit(value))","out":"       ✅ 'ActiveLines' = 14\n       ✅ 'DaysToRenewal' = 63\n       ⚠  'LastInvoiceRef' FAILED: [UNRESOLVED_ROUTINE] dbo.fnLastRef"},{"t":"py","ms":1200,"src":"df, date_cols     = clean_dates(df)\ndf, currency_cols = clean_currency(df)\ndf, country_cols  = clean_countries(df)\ndf, pk_cols       = apply_pk_hashing(df)","out":"  [3] 2,318 rows after dedup\n       dates=none | currency=['AmountExclVat'] | countries=['Country'] | pk_hashed=['ContractKey', 'CompanyKey']"},{"t":"py","ms":600,"src":"save_status = \"PREVIEW_ONLY\"   # écriture Silver activée après validation","out":"  ❌  U_Contract -> Contract  [PREVIEW_ONLY]"}]},"en":{"file":"maxo_pipeline.py","cells":[{"t":"md","h":"MAXO · Bronze → Silver","p":"Clean names, virtual fields recomputed from metadata, normalisation and key hashing."},{"t":"sql","ms":900,"src":"SELECT *\nFROM SysField\nINNER JOIN SysInlineSql ON sfldLookupAssociate = ssqlName\nWHERE sfldktable = :table_key\nORDER BY sfldname","out":"  [VF] 3 virtual field(s) found for 'U_Contract' (stblKey=118)"},{"t":"py","ms":1500,"src":"sql = formula.split(\"//Oracle\")[0].replace(\"SQLServer :\", \"\").strip()\nsql = re.sub(r\"\\[(\\w+)\\]\", r\"\\1\", sql)                          # [Table] -> Table\nsql = re.sub(r\"\\bGETDATE\\s*\\(\\s*\\)\", \"CURRENT_TIMESTAMP()\", sql, flags=re.I)\nvalue = spark.sql(sql.replace(\"<#PARAM>\", f\"'{field_key}'\")).first()[0]\ndf = df.withColumn(field_name, F.lit(value))","out":"       ✅ 'ActiveLines' = 14\n       ✅ 'DaysToRenewal' = 63\n       ⚠  'LastInvoiceRef' FAILED: [UNRESOLVED_ROUTINE] dbo.fnLastRef"},{"t":"py","ms":1200,"src":"df, date_cols     = clean_dates(df)\ndf, currency_cols = clean_currency(df)\ndf, country_cols  = clean_countries(df)\ndf, pk_cols       = apply_pk_hashing(df)","out":"  [3] 2,318 rows after dedup\n       dates=none | currency=['AmountExclVat'] | countries=['Country'] | pk_hashed=['ContractKey', 'CompanyKey']"},{"t":"py","ms":600,"src":"save_status = \"PREVIEW_ONLY\"   # Silver write enabled after validation","out":"  ❌  U_Contract -> Contract  [PREVIEW_ONLY]"}]}}},
+{id:"valeo-kpi",
+co:"Valeo",
+y:"2023 – 2024",
+stack:"Looker Studio · Google Sheets",
+t:{"fr":"Reporting KPI de production","en":"Production KPI reporting"},
+ctx:{"fr":"En production automobile, chaque rebut et chaque kilo de matière a un coût direct. L'objectif : des indicateurs fiables, définis avec les équipes, et des dashboards qu'elles consultent vraiment.","en":"In automotive production, every scrapped part and every kilo of material has a direct cost. The goal: reliable KPIs defined with the teams, and dashboards they actually use."},
+dec:{"fr":["Indicateurs définis avec la production et l'ingénierie avant de construire les tableaux de bord.","Collecte automatisée dans Google Sheets pour fiabiliser la source et supprimer les saisies en double.","Datasets préparés et contrôlés avant le dashboard, pour que les écarts affichés soient de vrais écarts."],"en":["KPIs defined with production and engineering before any dashboard was built.","Automated collection in Google Sheets to make the source reliable and remove double entry.","Datasets prepared and checked before the dashboard, so the gaps shown are real gaps."]},
+res:[["3",{"fr":"KPI suivis : rebut, matière, main-d'œuvre","en":"KPIs tracked: scrap, material, labour"}]],
+dia:{"fr":{"rows":2,"nodes":[["p","Production","données d'atelier",0,0,1],["g","Google Sheets","collecte automatisée",1,0,1],["q","Datasets KPI","contrôles qualité",2,0,1],["l","Looker Studio","dashboards",3,0,1],["u","Équipes","production · ingénierie",4,0,1],["a","Analyse","tendances · anomalies",3,1]],"edges":[["p","g",1],["g","q",1],["q","l",1],["l","u",1],["q","a"],["a","u"]]},"en":{"rows":2,"nodes":[["p","Production","shop-floor data",0,0,1],["g","Google Sheets","automated collection",1,0,1],["q","KPI datasets","quality checks",2,0,1],["l","Looker Studio","dashboards",3,0,1],["u","Teams","production · engineering",4,0,1],["a","Analysis","trends · anomalies",3,1]],"edges":[["p","g",1],["g","q",1],["q","l",1],["l","u",1],["q","a"],["a","u"]]}}},
+{id:"joydash-dwh",
+co:"JoyDash",
+y:"2024",
+stack:"Talend · PostgreSQL · SQL · Python · R · Power BI",
+t:{"fr":"Data Warehouse PostgreSQL et modèles prédictifs","en":"PostgreSQL data warehouse and predictive models"},
+ctx:{"fr":"Mission freelance : construire toute la chaîne de données, des sources brutes jusqu'aux tableaux de bord et aux modèles prédictifs, avec des datasets propres et réutilisables.","en":"Freelance engagement: build the whole data chain, from raw sources to dashboards and predictive models, with clean, reusable datasets."},
+dec:{"fr":["Contrôles qualité avant chargement : rien n'entre dans l'entrepôt sans avoir été validé.","Entrepôt structuré en datasets réutilisables, communs au reporting, à l'analytics et au Machine Learning.","Power BI expose les KPI et aussi les sorties des modèles, pour que le métier les lise au même endroit."],"en":["Quality checks before loading: nothing enters the warehouse unvalidated.","Warehouse structured as reusable datasets shared by reporting, analytics and ML.","Power BI exposes KPIs and model outputs, so the business reads both in one place."]},
 res:[],
-dia:{rows:2,nodes:[["s","Sources","données brutes",0,0,1],["t","Talend","ETL · nettoyage",1,0,1],["q","Data Quality","contrôles",2,0,1],["w","PostgreSQL","Data Warehouse",3,0,1],["b","Power BI","KPI · tendances",4,0,1],["e","EDA · features","Python · Pandas · R",4,1],["m","Modèles","prédictifs",5,1]],
-edges:[["s","t",1],["t","q",1],["q","w",1],["w","b",1],["w","e"],["e","m"],["m","b"]]}}
+dia:{"fr":{"rows":2,"nodes":[["s","Sources","données brutes",0,0,1],["t","Talend","ETL · nettoyage",1,0,1],["q","Data Quality","contrôles",2,0,1],["w","PostgreSQL","Data Warehouse",3,0,1],["b","Power BI","KPI · tendances",4,0,1],["e","EDA · features","Python · Pandas · R",4,1],["m","Modèles","prédictifs",5,1]],"edges":[["s","t",1],["t","q",1],["q","w",1],["w","b",1],["w","e"],["e","m"],["m","b"]]},"en":{"rows":2,"nodes":[["s","Sources","raw data",0,0,1],["t","Talend","ETL · cleaning",1,0,1],["q","Data Quality","checks",2,0,1],["w","PostgreSQL","data warehouse",3,0,1],["b","Power BI","KPIs · trends",4,0,1],["e","EDA · features","Python · Pandas · R",4,1],["m","Models","predictive",5,1]],"edges":[["s","t",1],["t","q",1],["q","w",1],["w","b",1],["w","e"],["e","m"],["m","b"]]}}}
 ];
 
-/* ---------------- schéma SVG ---------------- */
+let L="fr";
+try{const s=localStorage.getItem("paris-lang");if(UI[s])L=s}catch(e){}
+const T=k=>UI[L][k];
+const tr=v=>typeof v=="object"?v[L]:v;
+
+/* ---------------- diagram ---------------- */
 function diagram(d,compact){
 const cols=Math.max(...d.nodes.map(n=>n[3]))+1,W=1000,NW=Math.min(158,(W-40)/cols-22),NH=56,GY=104,H=d.rows*GY+24;
 const gx=(W-40)/cols,pos={};
 d.nodes.forEach(n=>{pos[n[0]]=[20+gx*n[3]+gx/2,12+GY*n[4]+GY/2]});
 const main=new Set(d.nodes.filter(n=>n[5]).map(n=>n[0]));
-let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Schéma d'architecture"><defs>${[["b","#1F3BFF"],["k","#111"]].map(([k,c])=>`<marker id="ar${k}${compact?"c":""}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}</defs>`;
+const sfx=compact?"c":"";
+let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Architecture"><defs>${[["b","#1F3BFF"],["k","#111"]].map(([k,c])=>`<marker id="ar${k}${sfx}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}</defs>`;
 d.edges.forEach(([a,b,m])=>{const [x1,y1]=pos[a],[x2,y2]=pos[b];let p;
 if(Math.abs(x1-x2)<1){const s=y2>y1?1:-1;p=`M${x1} ${y1+s*NH/2} L${x2} ${y2-s*(NH/2+2)}`}
 else{const sx=x1+(x2>x1?NW/2:-NW/2),ex=x2-(x2>x1?NW/2+2:-NW/2-2),mx=(sx+ex)/2;p=`M${sx} ${y1} C${mx} ${y1},${mx} ${y2},${ex} ${y2}`}
-o+=`<path d="${p}" fill="none" stroke="${m?"#1F3BFF":"#111"}" stroke-width="${m?2.2:1.2}" ${m?"":'stroke-dasharray="4 4"'} marker-end="url(#ar${m?"b":"k"}${compact?"c":""})"/>`});
+o+=`<path d="${p}" fill="none" stroke="${m?"#1F3BFF":"#111"}" stroke-width="${m?2.2:1.2}" ${m?"":'stroke-dasharray="4 4"'} marker-end="url(#ar${m?"b":"k"}${sfx})"/>`});
 d.nodes.forEach(([id,l,s,c,r])=>{const [x,y]=pos[id],m=main.has(id);
 o+=`<rect x="${x-NW/2}" y="${y-NH/2}" width="${NW}" height="${NH}" fill="#fff" stroke="${m?"#1F3BFF":"#111"}" stroke-width="${m?2:1.2}"/>`;
 o+=`<text x="${x}" y="${y-3}" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="600" font-size="15" fill="#111">${esc(l)}</text>`;
 if(!compact)o+=`<text x="${x}" y="${y+16}" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#6B6B6B">${esc(s)}</text>`});
 return o+"</svg>"}
 
-/* ---------------- coloration Python ---------------- */
+/* ---------------- syntax colouring ---------------- */
 const KW=/\b(def|return|for|in|if|else|import|from|as|not|and|or|True|False|None|SELECT|FROM|INNER|JOIN|ON|WHERE|ORDER|BY)\b/g;
 function hl(src){return src.split("\n").map(line=>{const m=line.match(/(^|\s)#\s/);const i=m?m.index+m[1].length:-1;const code=i>=0?line.slice(0,i):line,com=i>=0?line.slice(i):"";
 return code.split(/("[^"]*"|'[^']*')/).map((t,k)=>k%2?`<span class="s">${esc(t)}</span>`:esc(t).replace(KW,'<span class="k">$1</span>')).join("")+(com?`<span class="c">${esc(com)}</span>`:"")}).join("\n")}
 
 /* ---------------- notebook ---------------- */
 function tableHTML(t){return `<div class="tw"><table><thead><tr>${t.h.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map((v,i)=>`<td class="${t.num&&t.num.includes(i)?"r":""}">${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
-function nbHTML(nb,pi){let n=0;return `<div class="nbh"><h3>Relecture du notebook</h3></div><div class="nbbox"><div class="nbbar"><span><span class="fn">${esc(nb.file)}</span> <span class="meta">· Python · Serverless</span></span><button class="run" type="button" data-run="${pi}">Run all</button></div>${nb.cells.map((c,ci)=>{
+function nbHTML(nb,pi){let n=0;return `<div class="nbh"><h3>${esc(T("nb"))}</h3></div><div class="nbbox"><div class="nbbar"><span><span class="fn">${esc(nb.file)}</span> <span class="meta">· Python · Serverless</span></span><button class="run" type="button" data-run="${pi}">Run all</button></div>${nb.cells.map((c,ci)=>{
 if(c.t=="md")return `<div class="cell" data-c="${ci}"><div class="gut"><span>md</span></div><div class="src md"><h4>${esc(c.h)}</h4><p>${esc(c.p)}</p></div></div>`;
-n++;return `<div class="cell" data-c="${ci}"><div class="gut"><span>Cmd ${n}</span><span class="st">✓ ${(c.ms/1000).toFixed(1)} s</span></div><div><div class="src"><span class="lang">${c.t=="sql"?"SQL":"Python"}</span><pre>${hl(c.src)}</pre></div><div class="out">${c.tbl?tableHTML(c.tbl):esc(c.out||"")}</div></div></div>`}).join("")}</div><p class="nbnote">Code simplifié et anonymisé à partir des pipelines réels ; sorties d'exemple.</p>`}
-async function runNb(pi,btn){const nb=P[pi].nb,box=btn.closest(".nbbox");btn.disabled=true;
+n++;return `<div class="cell" data-c="${ci}"><div class="gut"><span>Cmd ${n}</span><span class="st">✓ ${(c.ms/1000).toFixed(1)} s</span></div><div><div class="src"><span class="lang">${c.t=="sql"?"SQL":"Python"}</span><pre>${hl(c.src)}</pre></div><div class="out">${c.tbl?tableHTML(c.tbl):esc(c.out||"")}</div></div></div>`}).join("")}</div><p class="nbnote">${esc(T("nbNote"))}</p>`}
+async function runNb(pi,btn){const nb=tr(P[pi].nb),box=btn.closest(".nbbox");btn.disabled=true;
 const cells=[...box.querySelectorAll(".cell")];
-cells.forEach((el,ci)=>{const c=nb.cells[ci];if(c.t=="md")return;el.classList.add("pending");el.querySelector(".out").innerHTML="";el.querySelector(".st").textContent="en attente"});
+cells.forEach((el,ci)=>{const c=nb.cells[ci];if(c.t=="md")return;el.classList.add("pending");el.querySelector(".out").innerHTML="";el.querySelector(".st").textContent=T("wait")});
 for(let ci=0;ci<cells.length;ci++){const c=nb.cells[ci],el=cells[ci];if(c.t=="md")continue;
+if(!el.isConnected)break;
 el.classList.remove("pending");el.classList.add("running");const st=el.querySelector(".st"),out=el.querySelector(".out");st.innerHTML='<span class="spin"></span>';
 const t0=performance.now();
 if(c.tbl){await sleep(c.ms);out.innerHTML=tableHTML(c.tbl)}
@@ -825,34 +751,25 @@ else{const lines=(c.out||"").split("\n").filter((l,i,a)=>a.length>1||l);const st
 el.classList.remove("running");st.textContent=`✓ ${(still?c.ms/1000:(performance.now()-t0)/1000).toFixed(1)} s`}
 btn.disabled=false}
 
-/* ---------------- rendu de la liste ---------------- */
+/* ---------------- render ---------------- */
 const list=document.getElementById("plist");
-document.getElementById("pcount").textContent=String(P.length).padStart(2,"0")+" projets";
-list.innerHTML=P.map((p,i)=>`<article class="proj" id="${p.id}"><button class="row" type="button" aria-expanded="false" aria-controls="sh-${p.id}" data-i="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t">${esc(p.t)}</span><span class="c">${esc(p.co)}</span><span class="y">${esc(p.y)}</span><span class="pm" aria-hidden="true"></span></button>
-<div class="sheet" id="sh-${p.id}" role="region" aria-label="${esc(p.t)}"><div><div class="inner">
-<div class="side"><div><h3>Contexte</h3><p>${esc(p.ctx)}</p></div><div><h3>Décisions clés</h3><ol class="dec">${p.dec.map(d=>`<li>${esc(d)}</li>`).join("")}</ol></div>${p.res.length?`<div><h3>Résultats</h3><div class="res">${p.res.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div></div>`:""}<div><h3>Stack</h3><p class="stack">${esc(p.stack)}</p></div></div>
-<figure class="dia" style="margin:0"><div class="dscroll">${diagram(p.dia)}</div><figcaption>Trait bleu : chemin principal des données. Pointillés : flux secondaires.</figcaption></figure>
-${p.nb?`<div class="nb">${nbHTML(p.nb,i)}</div>`:""}
-</div></div></div></article>`).join("");
-
 const toggle=(art,open)=>{art.classList.toggle("on",open);art.querySelector(".row").setAttribute("aria-expanded",String(open));art.querySelector(".sheet").inert=!open};
-list.querySelectorAll(".proj").forEach(a=>toggle(a,false));
-list.addEventListener("click",e=>{const r=e.target.closest(".row");if(r){const a=r.closest(".proj");toggle(a,!a.classList.contains("on"));hidePeek();return}
-const b=e.target.closest("[data-run]");if(b&&!b.disabled)runNb(+b.dataset.run,b)});
-
-/* ---------------- aperçu au survol ---------------- */
-const peek=document.getElementById("peek");
-function hidePeek(){peek.classList.remove("show")}
-if(fine){let cur=-1;
-list.addEventListener("mousemove",e=>{const r=e.target.closest(".row");if(!r||r.closest(".proj").classList.contains("on")){hidePeek();cur=-1;return}
-const i=+r.dataset.i;if(i!==cur){peek.innerHTML=diagram(P[i].dia,true);cur=i}
-const x=Math.min(e.clientX+28,innerWidth-380),y=Math.min(e.clientY+20,innerHeight-peek.offsetHeight-12);
-peek.style.transform=`translate(${x}px,${y}px)`;peek.classList.add("show")});
-list.addEventListener("mouseleave",()=>{hidePeek();cur=-1})}
-
-/* ---------------- lien direct vers un projet ---------------- */
-const openHash=()=>{const h=location.hash.slice(1),a=h&&document.getElementById(h);if(a&&a.classList.contains("proj")){toggle(a,true);a.scrollIntoView()}};
-addEventListener("hashchange",openHash);openHash();
+function render(){
+document.documentElement.lang=L;
+document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=T(el.dataset.i)});
+document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l==L)));
+document.getElementById("pathList").innerHTML=T("path").map(([d,o,r,p])=>`<li><span class="d">${esc(d)}</span><div><b>${esc(o)}</b><em>${esc(r)}</em></div><p>${esc(p)}</p></li>`).join("");
+const open=new Set([...list.querySelectorAll(".proj.on")].map(a=>a.id));
+list.innerHTML=P.map((p,i)=>`<article class="proj" id="${p.id}"><button class="row" type="button" aria-expanded="false" aria-controls="sh-${p.id}" data-n="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t">${esc(tr(p.t))}</span><span class="c">${esc(p.co)}</span><span class="y">${esc(p.y)}</span><span class="pm" aria-hidden="true"></span></button>
+<div class="sheet" id="sh-${p.id}" role="region" aria-label="${esc(tr(p.t))}"><div><div class="inner">
+<div class="side"><div><h3>${esc(T("ctx"))}</h3><p>${esc(tr(p.ctx))}</p></div><div><h3>${esc(T("dec"))}</h3><ol class="dec">${tr(p.dec).map(d=>`<li>${esc(d)}</li>`).join("")}</ol></div>${p.res.length?`<div><h3>${esc(T("res"))}</h3><div class="res">${p.res.map(([b,s])=>`<div><b>${esc(tr(b))}</b><span>${esc(tr(s))}</span></div>`).join("")}</div></div>`:""}<div><h3>${esc(T("stack"))}</h3><p class="stack">${esc(tr(p.stack))}</p></div></div>
+<figure class="dia" style="margin:0"><div class="dscroll">${diagram(tr(p.dia))}</div><figcaption>${esc(T("cap"))}</figcaption></figure>
+${p.nb?`<div class="nb">${nbHTML(tr(p.nb),i)}</div>`:""}
+</div></div></div></article>`).join("");
+list.querySelectorAll(".proj").forEach(a=>toggle(a,open.has(a.id)));
+window.__renderAI&&window.__renderAI(L);
+}
+render();
 
 /* ---------------- liens CV et GitHub ----------------
    À compléter : tant qu'une valeur est vide, le lien correspondant reste masqué.
@@ -861,9 +778,28 @@ const LINKS={cv:"BELHOUT_CV_Alternance_Paris_EFREI.pdf",github:"https://github.c
 document.querySelectorAll("[data-cv]").forEach(a=>{if(LINKS.cv){a.href=LINKS.cv;a.hidden=false}});
 document.querySelectorAll("[data-gh]").forEach(p=>{if(LINKS.github){const a=p.querySelector("a");a.href=LINKS.github;a.textContent=LINKS.github.replace(/^https?:\/\/(www\.)?/,"");p.hidden=false}});
 
-/* ---------------- copier l'e-mail ---------------- */
+document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b||b.dataset.l==L)return;L=b.dataset.l;try{localStorage.setItem("paris-lang",L)}catch(err){}render()});
+
+list.addEventListener("click",e=>{const r=e.target.closest(".row");if(r){const a=r.closest(".proj");toggle(a,!a.classList.contains("on"));hidePeek();return}
+const b=e.target.closest("[data-run]");if(b&&!b.disabled)runNb(+b.dataset.run,b)});
+
+/* ---------------- hover preview ---------------- */
+const peek=document.getElementById("peek");
+function hidePeek(){peek.classList.remove("show")}
+if(fine){let cur=-1;
+list.addEventListener("mousemove",e=>{const r=e.target.closest(".row");if(!r||r.closest(".proj").classList.contains("on")){hidePeek();cur=-1;return}
+const i=+r.dataset.n;if(i!==cur){peek.innerHTML=diagram(tr(P[i].dia),true);cur=i}
+const x=Math.min(e.clientX+28,innerWidth-380),y=Math.min(e.clientY+20,innerHeight-peek.offsetHeight-12);
+peek.style.transform=`translate(${x}px,${y}px)`;peek.classList.add("show")});
+list.addEventListener("mouseleave",()=>{hidePeek();cur=-1})}
+
+/* ---------------- deep link ---------------- */
+const openHash=()=>{const h=location.hash.slice(1),a=h&&document.getElementById(h);if(a&&a.classList.contains("proj")){toggle(a,true);a.scrollIntoView()}};
+addEventListener("hashchange",openHash);openHash();
+
+/* ---------------- copy e-mail ---------------- */
 const cb=document.getElementById("copyMail");
-cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("belhoutapplications@gmail.com");cb.textContent="Adresse copiée"}catch(err){cb.textContent="Copie impossible, sélectionnez l'adresse"}setTimeout(()=>{cb.textContent="Copier l'adresse"},2000)});
+cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("belhoutapplications@gmail.com");cb.textContent=T("copied")}catch(err){cb.textContent=T("copyErr")}setTimeout(()=>{cb.textContent=T("copy")},2000)});
 }
 </script>
 <!-- Guide du portfolio : même bloc dans paris/ et frankfurt/ (source : tools/guide_block.html). Pas d'IA : les réponses sont lues dans la page. -->
