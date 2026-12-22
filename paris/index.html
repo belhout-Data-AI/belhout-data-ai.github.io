@@ -197,7 +197,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <style>
 .aigrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 24px;padding-top:26px}
 .aitext{grid-column:1/6;display:grid;gap:22px;align-content:start}
-.aitext .intro{font-size:clamp(19px,1.7vw,22px);line-height:1.4;letter-spacing:-.01em}
+.aiintro{font-size:clamp(19px,1.7vw,22px);line-height:1.4;letter-spacing:-.01em;max-width:44em;padding-top:26px}
+#aiRoot #agentCard .agcard{margin-top:28px}
+#aiRoot #carCard .agcard{margin-top:24px}
+.aih3{font-size:clamp(26px,3vw,38px);margin-top:clamp(48px,6vw,80px);padding-bottom:12px;border-bottom:1px solid var(--line)}
 .caps{list-style:none;margin:0;padding:0;counter-reset:a}
 .caps li{counter-increment:a;display:grid;grid-template-columns:2em minmax(0,1fr);padding:14px 0;border-top:1px solid var(--line)}
 .caps li::before{content:counter(a,decimal-leading-zero);color:var(--mute);font-size:13px;padding-top:4px;font-variant-numeric:tabular-nums}
@@ -232,17 +235,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const AI={
-fr:{h:"IA & agents",sub:"LLM en production, développement agentique",intro:"J'utilise l'IA là où elle apporte quelque chose de concret : dans les pipelines, pour ce que des règles ne savent pas faire, et au quotidien, avec un agent de code.",
+fr:{h:"IA & agents",sub:"Agents supervisés, LLM en production",intro:"Je conçois des agents IA qui laissent l'humain décider, et j'utilise les LLM dans les pipelines, pour ce que des règles ne savent pas faire.",hp:"L'IA dans mon travail de data engineer",
 caps:[["LLM dans un pipeline de production","Dans le pipeline Tribe Silver (projet 03), l'API Claude traduit en anglais les noms de colonnes néerlandais et raccourcit les noms trop longs. Prompt système avec règles strictes et exemples, cache des réponses, repli sur le nom d'origine en cas d'échec."],["Développement agentique avec Claude Code","Claude Code fait partie de mon workflow pour écrire, relire et améliorer le code Python et PySpark. Je garde la revue et la validation finales."],["Garde-fous d'abord","Le déterministe en premier (catalogue de données, règles), le LLM seulement là où les règles ne suffisent pas. Les fragments d'UUID ne sont jamais envoyés au modèle, et chaque réponse est nettoyée pour rester un identifiant valide."]],
 stack:"API Anthropic (Claude) · Prompt engineering · Few-shot · Cache · Claude Code · Développement assisté par IA",
 demo:"Rejouer l'appel LLM",tabs:["Traduire","Raccourcir","Garde-fou"],req:"Requête",raw:"Réponse",clean:"Après nettoyage",calling:"appel en cours…",cache:"servie depuis le cache · 0 appel API",fresh:"1 appel API",skipped:"Ignoré : fragment d'UUID non résolu, jamais envoyé au modèle.",noCall:"aucun appel API",
 note:"Exemples tirés du prompt réel du pipeline ; réponses enregistrées, aucun appel en direct."},
-en:{h:"AI & agents",sub:"LLMs in production, agentic development",intro:"I use AI where it adds something concrete: inside pipelines, for what rules can't handle, and day to day, with a coding agent.",
+en:{h:"AI & agents",sub:"Supervised agents, LLMs in production",intro:"I build AI agents that leave the decision to a human, and I use LLMs inside pipelines for what rules can't handle.",hp:"AI in my data engineering work",
 caps:[["LLM in a production pipeline","In the Tribe Silver pipeline (project 03), the Claude API translates Dutch column names into English and shortens names that are too long. A system prompt with strict rules and examples, cached responses, and a fallback to the original name on failure."],["Agentic development with Claude Code","Claude Code is part of my workflow for writing, reviewing and improving Python and PySpark code. I keep the final review and validation."],["Guardrails first","Deterministic first (data catalog, rules), the LLM only where rules fall short. UUID fragments are never sent to the model, and every response is sanitised so it stays a valid identifier."]],
 stack:"Anthropic API (Claude) · Prompt engineering · Few-shot · Caching · Claude Code · AI-assisted development",
 demo:"Replay the LLM call",tabs:["Translate","Shorten","Guardrail"],req:"Request",raw:"Response",clean:"Sanitised",calling:"calling…",cache:"served from cache · 0 API calls",fresh:"1 API call",skipped:"Skipped: unresolved UUID fragment, never sent to the model.",noCall:"no API call",
 note:"Examples taken from the pipeline's real prompt; recorded responses, no live call."},
-de:{h:"KI & Agenten",sub:"LLMs in Produktion, agentische Entwicklung",intro:"Ich setze KI dort ein, wo sie konkret etwas bringt: in Pipelines, für das, was Regeln nicht leisten, und im Alltag mit einem Coding-Agenten.",
+de:{h:"KI & Agenten",sub:"Überwachte Agenten, LLMs in Produktion",intro:"Ich entwickle KI-Agenten, die dem Menschen die Entscheidung lassen, und setze LLMs in Pipelines für das ein, was Regeln nicht leisten.",hp:"KI in meiner Arbeit als Data Engineer",
 caps:[["LLM in einer Produktionspipeline","In der Tribe-Silver-Pipeline (Projekt 03) übersetzt die Claude-API niederländische Spaltennamen ins Englische und kürzt zu lange Namen. Systemprompt mit strikten Regeln und Beispielen, gecachte Antworten und Fallback auf den Originalnamen bei Fehlern."],["Agentische Entwicklung mit Claude Code","Claude Code ist Teil meines Workflows, um Python- und PySpark-Code zu schreiben, zu reviewen und zu verbessern. Review und Freigabe bleiben bei mir."],["Guardrails zuerst","Zuerst deterministisch (Datenkatalog, Regeln), das LLM nur dort, wo Regeln nicht reichen. UUID-Fragmente gehen nie an das Modell, und jede Antwort wird bereinigt, damit sie ein gültiger Bezeichner bleibt."]],
 stack:"Anthropic API (Claude) · Prompt Engineering · Few-Shot · Caching · Claude Code · KI-gestützte Entwicklung",
 demo:"LLM-Aufruf abspielen",tabs:["Übersetzen","Kürzen","Guardrail"],req:"Anfrage",raw:"Antwort",clean:"Bereinigt",calling:"Aufruf läuft…",cache:"aus dem Cache · 0 API-Aufrufe",fresh:"1 API-Aufruf",skipped:"Übersprungen: unaufgelöstes UUID-Fragment, wird nie an das Modell gesendet.",noCall:"kein API-Aufruf",
@@ -259,19 +262,19 @@ const SYS={t:`You are a column name translator for a data pipeline.
 const EX={t:[["AantalGebruikers","Aantal Gebruikers","NumberOfUsers"],["UitsluitenStandaardFacturatieProces","Uitsluiten Standaard Facturatie Proces","ExcludeStandardBillingProcess"],["SdrMedewerkerOld","Sdr Medewerker Old","SdrEmployeeOld"],["DemoDatum","Demo Datum","DemoDate"],["PurchaseDate","Purchase Date","PurchaseDate"]],
 s:[["activity_sales_opportunity_sdr_lost_reason_context","activity_sales_opportunity_sdr_lost_reason_context","activity_sales_opportunity_lost_reason"],["relationship_person_contact_employee_department_role","relationship_person_contact_employee_department_role","person_contact_employee_department"],["verkoopkans_sdr_verloren_reden_met_context","verkoopkans_sdr_verloren_reden_met_context","sales_opportunity_lost_reason"]],
 g:[["F_Eb_Bf_Eecdfdc_ID"],["ID_F_Eb_Bf_Eecdfdc"]]};
-let tab="t",sel=0,lang="fr",busy=0;const cache=new Set();
+let tab="t",sel=0,lang="fr",busy=0,firstShown="";const cache=new Set();
 function build(l){lang=AI[l]?l:"fr";const A=AI[lang],root=document.getElementById("aiRoot");if(!root)return;
-root.innerHTML=`<div class="shead"><h2>${esc(A.h)}</h2><span>${esc(A.sub)}</span></div><div class="aigrid"><div class="aitext"><p class="intro">${esc(A.intro)}</p><ol class="caps">${A.caps.map(([b,p])=>`<li><div><b>${esc(b)}</b><p>${esc(p)}</p></div></li>`).join("")}</ol><p class="stack" style="font-size:15px;color:var(--mute)">${esc(A.stack)}</p></div>
-<div class="aidw"><div class="aidemo"><div class="aibar"><b>${esc(A.demo)}</b><span>model: claude-haiku-4-5</span></div><div class="aitabs" role="tablist">${["t","s","g"].map((k,i)=>`<button role="tab" type="button" id="aitab-${k}" aria-controls="aiPanel" data-tab="${k}" aria-selected="${k==tab}" tabindex="${k==tab?0:-1}">${esc(A.tabs[i])}</button>`).join("")}</div><div id="aiPanel" role="tabpanel" aria-labelledby="aitab-${tab}"><div class="aiins" id="aiIns"></div><div id="aiOut"></div></div></div><p class="ainote">${esc(A.note)}</p></div></div><div id="agentCard"></div><div id="carCard"></div>`;
+root.innerHTML=`<div class="shead"><h2>${esc(A.h)}</h2><span>${esc(A.sub)}</span></div><p class="aiintro">${esc(A.intro)}</p><div id="agentCard"></div><div id="carCard"></div><h3 class="aih3">${esc(A.hp)}</h3><div class="aigrid"><div class="aitext"><ol class="caps">${A.caps.map(([b,p])=>`<li><div><b>${esc(b)}</b><p>${esc(p)}</p></div></li>`).join("")}</ol><p class="stack" style="font-size:15px;color:var(--mute)">${esc(A.stack)}</p></div>
+<div class="aidw"><div class="aidemo"><div class="aibar"><b>${esc(A.demo)}</b><span>model: claude-haiku-4-5</span></div><div class="aitabs" role="tablist">${["t","s","g"].map((k,i)=>`<button role="tab" type="button" id="aitab-${k}" aria-controls="aiPanel" data-tab="${k}" aria-selected="${k==tab}" tabindex="${k==tab?0:-1}">${esc(A.tabs[i])}</button>`).join("")}</div><div id="aiPanel" role="tabpanel" aria-labelledby="aitab-${tab}"><div class="aiins" id="aiIns"></div><div id="aiOut"></div></div></div><p class="ainote">${esc(A.note)}</p></div></div>`;
 show(false);window.__renderAgent&&window.__renderAgent(lang);window.__renderCar&&window.__renderCar(lang)}
 function show(animate){const A=AI[lang],ins=document.getElementById("aiIns"),out=document.getElementById("aiOut");if(!ins)return;
 busy++;const list=EX[tab];if(sel>=list.length)sel=0;
 ins.innerHTML=list.map((e,i)=>`<button type="button" data-ex="${i}" aria-pressed="${i==sel}" title="${esc(e[0])}">${esc(e[0])}</button>`).join("");
 const e=list[sel];
 if(tab=="g"){out.innerHTML=`<div class="aistep"><span>is_unresolved_uuid_col()</span><pre>${esc(e[0])}  →  True</pre></div><div class="aistep"><span>${esc(A.raw)}</span><div class="ans">${esc(A.skipped)}<span class="meta">${esc(A.noCall)}</span></div></div>`;return}
-const key=tab+e[0],hit=cache.has(key);
+const key=tab+e[0],hit=cache.has(key)&&(animate||firstShown!==key);
 const reqHTML=`<div class="aistep"><span>${esc(A.req)}</span><pre>system: ${esc(SYS[tab])}\n\nuser: "${esc(e[1])}"</pre></div>`;
-const done=()=>{cache.add(key);out.innerHTML=reqHTML+`<div class="aistep"><span>${esc(A.raw)}</span><div class="ans">"${esc(e[2])}"<span class="meta">${esc(hit?A.cache:A.fresh)}</span></div></div><div class="aistep"><span>${esc(A.clean)}</span><div class="ans acc">${esc(e[2])}</div></div>`};
+const done=()=>{cache.add(key);firstShown=hit?"":key;out.innerHTML=reqHTML+`<div class="aistep"><span>${esc(A.raw)}</span><div class="ans">"${esc(e[2])}"<span class="meta">${esc(hit?A.cache:A.fresh)}</span></div></div><div class="aistep"><span>${esc(A.clean)}</span><div class="ans acc">${esc(e[2])}</div></div>`};
 if(animate&&!hit&&!still){const my=busy;out.innerHTML=reqHTML+`<div class="aistep"><span>${esc(A.raw)}</span><div class="ans"><span class="spin"></span> <span class="meta" style="display:inline">${esc(A.calling)}</span></div></div>`;setTimeout(()=>{if(my==busy)done()},700)}else done()}
 function pick(t){if(t.dataset.tab==tab)return;tab=t.dataset.tab;sel=0;document.querySelectorAll("#aiRoot [data-tab]").forEach(b=>{b.setAttribute("aria-selected",String(b===t));b.tabIndex=b===t?0:-1});const p=document.getElementById("aiPanel");if(p)p.setAttribute("aria-labelledby",t.id);show(true)}
 document.addEventListener("keydown",ev=>{const t=ev.target.closest&&ev.target.closest("#aiRoot [role=tab]");if(!t)return;const tabs=[...document.querySelectorAll("#aiRoot [role=tab]")],i=tabs.indexOf(t);let j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[ev.key];if(j==null)return;ev.preventDefault();j=(j+tabs.length)%tabs.length;tabs[j].focus();pick(tabs[j])});
@@ -374,6 +377,39 @@ build(document.documentElement.lang);
 .bm b{font:600 clamp(36px,4.2vw,58px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--acc)}
 .bm span{font-size:14.5px;color:#2A2A2A}
 .bm a{font-size:13px;color:var(--mute)}
+.jd{border:1px solid var(--line);background:#fff}
+.jdbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.jdbar p{font-size:14.5px;color:var(--mute)}
+.jd button{min-height:44px;padding:0 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.jd button.alt{background:#fff;color:var(--ink)}
+.jd button:disabled{opacity:.45;cursor:default}
+.jd button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.jdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:auto 1fr}
+.jdo{list-style:none;margin:0;padding:0}
+.jdo li{padding:16px;border-bottom:1px solid var(--line);border-left:3px solid transparent;font-size:14.5px;color:#2A2A2A}
+.jdo li.now{border-left-color:var(--acc);background:var(--bg)}
+.jdo b{display:block;font:600 17px "Inter Tight",sans-serif;color:var(--ink);margin-bottom:2px}
+.jdo .st{display:block;margin-top:8px;font-weight:600;font-size:13px;color:var(--mute)}
+.jdo .st.ok{color:var(--acc)}
+.jdl{grid-column:2;grid-row:1/3;min-height:380px;padding:16px;border-left:1px solid var(--line)}
+#jdAsk{grid-column:1;grid-row:2;padding:0 16px}
+.jdl ol{list-style:none;margin:0;padding:0}
+.jdl li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.jdl li b{font-weight:600}
+.jdl li.h{display:block;border-bottom:1px solid var(--ink);padding-top:18px;font:600 15px "Inter Tight",sans-serif}
+.jdl li.h:first-child{padding-top:0}
+.jdl li.stop span{color:var(--mute)}
+.jdq{margin:16px 0;border:1.5px solid var(--acc);padding:16px;display:grid;gap:12px}
+.jdq h3{font-size:18px}
+.jdq dl{margin:0;display:grid;gap:10px;font-size:14.5px}
+.jdq dt{color:var(--mute);font-size:13px}
+.jdq dd{margin:0;overflow-wrap:anywhere}
+.jdq del{color:var(--mute)}
+.jdq ins{text-decoration:none;font-weight:600}
+.jdq p{font-size:14px;color:#2A2A2A}
+.jdq .bt{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.jdg{display:block}.jdl{min-height:0;border-left:0}}
+@media(max-width:600px){.jdl li{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:900px){.bm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.bm{grid-template-columns:minmax(0,1fr)}}
 .fade{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
@@ -402,7 +438,7 @@ shield:'<path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6z"/><p
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 
 const C={
-fr:{k:"Projet · agent IA",title:"Agent IA de recherche d'emploi",tag:"Un agent autonome basé sur Claude qui mène une recherche d'emploi de bout en bout, de l'analyse du CV aux candidatures et au suivi quotidien.",chips:["IA générative","Agents IA","Claude (Anthropic)","Automatisation","Python","Suivi de données"],view:"Voir le projet",back:"← Retour au portfolio",
+fr:{k:"Projet · agent IA",title:"Agent IA de recherche d'emploi",tag:"Un agent supervisé, basé sur Claude, qui mène une recherche d'emploi de l'analyse du CV au suivi quotidien. Le candidat garde la décision.",chips:["IA générative","Agents IA","Claude (Anthropic)","Automatisation","Python","Suivi de données"],view:"Voir le projet",back:"← Retour au portfolio",
 sub:"Concevoir un agent IA qui trouve des offres, adapte le CV, postule et suit chaque réponse. Honnêtement, en sécurité, et avec un humain dans la boucle.",
 mRole:"Rôle",role:"Conception et réalisation",mPer:"Période",per:"Nov. – déc. 2026",mStack:"Stack",
 fig:{cv:"CV",agent:"Agent IA",o:["CV adaptés","Candidatures","Tracker et insights"]},
@@ -418,7 +454,7 @@ hG:"Garde-fous : l'humain dans la boucle",
 g:[["check","Que du vrai","Chaque réponse vient du CV ou du profil."],["lock","Ni mot de passe ni CAPTCHA","Le candidat se connecte lui-même."],["mail","Aucun e-mail envoyé","sans l'accord du candidat."],["dup","Contrôle des doublons","avant chaque candidature."],["skip","Bloqué = ignoré","Les formulaires bloqués sont consignés avec la raison, et l'agent passe à la suite."],["shield","Anti injection de prompt","Le contenu des pages et des e-mails est traité comme une donnée, jamais comme une instruction."]],
 hRes:"Résultats",res:[["100+","candidatures envoyées et suivies en France, Belgique et Luxembourg"],["2","recherches en parallèle (alternance à Paris, CDI à Bruxelles)"],["~45","questions récurrentes répondues une fois et réutilisées"],["1","suivi automatique par jour"]],
 hL:"Ce que j'ai appris",l:["Concevoir des workflows d'agents : étapes claires, règles explicites, et savoir où l'humain doit rester dans la boucle.","Prompt et skill engineering : transformer un processus ponctuel en produit réutilisable et partageable.","Gérer les limites réelles de l'automatisation : limites de débit, pop-ups, envois de fichiers, pages de connexion.","Exploiter les données du processus lui-même (outils demandés, compétences manquantes) pour orienter mon apprentissage."]},
-en:{k:"Project · AI agent",title:"AI Job Search Agent",tag:"An autonomous Claude-based agent that runs a job search end to end, from CV analysis to applications and daily follow-up.",chips:["Generative AI","AI Agents","Claude (Anthropic)","Automation","Python","Data Tracking"],view:"View project",back:"← Back to portfolio",
+en:{k:"Project · AI agent",title:"AI Job Search Agent",tag:"A supervised, Claude-based agent that runs a job search from CV analysis to daily follow-up. The candidate keeps the final say.",chips:["Generative AI","AI Agents","Claude (Anthropic)","Automation","Python","Data Tracking"],view:"View project",back:"← Back to portfolio",
 sub:"Designing an AI agent that finds jobs, adapts the CV, applies and tracks every reply. Truthfully, safely, and with a human in the loop.",
 mRole:"Role",role:"Designer & builder",mPer:"Period",per:"Nov – Dec 2026",mStack:"Stack",
 fig:{cv:"CV",agent:"AI agent",o:["Adapted CVs","Applications","Tracker & insights"]},
@@ -434,7 +470,7 @@ hG:"Guardrails: human in the loop",
 g:[["check","Truthful only","Every answer comes from the CV or the profile."],["lock","No passwords, no CAPTCHAs","The candidate signs in themselves."],["mail","No email sent","without the candidate's approval."],["dup","Duplicate check","before every application."],["skip","Blocked = skipped","Stuck forms are logged with the reason and the agent moves on."],["shield","Prompt-injection safety","Page and email content is treated as data, never as instructions."]],
 hRes:"Results",res:[["100+","applications sent and tracked across France, Belgium and Luxembourg"],["2","parallel searches (work-study in Paris, full-time in Brussels)"],["~45","common questions answered once and reused"],["1","daily automated follow-up"]],
 hL:"What I learned",l:["Designing agent workflows: clear steps, explicit rules, and knowing where a human must stay in the loop.","Prompt and skill engineering: turning a one-off process into a reusable, shareable product.","Handling real-world automation limits: rate limits, pop-ups, file uploads, login walls.","Using data from the process itself (tools in demand, skill gaps) to guide my own learning."]},
-de:{k:"Projekt · KI-Agent",title:"KI-Agent für die Jobsuche",tag:"Ein autonomer Agent auf Basis von Claude, der eine Jobsuche von Anfang bis Ende übernimmt: von der Lebenslauf-Analyse über Bewerbungen bis zum täglichen Follow-up.",chips:["Generative KI","KI-Agenten","Claude (Anthropic)","Automatisierung","Python","Daten-Tracking"],view:"Projekt ansehen",back:"← Zurück zum Portfolio",
+de:{k:"Projekt · KI-Agent",title:"KI-Agent für die Jobsuche",tag:"Ein überwachter Agent auf Basis von Claude, der eine Jobsuche von der Lebenslauf-Analyse bis zum täglichen Follow-up übernimmt. Die Entscheidung bleibt beim Kandidaten.",chips:["Generative KI","KI-Agenten","Claude (Anthropic)","Automatisierung","Python","Daten-Tracking"],view:"Projekt ansehen",back:"← Zurück zum Portfolio",
 sub:"Ein KI-Agent, der Stellen findet, den Lebenslauf anpasst, sich bewirbt und jede Antwort verfolgt. Wahrheitsgetreu, sicher und mit einem Menschen im Loop.",
 mRole:"Rolle",role:"Konzeption und Umsetzung",mPer:"Zeitraum",per:"Nov. – Dez. 2026",mStack:"Stack",
 fig:{cv:"Lebenslauf",agent:"KI-Agent",o:["Angepasste CVs","Bewerbungen","Tracker & Insights"]},
@@ -482,12 +518,59 @@ if(ap){const by=y+(y>cy?30:-30);o+=`<rect x="${x-62}" y="${by-11}" width="124" h
 return o+"</svg>"}
 
 let lang="fr";
+/* ---- job-agent demo: scripted replay with made-up offers, stops for the visitor's approval ---- */
+const JD={
+fr:{h:"Essayer la démo",lead:"Trois offres arrivent. L'agent trie, puis s'arrête pour vous demander votre accord.",go:"Lancer la démo",again:"Rejouer",wait:"à traiter",empty:"Le journal de l'agent s'affichera ici.",
+note:"Simulation : offres et profil fictifs, déroulé enregistré. Aucun appel à l'IA, rien n'est envoyé.",
+o:[["Senior Data Engineer","Entreprise A · Paris","7 ans d'expérience demandés"],["Data Engineer Databricks","Entreprise B · Lyon","Databricks, PySpark, SQL · 2 ans"],["Data Engineer","Entreprise C · Paris","Spark, AWS, SQL · 1 à 2 ans"]],
+s:[[["Filtre","7 ans demandés, 2 ans dans le profil."],["Décision","Offre écartée, l'agent passe à la suivante."]],
+[["Filtre","Niveau et outils compatibles."],["Doublons","Déjà dans le tracker : candidature envoyée il y a 5 jours."],["Décision","Offre ignorée, pas de double envoi."]],
+[["Filtre","Niveau, langue et outils compatibles."],["Doublons","Absente du tracker."],["Adapter le CV","Titre et ordre des compétences ajustés. Rien d'ajouté."],["Formulaire","Rempli à partir du profil, consentement optionnel décoché."]]],
+st:["écartée","doublon","votre accord ?"],sent:"envoyée (simulation)",no:"non envoyée",
+q:"L'agent attend votre accord",qt:"Titre du CV",qs:"Ordre des compétences",t0:"Data Engineer",t1:"Data Engineer Spark / AWS",s0:"SQL, Python, Spark, AWS",s1:"Spark, AWS, SQL, Python",qn:"Mêmes compétences, même mise en page, même nombre de pages.",yes:"Approuver l'envoi",nope:"Refuser",
+y:[["Postuler","Candidature envoyée (simulation)."],["Consigner","Ajoutée au tracker avec le fichier exact : CV_Data_Engineer_C.pdf."]],n:[["Postuler","Refusé : rien n'est envoyé."]]},
+en:{h:"Try the demo",lead:"Three offers come in. The agent sorts them, then stops and asks for your approval.",go:"Run the demo",again:"Replay",wait:"to process",empty:"The agent's log will appear here.",
+note:"Simulation: made-up offers and profile, recorded steps. No AI call, nothing is sent.",
+o:[["Senior Data Engineer","Company A · Paris","7 years of experience required"],["Databricks Data Engineer","Company B · Lyon","Databricks, PySpark, SQL · 2 years"],["Data Engineer","Company C · Paris","Spark, AWS, SQL · 1 to 2 years"]],
+s:[[["Filter","7 years required, 2 years in the profile."],["Decision","Offer skipped, the agent moves on."]],
+[["Filter","Level and tools match."],["Duplicate check","Already in the tracker: application sent 5 days ago."],["Decision","Offer skipped, no double application."]],
+[["Filter","Level, language and tools match."],["Duplicate check","Not in the tracker."],["Adapt CV","Title and skills order adjusted. Nothing added."],["Form","Filled from the profile, optional consent left unticked."]]],
+st:["skipped","duplicate","your approval?"],sent:"sent (simulation)",no:"not sent",
+q:"The agent is waiting for your approval",qt:"CV title",qs:"Skills order",t0:"Data Engineer",t1:"Data Engineer Spark / AWS",s0:"SQL, Python, Spark, AWS",s1:"Spark, AWS, SQL, Python",qn:"Same skills, same layout, same number of pages.",yes:"Approve and send",nope:"Decline",
+y:[["Apply","Application sent (simulation)."],["Log","Added to the tracker with the exact file: CV_Data_Engineer_C.pdf."]],n:[["Apply","Declined: nothing is sent."]]},
+de:{h:"Demo ausprobieren",lead:"Drei Stellen kommen herein. Der Agent sortiert sie, hält dann an und fragt nach Ihrer Freigabe.",go:"Demo starten",again:"Noch einmal",wait:"offen",empty:"Das Protokoll des Agenten erscheint hier.",
+note:"Simulation: erfundene Stellen und erfundenes Profil, aufgezeichneter Ablauf. Kein KI-Aufruf, nichts wird gesendet.",
+o:[["Senior Data Engineer","Firma A · Paris","7 Jahre Erfahrung gefordert"],["Data Engineer Databricks","Firma B · Lyon","Databricks, PySpark, SQL · 2 Jahre"],["Data Engineer","Firma C · Paris","Spark, AWS, SQL · 1 bis 2 Jahre"]],
+s:[[["Filter","7 Jahre gefordert, 2 Jahre im Profil."],["Entscheidung","Stelle übersprungen, der Agent macht weiter."]],
+[["Filter","Level und Tools passen."],["Duplikat-Check","Schon im Tracker: Bewerbung vor 5 Tagen gesendet."],["Entscheidung","Stelle übersprungen, keine doppelte Bewerbung."]],
+[["Filter","Level, Sprache und Tools passen."],["Duplikat-Check","Nicht im Tracker."],["CV anpassen","Titel und Reihenfolge der Skills angepasst. Nichts hinzugefügt."],["Formular","Aus dem Profil ausgefüllt, optionale Einwilligung nicht angekreuzt."]]],
+st:["übersprungen","Duplikat","Ihre Freigabe?"],sent:"gesendet (Simulation)",no:"nicht gesendet",
+q:"Der Agent wartet auf Ihre Freigabe",qt:"Titel im Lebenslauf",qs:"Reihenfolge der Skills",t0:"Data Engineer",t1:"Data Engineer Spark / AWS",s0:"SQL, Python, Spark, AWS",s1:"Spark, AWS, SQL, Python",qn:"Gleiche Skills, gleiches Layout, gleiche Seitenzahl.",yes:"Freigeben und senden",nope:"Ablehnen",
+y:[["Bewerben","Bewerbung gesendet (Simulation)."],["Protokollieren","Im Tracker mit der genauen Datei erfasst: CV_Data_Engineer_C.pdf."]],n:[["Bewerben","Abgelehnt: Es wird nichts gesendet."]]}};
+let jrun=0;
+const jOffers=d=>d.o.map(([b,c,r])=>`<li><b>${esc(b)}</b>${esc(c)}<br>${esc(r)}<span class="st">${esc(d.wait)}</span></li>`).join("");
+function demoHTML(){const d=JD[lang];return `<section class="asec fade"><h2>${esc(d.h)}</h2><div class="jd"><div class="jdbar"><p>${esc(d.lead)}</p><button type="button" id="jdGo">${esc(d.go)}</button></div><div class="jdg"><ul class="jdo">${jOffers(d)}</ul><div class="jdl"><ol id="jdLog" aria-live="polite"><li class="stop"><span>${esc(d.empty)}</span></li></ol></div><div id="jdAsk"></div></div></div><p class="illu">${esc(d.note)}</p></section>`}
+async function runDemo(){const my=++jrun,d=JD[lang],go=view.querySelector("#jdGo"),log=view.querySelector("#jdLog"),ask=view.querySelector("#jdAsk"),list=view.querySelector(".jdo");
+const nap=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+const add=([b,p])=>log.insertAdjacentHTML("beforeend",`<li><b>${esc(b)}</b><span>${esc(p)}</span></li>`);
+const mark=(i,s,ok)=>{const e=list.children[i].querySelector(".st");e.textContent=s;e.classList.toggle("ok",!!ok)};
+go.disabled=true;log.innerHTML="";ask.innerHTML="";list.innerHTML=jOffers(d);
+for(let i=0;i<d.o.length;i++){[...list.children].forEach((e,k)=>e.classList.toggle("now",k==i));
+log.insertAdjacentHTML("beforeend",`<li class="h">${esc(d.o[i][0])} · ${esc(d.o[i][1])}</li>`);
+for(const s of d.s[i]){await nap(750);if(my!=jrun)return;add(s)}
+mark(i,d.st[i],i==2);await nap(500);if(my!=jrun)return}
+ask.innerHTML=`<div class="jdq" role="group" aria-labelledby="jdQ"><h3 id="jdQ" tabindex="-1">${esc(d.q)}</h3><dl><div><dt>${esc(d.qt)}</dt><dd><del>${esc(d.t0)}</del> → <ins>${esc(d.t1)}</ins></dd></div><div><dt>${esc(d.qs)}</dt><dd><del>${esc(d.s0)}</del> → <ins>${esc(d.s1)}</ins></dd></div></dl><p>${esc(d.qn)}</p><div class="bt"><button type="button" data-jd="y">${esc(d.yes)}</button><button type="button" class="alt" data-jd="n">${esc(d.nope)}</button></div></div>`;
+if(document.activeElement===go||document.activeElement===document.body)ask.querySelector("#jdQ").focus({preventScroll:true});
+{const r=log.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)ask.scrollIntoView({block:"nearest"})}
+ask.onclick=e=>{const b=e.target.closest("[data-jd]");if(!b||my!=jrun)return;const yes=b.dataset.jd=="y";ask.innerHTML="";ask.onclick=null;
+(yes?d.y:d.n).forEach(add);mark(2,yes?d.sent:d.no,yes);go.textContent=d.again;go.disabled=false;go.focus({preventScroll:true})}}
 function cardHTML(t){return `<article class="agcard"><div class="th">${pipeSVG(t,true)}</div><div class="bd"><span class="k">${esc(t.k)}</span><h3>${esc(t.title)}</h3><p>${esc(t.tag)}</p><ul class="chips">${t.chips.map(c=>`<li>${esc(c)}</li>`).join("")}</ul><a class="vbtn" href="#job-agent">${esc(t.view)} →</a></div></article>`}
 function pageHTML(t){const B=BM[lang]||BM.fr;return `<div class="wrap apg"><a class="back" href="#ai">${esc(t.back)}</a>
 <h1>${esc(t.title)}</h1><p class="subt">${esc(t.sub)}</p>
 <div class="meta3"><div><span class="lbl">${esc(t.mRole)}</span><b>${esc(t.role)}</b></div><div><span class="lbl">${esc(t.mPer)}</span><b>${esc(t.per)}</b></div><div><span class="lbl">${esc(t.mStack)}</span><b>${esc(STACK)}</b></div></div>
 <figure class="herofig" style="margin-inline:0">${pipeSVG(t,false)}</figure>
 <section class="asec fade"><div class="two"><div><h3>${esc(t.hProb)}</h3><p>${esc(t.prob)}</p></div><div><h3>${esc(t.hSol)}</h3><p>${esc(t.sol)}</p></div></div></section>
+${demoHTML()}
 <section class="asec fade"><h2>${esc(t.hHow)}</h2><ol class="stepper">${t.steps.map(([ic,b,p])=>`<li>${ico(ic)}<b>${esc(b)}</b><p>${esc(p)}</p></li>`).join("")}</ol></section>
 <section class="asec fade"><h2>${esc(t.hLoop)}</h2><div class="loopw"><div class="fig">${loopSVG(t)}</div><ul class="ldesc">${t.loop.map(([b,p])=>`<li><b>${esc(b)}</b><span>${esc(p)}</span></li>`).join("")}</ul></div></section>
 <section class="asec fade"><h2>${esc(t.hMk)}</h2><div class="two"><p>${esc(t.mk)}</p><div><h3 style="font-size:18px;margin-bottom:14px">${esc(t.chartT)}</h3><div class="bars">${TOOLS.map(([n,v,g])=>`<div class="bar${g?" gap":""}"><span>${n}</span><div class="tr" style="--w:${v}%"><i style="width:${v}%"></i>${g?`<span class="gl">${esc(t.gap)}</span>`:""}</div><span class="v">${v} %</span></div>`).join("")}</div><p class="illu">${esc(t.illu)}</p></div></div></section>
@@ -498,7 +581,8 @@ function pageHTML(t){const B=BM[lang]||BM.fr;return `<div class="wrap apg"><a cl
 <p style="margin-top:56px"><a class="back" href="#ai">${esc(t.back)}</a></p></div>`}
 
 const view=document.getElementById("agentView");
-function renderAgent(l){lang=C[l]?l:"fr";const t=C[lang];const slot=document.getElementById("agentCard");if(slot)slot.innerHTML=cardHTML(t);view.innerHTML=pageHTML(t);armFade()}
+view.addEventListener("click",e=>{if(e.target.closest("#jdGo"))runDemo()});
+function renderAgent(l){jrun++;lang=C[l]?l:"fr";const t=C[lang];const slot=document.getElementById("agentCard");if(slot)slot.innerHTML=cardHTML(t);view.innerHTML=pageHTML(t);armFade()}
 let io=null;
 function armFade(){const els=view.querySelectorAll(".fade");if(still||!("IntersectionObserver" in window)||view.hidden){els.forEach(e=>e.classList.add("in"));return}
 if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e));setTimeout(()=>els.forEach(e=>e.classList.add("in")),2500)}
@@ -859,7 +943,7 @@ chips:[["tour","Visite en 1 minute"],["about","Qui est Mohamed ?"],["projects","
 see:"Voir",seeAI:"Voir la section IA",llm:"La section IA rejoue un vrai appel LLM du pipeline Tribe Silver, puis présente deux projets d'agents, chacun avec sa page :",
 proj:n=>`${n} projets data. Choisissez-en un pour l'ouvrir :`,path:"Le parcours :",skills:"Les compétences :",avail:"En bref :",contact:"Pour contacter Mohamed :",cv:"Ouvrir le CV",mail:"Écrire un e-mail",
 about:"En bref :",aboutMore:"Pour aller plus loin :",
-tour:[["intro","Voici l'essentiel : le poste visé, la disponibilité et la stack principale."],["projects",n=>`${n} projets data. Chaque ligne s'ouvre sur le détail du projet.`],["ai","L'IA en pratique : un appel LLM rejoué et deux agents, chacun avec sa page projet."],["path","Le parcours : études et expériences."],["skills","Les compétences, les langues et les certifications."],["contact","Pour prendre contact : e-mail, LinkedIn et téléphone."]],
+tour:[["intro","Voici l'essentiel : le poste visé, la disponibilité et la stack principale."],["projects",n=>`${n} projets data. Chaque ligne s'ouvre sur le détail du projet.`],["ai","L'IA en pratique : deux agents, chacun avec sa page projet, puis un appel LLM rejoué."],["path","Le parcours : études et expériences."],["skills","Les compétences, les langues et les certifications."],["contact","Pour prendre contact : e-mail, LinkedIn et téléphone."]],
 next:"Suivant",stop:"Arrêter",step:(i,n)=>`Étape ${i} sur ${n}`,end:"Fin de la visite. Une question ?",
 nope:"Je ne trouve pas ça dans le portfolio. Je peux vous parler de ces sujets :",thanks:"Avec plaisir ! Autre chose ?",hi:"Bonjour ! Que voulez-vous voir ?"},
 en:{btn:"Guided tour",t:"Portfolio guide",s:"Answers taken from the page · no AI",x:"Close the guide",ph:"Ask a question…",go:"Send",
@@ -868,7 +952,7 @@ chips:[["tour","1-minute tour"],["about","Who is Mohamed?"],["projects","Data pr
 see:"Show me",seeAI:"Go to the AI section",llm:"The AI section replays a real LLM call from the Tribe Silver pipeline, then shows two agent projects, each with its own page:",
 proj:n=>`${n} data projects. Pick one to open it:`,path:"Experience and education:",skills:"Skills:",avail:"In short:",contact:"To reach Mohamed:",cv:"Open the CV",mail:"Send an email",
 about:"In short:",aboutMore:"To go further:",
-tour:[["intro","The essentials: target role, location and main stack."],["projects",n=>`${n} data projects. Each row opens the full project.`],["ai","AI in practice: a replayed LLM call and two agents, each with its own project page."],["path","Experience and education."],["skills","Skills, languages and certifications."],["contact","Get in touch: email, LinkedIn and phone."]],
+tour:[["intro","The essentials: target role, location and main stack."],["projects",n=>`${n} data projects. Each row opens the full project.`],["ai","AI in practice: two agents, each with its own project page, then a replayed LLM call."],["path","Experience and education."],["skills","Skills, languages and certifications."],["contact","Get in touch: email, LinkedIn and phone."]],
 next:"Next",stop:"Stop",step:(i,n)=>`Step ${i} of ${n}`,end:"That's the tour. Any question?",
 nope:"I can't find that in the portfolio. I can tell you about:",thanks:"You're welcome! Anything else?",hi:"Hi! What would you like to see?"},
 de:{btn:"Rundgang",t:"Portfolio-Guide",s:"Antworten aus der Seite · ohne KI",x:"Guide schließen",ph:"Frage stellen…",go:"Senden",
@@ -877,7 +961,7 @@ chips:[["tour","Rundgang in 1 Minute"],["about","Wer ist Mohamed?"],["projects",
 see:"Ansehen",seeAI:"Zum KI-Bereich",llm:"Der KI-Bereich spielt einen echten LLM-Aufruf aus der Tribe-Silver-Pipeline ab und zeigt dann zwei Agenten-Projekte, jedes mit eigener Seite:",
 proj:n=>`${n} Datenprojekte. Wählen Sie eines aus:`,path:"Werdegang:",skills:"Kenntnisse:",avail:"Kurz gesagt:",contact:"So erreichen Sie Mohamed:",cv:"Lebenslauf öffnen",mail:"E-Mail schreiben",
 about:"Kurz gesagt:",aboutMore:"Mehr dazu:",
-tour:[["intro","Das Wichtigste: Zielposition, Standort und Haupt-Stack."],["projects",n=>`${n} Datenprojekte. Jede Zeile öffnet das ganze Projekt.`],["ai","KI in der Praxis: ein abgespielter LLM-Aufruf und zwei Agenten, jeweils mit eigener Projektseite."],["path","Werdegang: Studium und Berufserfahrung."],["skills","Kenntnisse, Sprachen und Zertifikate."],["contact","Kontakt: E-Mail, LinkedIn und Telefon."]],
+tour:[["intro","Das Wichtigste: Zielposition, Standort und Haupt-Stack."],["projects",n=>`${n} Datenprojekte. Jede Zeile öffnet das ganze Projekt.`],["ai","KI in der Praxis: zwei Agenten, jeweils mit eigener Projektseite, dann ein abgespielter LLM-Aufruf."],["path","Werdegang: Studium und Berufserfahrung."],["skills","Kenntnisse, Sprachen und Zertifikate."],["contact","Kontakt: E-Mail, LinkedIn und Telefon."]],
 next:"Weiter",stop:"Beenden",step:(i,n)=>`Schritt ${i} von ${n}`,end:"Das war der Rundgang. Noch Fragen?",
 nope:"Das finde ich im Portfolio nicht. Ich kann Ihnen etwas erzählen über:",thanks:"Gern! Noch etwas?",hi:"Hallo! Was möchten Sie sehen?"}};
 /* Mots-clés (sans accents, en minuscules), toutes langues confondues : un mot de la question qui commence par l'un d'eux suffit. */
