@@ -1147,5 +1147,6 @@ syncLang();
 }
 </script>
 <script>{const s=matchMedia("(prefers-reduced-motion: reduce)").matches,f=matchMedia("(hover:hover) and (pointer:fine)").matches;if(!s&&f)document.querySelectorAll(".p3d").forEach(el=>{el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty("--ry",(x*16).toFixed(2)+"deg");el.style.setProperty("--rx",(-y*12).toFixed(2)+"deg")});el.addEventListener("pointerleave",()=>{el.style.setProperty("--ry","0deg");el.style.setProperty("--rx","0deg")})})}</script>
+<script src="../stats.js" defer></script>
 </body>
 </html>
